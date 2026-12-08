@@ -1,11 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071321">
-<title>DJL.cl | Centro de Radioafición</title>
+<title>CE3DJL · Estación de radioaficionado y clima en Curacaví | djl.cl</title>
+<meta name="description" content="Estación de radioaficionado CE3DJL en Curacaví, Chile: clima local en vivo, APRS, radio digital DMR, propagación WSPR y receptor SDR.">
+<link rel="canonical" href="https://djl.cl/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="djl.cl">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://djl.cl/">
+<meta property="og:title" content="CE3DJL · Estación de radioaficionado y clima en Curacaví">
+<meta property="og:description" content="Clima local en vivo, APRS, DMR, propagación WSPR y receptor SDR desde Curacaví, Chile.">
+<!-- Pendiente: agregar og:image (foto de 1200x630 px de la estación o del valle) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "djl.cl · CE3DJL",
+  "url": "https://djl.cl/",
+  "inLanguage": "es-CL",
+  "about": {
+    "@type": "Thing",
+    "name": "Estación de radioaficionado CE3DJL",
+    "sameAs": [
+      "https://www.qrz.com/db/CE3DJL",
+      "https://aprs.fi/#!call=CE3DJL",
+      "https://app.weathercloud.net/d3984253863"
+    ]
+  }
+}
+</script>
 
 <style>
 :root {
@@ -259,6 +286,59 @@ footer {
   font-weight: bold;
 }
 
+.clocks {
+  display: flex;
+  gap: 22px;
+  text-align: right;
+}
+
+.clock-label {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.clock.local { color: var(--text); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.card:focus-within {
+  border-color: var(--cyan);
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid #ffb347;
+  color: #ffb347;
+  margin-bottom: 12px;
+}
+
+.card .soon {
+  display: inline-block;
+  text-align: center;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.links-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
 @media(max-width:850px) {
   .grid { grid-template-columns: repeat(2,1fr); }
   .weather-grid { grid-template-columns: repeat(2,1fr); }
@@ -278,11 +358,17 @@ footer {
   <div class="header">
     <div>
       <div class="logo">DJL<span>.CL</span></div>
-      <div class="subtitle">RADIO COMMUNICATIONS CENTER</div>
+      <div class="subtitle">ESTACIÓN DE RADIOAFICIONADO CE3DJL</div>
     </div>
-    <div>
-      <div class="status">● SISTEMA DE CONTROL</div>
-      <div class="clock" id="clock">--:--:--</div>
+    <div class="clocks">
+      <div>
+        <div class="clock-label">UTC</div>
+        <div class="clock" id="clockUtc">--:--:--</div>
+      </div>
+      <div>
+        <div class="clock-label">HORA CHILE</div>
+        <div class="clock local" id="clock">--:--:--</div>
+      </div>
     </div>
   </div>
 </header>
@@ -320,7 +406,7 @@ footer {
 <section class="weather">
   <div class="weather-head">
     <div>
-      <h3>🌦️ ESTACIÓN LOGIA</h3>
+      <h3><span aria-hidden="true">🌦️</span> ESTACIÓN METEOROLÓGICA LOGIA · CURACAVÍ</h3>
       <div id="weatherStatus">Conectando con estación meteorológica...</div>
     </div>
     <a href="https://app.weathercloud.net/d3984253863#profile"
@@ -370,7 +456,7 @@ footer {
 <div class="grid">
 
   <article class="card">
-    <div class="card-icon">🛰️</div>
+    <div class="card-icon" aria-hidden="true">🛰️</div>
     <h3>APRS.fi</h3>
     <p>
       Seguimiento de estaciones de radioaficionados,
@@ -382,19 +468,18 @@ footer {
   </article>
 
   <article class="card">
-    <div class="card-icon">📻</div>
-    <h3>SDR RECEIVER</h3>
+    <div class="card-icon" aria-hidden="true">📻</div>
+    <span class="badge">EN PREPARACIÓN</span>
+    <h3>RECEPTOR SDR</h3>
     <p>
-      Receptor SDR remoto instalado en Raspberry Pi.
-      Panel preparado para conectar tu receptor.
+      Receptor SDR remoto en Raspberry Pi para escuchar
+      desde el navegador. Disponible próximamente.
     </p>
-    <button class="action" onclick="openModule('sdr')">
-      ABRIR RECEPTOR
-    </button>
+    <span class="soon">PRÓXIMAMENTE</span>
   </article>
 
   <article class="card">
-    <div class="card-icon">🌍</div>
+    <div class="card-icon" aria-hidden="true">🌍</div>
     <h3>HAMCLOCK</h3>
     <p>
       Reloj mundial de radioaficionados,
@@ -406,7 +491,7 @@ footer {
   </article>
 
   <article class="card">
-    <div class="card-icon">🔊</div>
+    <div class="card-icon" aria-hidden="true">🔊</div>
     <h3>BRANDMEISTER DMR</h3>
     <p>
       Acceso a Hoseline para escuchar tráfico
@@ -417,8 +502,8 @@ footer {
   </article>
 
   <article class="card">
-    <div class="card-icon">📡</div>
-    <h3>WSPR PROPAGATION</h3>
+    <div class="card-icon" aria-hidden="true">📡</div>
+    <h3>PROPAGACIÓN WSPR</h3>
     <p>
       Transmisiones WSPR de CE3DJL.
       Consulta reportes, estaciones receptoras
@@ -429,7 +514,7 @@ footer {
   </article>
 
   <article class="card">
-    <div class="card-icon">🌐</div>
+    <div class="card-icon" aria-hidden="true">🌐</div>
     <h3>WEATHERCLOUD</h3>
     <p>
       Consola meteorológica original de la
@@ -444,29 +529,35 @@ footer {
 <h2 class="section-title">03 / INFORMACIÓN DE LA ESTACIÓN</h2>
 
 <section class="weather">
-  <h3>CE3DJL · RADIO OPERATOR</h3>
+  <h3>CE3DJL · OPERADOR</h3>
   <p style="color:var(--muted);line-height:1.8">
     Centro de operaciones dedicado a la radioafición,
     monitoreo meteorológico, propagación, radio digital,
     recepción de señales y experimentación tecnológica.
   </p>
   <div class="status">CURACAVÍ · REGIÓN METROPOLITANA · CHILE</div>
+  <div class="links-row">
+    <a class="action" href="https://www.qrz.com/db/CE3DJL"
+       target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+    <a class="action" href="https://aprs.fi/#!call=CE3DJL"
+       target="_blank" rel="noopener">POSICIÓN EN APRS ↗</a>
+  </div>
 </section>
 
 </main>
 
 <footer>
   <strong>DJL.CL</strong> · CE3DJL<br>
-  RADIO COMMUNICATIONS CENTER<br>
+  ESTACIÓN DE RADIOAFICIONADO · CURACAVÍ<br>
   CHILE · <span id="year"></span>
 </footer>
 
 <script>
-// CONEXIÓN METEOROLÓGICA CLOUDFLARE
-// IMPORTANTE: el último carácter del nombre del Worker
-// es el número UNO (1), no la letra ele.
-
+// CONEXIÓN METEOROLÓGICA (Worker de Cloudflare)
+// La URL funciona tal como está escrita: no modificarla.
 const API_URL = "https://djl-weather.djmunozl.workers.dev/";
+const CACHE_KEY = "djl-weather-ultima";
+const TIMEOUT_MS = 8000;
 
 function show(id, value, unit = "") {
   const el = document.getElementById(id);
@@ -475,11 +566,51 @@ function show(id, value, unit = "") {
   }
 }
 
+function hora(fecha) {
+  return fecha.toLocaleTimeString("es-CL", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Santiago"
+  });
+}
+
+// Pinta los datos y devuelve la hora de la medición
+function render(d) {
+  show("temp", d.temp, " °C");
+  show("hum", d.hum, " %");
+  show("bar", d.bar, " hPa");
+  show("wind", d.wspd, " km/h");
+  show("direction", d.wdir, " °");
+  show("dew", d.dew, " °C");
+  show("gust", d.wspdhi, " km/h");
+  show("rain", d.rain, " mm");
+  return d.epoch ? new Date(d.epoch * 1000) : new Date();
+}
+
+// Muestra al instante la última lectura guardada en este navegador
+function showCached() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (saved && saved.data) {
+      const medida = render(saved.data);
+      document.getElementById("weatherStatus").textContent =
+        "Última lectura guardada · medida a las " + hora(medida) +
+        " · actualizando…";
+    }
+  } catch (e) { /* sin almacenamiento disponible: se espera la lectura en vivo */ }
+}
+
 async function loadWeather() {
   const status = document.getElementById("weatherStatus");
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    const response = await fetch(API_URL, { cache: "no-store" });
+    const response = await fetch(API_URL, {
+      cache: "no-store",
+      signal: controller.signal
+    });
 
     if (!response.ok) {
       throw new Error("Error HTTP " + response.status);
@@ -487,35 +618,32 @@ async function loadWeather() {
 
     const result = await response.json();
     const d = result.data || result;
+    const medida = render(d);
 
-    show("temp", d.temp, " °C");
-    show("hum", d.hum, " %");
-    show("bar", d.bar, " hPa");
-    show("wind", d.wspd, " km/h");
-    show("direction", d.wdir, " °");
-    show("dew", d.dew, " °C");
-    show("gust", d.wspdhi, " km/h");
-    show("rain", d.rain);
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ data: d }));
+    } catch (e) { /* almacenamiento lleno o bloqueado: no es crítico */ }
 
-    status.textContent =
-      "Datos recibidos · Actualización: " +
-      new Date().toLocaleTimeString("es-CL");
+    status.textContent = "Datos en vivo · medida a las " + hora(medida);
 
   } catch (error) {
-    status.textContent =
-      "No fue posible obtener datos meteorológicos. " +
-      "Verifica la conexión del servicio.";
+    const lenta = error.name === "AbortError";
+    status.textContent = lenta
+      ? "La estación está tardando en responder. Se reintentará en 10 minutos."
+      : "No fue posible obtener datos meteorológicos. Se reintentará en 10 minutos.";
     console.error("Weather error:", error);
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-// RELOJ
+// RELOJES: UTC (referencia en radioafición) y hora de Chile
 function updateClock() {
+  const now = new Date();
+  document.getElementById("clockUtc").textContent =
+    now.toLocaleTimeString("es-CL", { hour12: false, timeZone: "UTC" });
   document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("es-CL", {
-      hour12: false,
-      timeZone: "America/Santiago"
-    });
+    now.toLocaleTimeString("es-CL", { hour12: false, timeZone: "America/Santiago" });
 }
 
 setInterval(updateClock, 1000);
@@ -542,6 +670,7 @@ function openModule(module) {
 }
 
 // ACTUALIZACIÓN METEOROLÓGICA
+showCached();
 loadWeather();
 setInterval(loadWeather, 600000);
 </script>
