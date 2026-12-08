@@ -458,10 +458,31 @@ h1 span { color: var(--cyan); }
   flex-wrap: wrap;
   align-items: flex-start;
 }
-.estacion-fotos { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
-.estacion .foto img { object-position: 54% center; }
-.estacion .foto-shack { aspect-ratio: 3 / 4; }
-.estacion .foto-shack img { object-position: center; }
+/* Carrusel de fotos de la estación */
+.carrusel { flex: 1 1 360px; padding: 0; cursor: pointer; }
+.carrusel .diapo { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.carrusel .diapo.activa { opacity: 1; z-index: 1; }
+.carrusel .diapo img { object-position: 54% center; }
+.carrusel .diapo.completa img { object-fit: contain; object-position: center; }
+.carrusel .diapo.completa img.fondo { object-fit: cover; filter: blur(18px) brightness(.55); transform: scale(1.15); }
+.carrusel-flecha {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.25); background: rgba(5,12,22,.6);
+  color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: .75; transition: opacity .2s, border-color .2s;
+}
+.carrusel-flecha:hover, .carrusel-flecha:focus-visible { opacity: 1; border-color: var(--cyan); }
+.carrusel-flecha.anterior { left: 12px; }
+.carrusel-flecha.siguiente { right: 12px; }
+.carrusel-puntos { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: 8px; }
+.carrusel-puntos button {
+  width: 10px; height: 10px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.6); background: rgba(5,12,22,.5);
+}
+.carrusel-puntos button[aria-current="true"] { background: var(--cyan); border-color: var(--cyan); }
+.carrusel.una-sola .carrusel-flecha, .carrusel.una-sola .carrusel-puntos { display: none; }
 .estacion-texto {
   flex: 1 1 480px;
   display: flex;
@@ -732,15 +753,22 @@ footer {
   <section id="estacion" aria-labelledby="tituloEstacion">
     <div class="estacion">
       <!-- Cada foto se muestra sola cuando su archivo existe en el repositorio -->
-      <div class="estacion-fotos">
-        <div class="foto" data-texto="Foto de la estación y antenas">
-          <img src="foto-estacion.jpeg" alt="Estación CE3DJL: equipos y antenas"
-               loading="lazy" onerror="this.remove()">
+      <!-- Carrusel: una foto a la vez; cambia sola cada 6 s o con clic.
+           Para agregar otra foto, copia un bloque <div class="diapo"> y cambia el archivo. -->
+      <div class="foto carrusel" data-texto="Fotos de la estación" aria-roledescription="carrusel" aria-label="Fotos de la estación CE3DJL">
+        <div class="diapo activa">
+          <img src="foto-estacion.jpeg" alt="Estación CE3DJL: antenas sobre el valle de Curacaví"
+               loading="lazy" onerror="this.closest('.diapo').remove()">
         </div>
-        <div class="foto foto-shack" data-texto="Foto del cuarto de radio">
+        <div class="diapo completa">
+          <img class="fondo" src="foto-shark.jpeg" alt="" aria-hidden="true" loading="lazy">
           <img src="foto-shark.jpeg" alt="Cuarto de radio de CE3DJL: pantallas, transceptores y computadores"
-               loading="lazy" onerror="this.remove()">
+               loading="lazy" onerror="this.closest('.diapo').remove()">
         </div>
+
+        <button class="carrusel-flecha anterior" type="button" aria-label="Foto anterior">‹</button>
+        <button class="carrusel-flecha siguiente" type="button" aria-label="Foto siguiente">›</button>
+        <div class="carrusel-puntos" role="group" aria-label="Elegir foto"></div>
       </div>
 
       <div class="estacion-texto">
@@ -997,6 +1025,59 @@ document.addEventListener("keydown", (e) => {
     abrirMenu.focus();
   }
 });
+
+// CARRUSEL DE FOTOS DE LA ESTACIÓN
+(function () {
+  const caja = document.querySelector(".carrusel");
+  if (!caja) return;
+  const puntos = caja.querySelector(".carrusel-puntos");
+  const SEGUNDOS = 6;
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let actual = 0, reloj = null, pausado = false;
+
+  const diapos = () => [...caja.querySelectorAll(".diapo")];
+
+  function pintar() {
+    const lista = diapos();
+    caja.classList.toggle("una-sola", lista.length < 2);
+    if (actual >= lista.length) actual = 0;
+    lista.forEach((d, i) => d.classList.toggle("activa", i === actual));
+    puntos.replaceChildren(...lista.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ver foto " + (i + 1));
+      if (i === actual) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", (e) => { e.stopPropagation(); ir(i); });
+      return b;
+    }));
+  }
+
+  function ir(i) {
+    const n = diapos().length;
+    if (n === 0) return;
+    actual = (i + n) % n;
+    pintar();
+    reiniciar();
+  }
+
+  function reiniciar() {
+    clearInterval(reloj);
+    if (sinMovimiento || diapos().length < 2) return;
+    reloj = setInterval(() => { if (!pausado && !document.hidden) ir(actual + 1); }, SEGUNDOS * 1000);
+  }
+
+  caja.addEventListener("click", () => ir(actual + 1));
+  caja.querySelector(".anterior").addEventListener("click", (e) => { e.stopPropagation(); ir(actual - 1); });
+  caja.querySelector(".siguiente").addEventListener("click", (e) => { e.stopPropagation(); ir(actual + 1); });
+  caja.addEventListener("mouseenter", () => pausado = true);
+  caja.addEventListener("mouseleave", () => pausado = false);
+
+  // Si una foto no existe, su diapositiva se elimina: se redibujan los puntos.
+  new MutationObserver(pintar).observe(caja, { childList: true });
+
+  pintar();
+  reiniciar();
+})();
 
 // ÚLTIMOS QSO (Worker djl-qso)
 const QSO_URL = "https://djl-qso.djmunozl.workers.dev/";
