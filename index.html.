@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DJL | Portal personal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: white;
+    }
+    header {
+      padding: 30px 8%;
+      border-bottom: 1px solid #263449;
+    }
+    header h1 { color: #38bdf8; margin: 0; }
+    main { padding: 55px 8%; }
+    .intro { margin-bottom: 35px; }
+    .intro h2 { font-size: 36px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #172438;
+      border: 1px solid #30435b;
+      border-radius: 14px;
+      padding: 25px;
+    }
+    .card h3 { color: #38bdf8; }
+    footer {
+      padding: 25px;
+      text-align: center;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DJL.cl</h1>
+    <p>Mi portal personal</p>
+  </header>
+  <main>
+    <section class="intro">
+      <h2>Bienvenido a DJL</h2>
+      <p>Proyectos, herramientas y tecnología en un solo lugar.</p>
+    </section>
+    <section class="cards">
+      <article class="card">
+        <h3>Proyectos</h3>
+        <p>Mis proyectos personales.</p>
+      </article>
+      <article class="card">
+        <h3>Herramientas</h3>
+        <p>Aplicaciones y utilidades.</p>
+      </article>
+      <article class="card">
+        <h3>Laboratorio</h3>
+        <p>Pruebas y desarrollos.</p>
+      </article>
+    </section>
+  </main>
+  <footer>DJL.cl · Portal personal</footer>
+</body>
+</html>
