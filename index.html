@@ -382,6 +382,22 @@ h1 span { color: var(--cyan); }
 }
 .insignia.enlace { color: var(--green); }
 .insignia.preparacion { color: var(--amber); }
+.insignia.vivo { color: var(--green); }
+
+/* Últimos QSO (tarjeta ancha bajo las demás) */
+.tarjeta.qso { grid-column: 1 / -1; min-width: 0; }
+.qso-tabla-envoltura { overflow-x: auto; }
+.qso-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.qso-tabla th {
+  text-align: left; color: var(--muted); font-size: 11px; letter-spacing: 1.5px;
+  font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border);
+}
+.qso-tabla td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.05); white-space: nowrap; }
+.qso-tabla td.mono { font-family: var(--mono); }
+.qso-tabla a { color: var(--cyan); font-family: var(--mono); font-weight: 600; text-decoration: none; }
+.qso-tabla a:hover { text-decoration: underline; }
+.qso-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qso-pie small { color: var(--muted); font-size: 12px; }
 
 /* Fotos: muestran un recuadro con texto hasta que exista el archivo */
 
@@ -688,6 +704,25 @@ footer {
         <p>Consola meteorológica original de la estación LOGIA en Curacaví.</p>
         <a class="boton" href="https://app.weathercloud.net/d3984253863#profile" target="_blank" rel="noopener">VER ESTACIÓN ↗</a>
       </article>
+
+      <!-- Últimos QSO: los entrega el Worker djl-qso desde el logbook de QRZ -->
+      <article class="tarjeta qso" aria-labelledby="tituloQso">
+        <div class="tarjeta-cabeza"><h3 id="tituloQso">Últimos QSO realizados</h3><span class="insignia vivo">EN VIVO</span></div>
+        <div class="qso-tabla-envoltura">
+          <table class="qso-tabla">
+            <thead>
+              <tr><th>INDICATIVO</th><th>FECHA</th><th>UTC</th><th>BANDA</th><th>MODO</th><th>PAÍS</th></tr>
+            </thead>
+            <tbody id="qsoFilas">
+              <tr><td colspan="6">Cargando contactos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qso-pie">
+          <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
+          <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">VER PERFIL EN QRZ ↗</a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -953,6 +988,73 @@ document.addEventListener("keydown", (e) => {
     abrirMenu.focus();
   }
 });
+
+// ÚLTIMOS QSO (Worker djl-qso)
+const QSO_URL = "https://djl-qso.djmunozl.workers.dev/";
+
+function celda(texto, clase) {
+  const td = document.createElement("td");
+  td.textContent = texto || "—";
+  if (clase) td.className = clase;
+  return td;
+}
+
+function mostrarQsos(datos) {
+  const filas = document.getElementById("qsoFilas");
+  const estado = document.getElementById("qsoEstado");
+  filas.replaceChildren();
+
+  if (!datos.qsos || datos.qsos.length === 0) {
+    const tr = document.createElement("tr");
+    const td = celda("Aún no hay contactos registrados en el logbook.");
+    td.colSpan = 6;
+    tr.appendChild(td);
+    filas.appendChild(tr);
+  } else {
+    for (const q of datos.qsos) {
+      const tr = document.createElement("tr");
+      const tdCall = document.createElement("td");
+      const a = document.createElement("a");
+      a.href = "https://www.qrz.com/db/" + encodeURIComponent(q.call);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = q.call;
+      tdCall.appendChild(a);
+      tr.append(tdCall, celda(q.date, "mono"), celda(q.time_utc, "mono"),
+                celda(q.band, "mono"), celda(q.mode), celda(q.country));
+      filas.appendChild(tr);
+    }
+  }
+
+  const cuando = datos.retrieved_at ? hora(new Date(datos.retrieved_at)) : "";
+  estado.textContent = "Fuente: logbook QRZ de CE3DJL" +
+    (cuando ? " · actualizado " + cuando : "") +
+    (datos.stale ? " · QRZ no responde, se muestra la última lista" : "");
+}
+
+async function cargarQsos() {
+  const control = new AbortController();
+  const espera = setTimeout(() => control.abort(), 10000);
+  try {
+    const res = await fetch(QSO_URL, { signal: control.signal, cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    mostrarQsos(await res.json());
+  } catch (e) {
+    const filas = document.getElementById("qsoFilas");
+    if (filas.querySelector("a")) return; // ya hay una lista: se deja como está
+    filas.replaceChildren();
+    const tr = document.createElement("tr");
+    const td = celda("No se pudo cargar el logbook en este momento.");
+    td.colSpan = 6;
+    tr.appendChild(td);
+    filas.appendChild(tr);
+  } finally {
+    clearTimeout(espera);
+  }
+}
+
+cargarQsos();
+setInterval(cargarQsos, 600000);
 
 // ACTUALIZACIÓN METEOROLÓGICA
 showCached();
