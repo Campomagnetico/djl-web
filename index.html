@@ -135,6 +135,7 @@ a:focus-visible, button:focus-visible {
 .marca-nombre { font-size: 26px; font-weight: 700; letter-spacing: 3px; line-height: 1.1; }
 .marca-nombre span { color: var(--cyan); }
 .marca-sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.bandera { width: 18px; height: 12px; vertical-align: -1px; margin-left: 4px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
 
 .menu { display: flex; gap: 4px; }
 
@@ -457,8 +458,10 @@ h1 span { color: var(--cyan); }
   flex-wrap: wrap;
   align-items: flex-start;
 }
-.estacion .foto { flex: 1 1 360px; }
+.estacion-fotos { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
 .estacion .foto img { object-position: 54% center; }
+.estacion .foto-shack { aspect-ratio: 3 / 4; }
+.estacion .foto-shack img { object-position: center; }
 .estacion-texto {
   flex: 1 1 480px;
   display: flex;
@@ -549,7 +552,7 @@ footer {
 
     <a class="marca" href="#inicio">
       <span class="marca-nombre">DJL<span>.CL</span></span>
-      <span class="marca-sub">ESTACIÓN CE3DJL · CURACAVÍ</span>
+      <span class="marca-sub">ESTACIÓN CE3DJL · CURACAVÍ, CHILE <svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Bandera de Chile"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><polygon fill="#FFFFFF" points="5,2.3 5.71,4.03 7.57,4.16 6.15,5.36 6.59,7.17 5,6.19 3.41,7.17 3.85,5.36 2.43,4.16 4.29,4.03"/></svg></span>
     </a>
 
     <nav class="menu" aria-label="Principal">
@@ -603,7 +606,7 @@ footer {
 
   <section class="inicio" id="inicio">
     <div class="inicio-texto">
-      <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ, REGIÓN METROPOLITANA</span>
+      <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ, REGIÓN METROPOLITANA, CHILE</span>
       <h1>Estación de radioaficionado <span>CE3DJL</span></h1>
       <p>Clima local en vivo, APRS, radio digital DMR, propagación WSPR y recepción SDR desde la estación CE3DJL.</p>
       <div class="acciones">
@@ -728,10 +731,16 @@ footer {
 
   <section id="estacion" aria-labelledby="tituloEstacion">
     <div class="estacion">
-      <!-- La foto se muestra sola cuando exista el archivo foto-estacion.jpeg en el repositorio -->
-      <div class="foto" data-texto="Foto de la estación y antenas">
-        <img src="foto-estacion.jpeg" alt="Estación CE3DJL: equipos y antenas"
-             loading="lazy" onerror="this.remove()">
+      <!-- Cada foto se muestra sola cuando su archivo existe en el repositorio -->
+      <div class="estacion-fotos">
+        <div class="foto" data-texto="Foto de la estación y antenas">
+          <img src="foto-estacion.jpeg" alt="Estación CE3DJL: equipos y antenas"
+               loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="foto foto-shack" data-texto="Foto del cuarto de radio">
+          <img src="foto-shark.jpeg" alt="Cuarto de radio de CE3DJL: pantallas, transceptores y computadores"
+               loading="lazy" onerror="this.remove()">
+        </div>
       </div>
 
       <div class="estacion-texto">
