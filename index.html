@@ -316,29 +316,6 @@ h1 span { color: var(--cyan); }
 .inicio p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
 .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* Franja en vivo */
-
-.franja {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: -64px;
-}
-.franja a {
-  text-decoration: none;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.franja a:hover { border-color: var(--cyan); }
-.franja-etiqueta { color: var(--muted); font-size: 11px; letter-spacing: 2px; }
-.franja-valor { color: var(--cyan); font-family: var(--mono); font-size: 26px; font-weight: 600; }
-.franja-nota { color: var(--muted); font-size: 12px; }
-
 /* Clima */
 
 .seccion-cabeza {
@@ -417,26 +394,95 @@ h1 span { color: var(--cyan); }
 .insignia.enlace { color: var(--green); }
 .insignia.preparacion { color: var(--amber); }
 
+/* Fotos: muestran un recuadro con texto hasta que exista el archivo */
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+.foto::before { content: attr(data-texto); }
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.foto-ancha { aspect-ratio: 16 / 9; }
+
+/* Webcam */
+
+.webcam {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+.webcam .foto { flex: 3 1 520px; }
+.webcam-nota {
+  flex: 1 1 240px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.webcam-nota p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
 /* Estación */
 
 .estacion {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.estacion .foto { flex: 1 1 360px; }
+.estacion-texto {
+  flex: 1 1 480px;
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
-.estacion p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 760px; }
+.estacion-texto p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
 .datos {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   font-size: 14px;
 }
-.dato { background: var(--panel-dark); border-radius: 10px; padding: 12px 14px; }
-.dato span { display: block; color: var(--muted); font-size: 12px; }
+.dato { background: var(--panel-dark); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; }
+.dato span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.dato ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.7; }
+
+/* Quién soy */
+
+.perfil {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.foto-retrato { flex: 0 1 360px; aspect-ratio: 4 / 5; }
+.foto-retrato img { object-position: center 35%; }
+.perfil-texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
+.perfil-texto p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.perfil-texto .destacado { color: var(--text); font-size: 19px; }
 
 /* Pie */
 
@@ -462,19 +508,15 @@ footer {
 @media (max-width: 850px) {
   main { padding: 0 20px 48px; gap: 64px; }
   .inicio { padding: 32px 24px; margin-top: 24px; }
-  .franja { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -40px; }
   .clima-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .datos { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 550px) {
-  .franja { margin-top: -24px; }
-  .franja-valor { font-size: 20px; }
   .lectura strong { font-size: 20px; }
   .tarjetas { grid-template-columns: 1fr; }
   h2 { font-size: 28px; }
-  .estacion { padding: 24px 20px; }
+  .datos { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -501,8 +543,10 @@ footer {
     <nav class="menu" aria-label="Principal">
       <a href="#inicio" data-seccion="inicio">Inicio</a>
       <a href="#clima" data-seccion="clima">Clima</a>
-      <a href="#radio" data-seccion="radio">Radio</a>
+      <a href="#webcam" data-seccion="webcam">Webcam</a>
+      <a href="#radio" data-seccion="radio">Radioafición</a>
       <a href="#estacion" data-seccion="estacion">Estación</a>
+      <a href="#quien-soy" data-seccion="quien-soy">Quién soy</a>
     </nav>
 
     <div class="relojes">
@@ -532,8 +576,10 @@ footer {
   </div>
   <a class="cajon-enlace" href="#inicio" data-seccion="inicio">Inicio <span>00</span></a>
   <a class="cajon-enlace" href="#clima" data-seccion="clima">Clima <span>01</span></a>
-  <a class="cajon-enlace" href="#radio" data-seccion="radio">Radio <span>02</span></a>
-  <a class="cajon-enlace" href="#estacion" data-seccion="estacion">Estación <span>03</span></a>
+  <a class="cajon-enlace" href="#webcam" data-seccion="webcam">Webcam <span>02</span></a>
+  <a class="cajon-enlace" href="#radio" data-seccion="radio">Radioafición <span>03</span></a>
+  <a class="cajon-enlace" href="#estacion" data-seccion="estacion">Estación <span>04</span></a>
+  <a class="cajon-enlace" href="#quien-soy" data-seccion="quien-soy">Quién soy <span>05</span></a>
   <div class="cajon-pie">
     <a class="boton primario" href="https://www.qrz.com/db/CE3DJL"
        target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
@@ -550,33 +596,10 @@ footer {
       <p>Clima local en vivo, APRS, radio digital DMR, propagación WSPR y recepción SDR desde la estación CE3DJL.</p>
       <div class="acciones">
         <a class="boton primario" href="#clima">VER CLIMA AHORA</a>
-        <a class="boton" href="#radio">RADIOCOMUNICACIONES</a>
+        <a class="boton" href="#radio">RADIOAFICIÓN</a>
       </div>
     </div>
   </section>
-
-  <div class="franja" aria-label="Lecturas en vivo">
-    <a href="#clima">
-      <span class="franja-etiqueta">TEMPERATURA</span>
-      <span class="franja-valor" id="stripTemp">-- °C</span>
-      <span class="franja-nota" id="stripDew">Punto de rocío -- °C</span>
-    </a>
-    <a href="#clima">
-      <span class="franja-etiqueta">VIENTO</span>
-      <span class="franja-valor" id="stripWind">-- km/h</span>
-      <span class="franja-nota" id="stripDir">Dirección -- °</span>
-    </a>
-    <a href="#clima">
-      <span class="franja-etiqueta">PRESIÓN</span>
-      <span class="franja-valor" id="stripBar">-- hPa</span>
-      <span class="franja-nota">Estación LOGIA</span>
-    </a>
-    <a href="#clima">
-      <span class="franja-etiqueta">HUMEDAD</span>
-      <span class="franja-valor" id="stripHum">-- %</span>
-      <span class="franja-nota" id="stripTime">Esperando lectura</span>
-    </a>
-  </div>
 
   <section id="clima" aria-labelledby="tituloClima">
     <div class="seccion-cabeza">
@@ -605,9 +628,27 @@ footer {
     </div>
   </section>
 
+  <section id="webcam" aria-labelledby="tituloWebcam">
+    <span class="etiqueta-seccion">02 / WEBCAM</span>
+    <h2 id="tituloWebcam">El valle de Curacaví</h2>
+
+    <div class="webcam">
+      <!-- La imagen se muestra sola cuando exista el archivo webcam.jpg en el repositorio -->
+      <div class="foto foto-ancha" data-texto="Webcam del valle · próximamente">
+        <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="webcam-nota">
+        <span class="insignia preparacion">EN PREPARACIÓN</span>
+        <p>Una cámara en la estación mostrará el valle con una imagen nueva cada 10 minutos.</p>
+        <p>La cámara encuadrará sólo el valle, sin viviendas ni personas.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="radio" aria-labelledby="tituloRadio">
-    <span class="etiqueta-seccion">02 / RADIO</span>
-    <h2 id="tituloRadio">Radiocomunicaciones</h2>
+    <span class="etiqueta-seccion">03 / RADIOAFICIÓN</span>
+    <h2 id="tituloRadio">Radioafición</h2>
 
     <div class="tarjetas">
       <article class="tarjeta">
@@ -650,19 +691,69 @@ footer {
 
   <section id="estacion" aria-labelledby="tituloEstacion">
     <div class="estacion">
-      <div>
-        <span class="etiqueta-seccion">03 / ESTACIÓN</span>
-        <h2 id="tituloEstacion">CE3DJL · Operador</h2>
+      <!-- La foto se muestra sola cuando exista el archivo foto-estacion.jpg en el repositorio -->
+      <div class="foto" data-texto="Foto de la estación y antenas">
+        <img src="foto-estacion.jpg" alt="Estación CE3DJL: equipos y antenas"
+             loading="lazy" onerror="this.remove()">
       </div>
-      <p>Centro de operaciones dedicado a la radioafición, monitoreo meteorológico, propagación, radio digital, recepción de señales y experimentación tecnológica.</p>
-      <div class="datos">
-        <div class="dato"><span>Indicativo</span>CE3DJL</div>
-        <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
-        <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
+
+      <div class="estacion-texto">
+        <div>
+          <span class="etiqueta-seccion">04 / ESTACIÓN</span>
+          <h2 id="tituloEstacion">CE3DJL · Daniel Muñoz</h2>
+        </div>
+        <p>Radioafición, monitoreo meteorológico, propagación, radio digital y experimentación con SDR desde Curacaví.</p>
+
+        <div class="datos">
+          <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
+          <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
+          <div class="dato">
+            <span>Equipos HF</span>
+            <ul>
+              <li>Yaesu FT-710</li>
+              <li>Yaesu FT-891</li>
+            </ul>
+          </div>
+          <div class="dato">
+            <span>Antenas</span>
+            <ul>
+              <li>Dipolo G5RV Jr</li>
+              <li>Dipolo ZS6BKW</li>
+              <li>Dipolo doble bazooka</li>
+              <li>Flower Pot (VHF-UHF)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+          <a class="boton" href="#quien-soy">QUIÉN SOY</a>
+        </div>
       </div>
-      <div class="acciones">
-        <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
-        <a class="boton" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">POSICIÓN EN APRS ↗</a>
+    </div>
+  </section>
+
+  <section id="quien-soy" aria-labelledby="tituloQuienSoy">
+    <div class="perfil">
+      <!-- La foto se muestra sola cuando exista el archivo foto-daniel.jpg en el repositorio -->
+      <div class="foto foto-retrato" data-texto="Foto de Daniel">
+        <img src="foto-daniel.jpg" alt="Daniel Muñoz, CE3DJL, en la cordillera"
+             loading="lazy" onerror="this.remove()">
+      </div>
+
+      <div class="perfil-texto">
+        <div>
+          <span class="etiqueta-seccion">05 / QUIÉN SOY</span>
+          <h2 id="tituloQuienSoy">Daniel Muñoz</h2>
+        </div>
+
+        <p class="destacado">Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana.</p>
+
+        <p lang="en">My name is Daniel, I'm Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
+
+        <div class="acciones">
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -698,26 +789,23 @@ function hora(fecha) {
   });
 }
 
+// Weathercloud entrega el viento en m/s; se muestra en km/h
+function kmh(ms) {
+  return (ms === undefined || ms === null || ms === "") ? ms : Math.round(ms * 36) / 10;
+}
+
 // Pinta los datos y devuelve la hora de la medición
 function render(d) {
   show("temp", d.temp, " °C");
   show("hum", d.hum, " %");
   show("bar", d.bar, " hPa");
-  show("wind", d.wspd, " km/h");
+  show("wind", kmh(d.wspd), " km/h");
   show("direction", d.wdir, " °");
   show("dew", d.dew, " °C");
-  show("gust", d.wspdhi, " km/h");
+  show("gust", kmh(d.wspdhi), " km/h");
   show("rain", d.rain, " mm");
 
-  show("stripTemp", d.temp, " °C");
-  if (d.dew !== undefined) show("stripDew", "Punto de rocío " + d.dew, " °C");
-  show("stripWind", d.wspd, " km/h");
-  if (d.wdir !== undefined) show("stripDir", "Dirección " + d.wdir, " °");
-  show("stripBar", d.bar, " hPa");
-  show("stripHum", d.hum, " %");
-
   const medida = d.epoch ? new Date(d.epoch * 1000) : new Date();
-  show("stripTime", "Medida a las " + hora(medida));
   return medida;
 }
 
@@ -812,7 +900,7 @@ function openModule(module) {
 // MENÚ: cabecera compacta al bajar y sección activa resaltada
 const cabecera = document.getElementById("cabecera");
 const enlacesMenu = document.querySelectorAll("[data-seccion]");
-const secciones = ["inicio", "clima", "radio", "estacion"]
+const secciones = ["inicio", "clima", "webcam", "radio", "estacion", "quien-soy"]
   .map((id) => document.getElementById(id));
 
 function marcarActiva() {
