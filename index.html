@@ -286,25 +286,14 @@ h2 { margin: 6px 0 0; font-size: 34px; line-height: 1.2; }
 /* Inicio */
 
 .inicio {
-  position: relative;
-  overflow: hidden;
   margin-top: 48px;
-  padding: 48px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: linear-gradient(120deg, #102b48, #0a192a);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
 }
-.inicio::after {
-  content: "CE3DJL";
-  position: absolute;
-  right: 24px;
-  bottom: -24px;
-  font-size: clamp(64px, 11vw, 150px);
-  font-weight: 700;
-  color: rgba(0,217,255,.055);
-  pointer-events: none;
-}
-.inicio-texto { position: relative; max-width: 720px; display: flex; flex-direction: column; gap: 20px; }
+.inicio-texto { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; }
+.inicio .foto { flex: 1 1 380px; aspect-ratio: 16 / 10; }
 
 .en-vivo { color: var(--green); font-size: 12px; letter-spacing: 3px; }
 .punto-vivo { animation: latido 1.6s ease-in-out infinite; }
@@ -500,7 +489,7 @@ footer {
 /* ---------- Adaptación a pantallas ---------- */
 
 @media (max-width: 1080px) {
-  .menu, .relojes { display: none; }
+  .menu { display: none; }
   .boton-menu { display: flex; }
   .cabecera-interior { padding: 12px 20px; }
   :root { --header-h: 68px; }
@@ -508,12 +497,18 @@ footer {
 
 @media (max-width: 850px) {
   main { padding: 0 20px 48px; gap: 64px; }
-  .inicio { padding: 32px 24px; margin-top: 24px; }
+  .inicio { margin-top: 24px; gap: 24px; }
   .clima-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 550px) {
+  .cabecera-interior { gap: 10px; padding: 10px 14px; }
+  .marca-nombre { font-size: 20px; letter-spacing: 2px; }
+  .marca-sub { display: none; }
+  .relojes { gap: 10px; }
+  .reloj-etiqueta { font-size: 9px; letter-spacing: 1px; }
+  .reloj-hora { font-size: 13px; }
   .lectura strong { font-size: 20px; }
   .tarjetas { grid-template-columns: 1fr; }
   h2 { font-size: 28px; }
@@ -599,6 +594,12 @@ footer {
         <a class="boton primario" href="#clima">VER CLIMA AHORA</a>
         <a class="boton" href="#radio">RADIOAFICIÓN</a>
       </div>
+    </div>
+
+    <!-- Muestra la misma imagen de la webcam (webcam.jpg) cuando exista en el repositorio -->
+    <div class="foto" data-texto="Última imagen de la webcam del valle · próximamente">
+      <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
+           onerror="this.remove()">
     </div>
   </section>
 
@@ -728,7 +729,6 @@ footer {
 
         <div class="acciones">
           <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
-          <a class="boton" href="#quien-soy">QUIÉN SOY</a>
         </div>
       </div>
     </div>
@@ -750,7 +750,7 @@ footer {
 
         <p class="destacado">Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana.</p>
 
-        <p lang="en">My name is Daniel, I'm Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
+        <p lang="en">My name is Daniel, I'm an Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
 
         <div class="acciones">
           <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
