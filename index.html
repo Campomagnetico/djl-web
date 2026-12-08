@@ -1,69 +1,317 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DJL | Portal personal</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0b1220;
-      color: white;
-    }
-    header {
-      padding: 30px 8%;
-      border-bottom: 1px solid #263449;
-    }
-    header h1 { color: #38bdf8; margin: 0; }
-    main { padding: 55px 8%; }
-    .intro { margin-bottom: 35px; }
-    .intro h2 { font-size: 36px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #172438;
-      border: 1px solid #30435b;
-      border-radius: 14px;
-      padding: 25px;
-    }
-    .card h3 { color: #38bdf8; }
-    footer {
-      padding: 25px;
-      text-align: center;
-      color: #94a3b8;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1d">
+<meta name="description" content="DJL.cl — Proyectos, radioafición, herramientas e innovación digital.">
+<title>DJL.cl | Radioafición e innovación</title>
+
+<style>
+:root {
+  --bg: #080f1d;
+  --panel: #101d30;
+  --cyan: #38bdf8;
+  --text: #f1f5f9;
+  --muted: #9aabc0;
+  --line: rgba(148,163,184,.17);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 75% 10%, #12304b 0, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(8,15,29,.85);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--cyan); }
+
+.navlinks {
+  display: flex;
+  gap: 27px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.navlinks a:hover { color: var(--cyan); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(44px, 8vw, 78px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  max-width: 800px;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--cyan); }
+
+.hero p {
+  max-width: 590px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--cyan);
+  color: #06111e;
+  border-color: var(--cyan);
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+section { padding: 65px 0; }
+
+.section-title {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #14243a, #0d192a);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  min-height: 225px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+}
+
+.card .icon {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.about {
+  background: rgba(16,29,48,.65);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-content {
+  max-width: 760px;
+}
+
+.about p { color: var(--muted); }
+
+.contact {
+  text-align: center;
+  padding: 85px 0;
+}
+
+.contact p {
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+@media(max-width: 700px) {
+  .navlinks { gap: 12px; font-size: 12px; }
+  .cards { grid-template-columns: 1fr; }
+  .hero { min-height: 490px; }
+  .hero h1 { letter-spacing: -2px; }
+}
+
+@media(max-width: 430px) {
+  nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+  .navlinks { width: 100%; justify-content: space-between; }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>DJL.cl</h1>
-    <p>Mi portal personal</p>
-  </header>
-  <main>
-    <section class="intro">
-      <h2>Bienvenido a DJL</h2>
-      <p>Proyectos, herramientas y tecnología en un solo lugar.</p>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#inicio">DJL<span>.</span></a>
+      <div class="navlinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero" id="inicio">
+      <div class="eyebrow">Tecnología · Ideas · Innovación</div>
+      <h1>Explorando ideas.<br>Creando el <span>futuro.</span></h1>
+      <p>
+        Bienvenido a DJL.cl. Un espacio dedicado a proyectos,
+        herramientas digitales, tecnología y nuevas ideas.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos">Explorar portal →</a>
+        <a class="btn" href="#contacto">Conocer más</a>
+      </div>
     </section>
-    <section class="cards">
-      <article class="card">
-        <h3>Proyectos</h3>
-        <p>Mis proyectos personales.</p>
-      </article>
-      <article class="card">
-        <h3>Herramientas</h3>
-        <p>Aplicaciones y utilidades.</p>
-      </article>
-      <article class="card">
-        <h3>Laboratorio</h3>
-        <p>Pruebas y desarrollos.</p>
-      </article>
+
+    <section id="proyectos">
+      <div class="eyebrow">Explora DJL</div>
+      <h2 class="section-title">Un espacio para crear</h2>
+      <p class="section-intro">
+        Diferentes áreas para desarrollar, experimentar y compartir.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">◈</div>
+          <h3>Proyectos</h3>
+          <p>Ideas, desarrollos y proyectos personales en evolución.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon">⌘</div>
+          <h3>Herramientas</h3>
+          <p>Recursos y utilidades para simplificar el trabajo digital.</p>
+        </article>
+
+        <article class="card" id="laboratorio">
+          <div class="icon">⌬</div>
+          <h3>Laboratorio</h3>
+          <p>Experimentos, tecnología, investigación y nuevos desarrollos.</p>
+        </article>
+      </div>
     </section>
-  </main>
-  <footer>DJL.cl · Portal personal</footer>
+  </div>
+
+  <section class="about">
+    <div class="container about-content">
+      <div class="eyebrow">Acerca del portal</div>
+      <h2 class="section-title">Bienvenido a DJL.cl</h2>
+      <p>
+        Este portal reúne proyectos, herramientas y experiencias
+        tecnológicas en un entorno digital propio. Un espacio
+        en constante crecimiento.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="eyebrow">Conectemos</div>
+      <h2 class="section-title">El próximo proyecto comienza aquí.</h2>
+      <p>DJL.cl · Tecnología e innovación digital.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>© 2026 DJL.cl</span>
+    <span>Un espacio digital en evolución.</span>
+  </div>
+</footer>
+
 </body>
 </html>
