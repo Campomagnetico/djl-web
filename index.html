@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f1d">
-<meta name="description" content="DJL.cl — Proyectos, radioafición, herramientas e innovación digital.">
+<meta name="description" content="DJL.cl — Proyectos, radioafición, meteorología, herramientas e innovación digital.">
 <title>DJL.cl | Radioafición e innovación</title>
 
 <style>
@@ -18,7 +19,6 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -65,7 +65,7 @@ nav {
 
 .navlinks {
   display: flex;
-  gap: 27px;
+  gap: 22px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -112,6 +112,7 @@ nav {
 }
 
 .btn {
+  display: inline-block;
   padding: 12px 22px;
   border-radius: 7px;
   font-size: 14px;
@@ -176,16 +177,56 @@ section { padding: 65px 0; }
   margin: 0;
 }
 
+/* ESTACION METEOROLOGICA */
+
+.weather {
+  background: rgba(16,29,48,.55);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.weather-panel {
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 30px;
+  background: linear-gradient(145deg, #14243a, #0d192a);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.weather-panel img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px auto;
+}
+
+.weather-panel p {
+  color: var(--muted);
+}
+
+.weather-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: var(--cyan);
+  color: #06111e;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.weather-link:hover {
+  transform: translateY(-3px);
+}
+
 .about {
   background: rgba(16,29,48,.65);
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.about-content {
-  max-width: 760px;
-}
-
+.about-content { max-width: 760px; }
 .about p { color: var(--muted); }
 
 .contact {
@@ -193,9 +234,7 @@ section { padding: 65px 0; }
   padding: 85px 0;
 }
 
-.contact p {
-  color: var(--muted);
-}
+.contact p { color: var(--muted); }
 
 footer {
   border-top: 1px solid var(--line);
@@ -216,11 +255,20 @@ footer {
   .cards { grid-template-columns: 1fr; }
   .hero { min-height: 490px; }
   .hero h1 { letter-spacing: -2px; }
+  .weather-panel { padding: 18px; }
 }
 
 @media(max-width: 430px) {
-  nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
-  .navlinks { width: 100%; justify-content: space-between; }
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 0;
+  }
+  .navlinks {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
 }
 </style>
 </head>
@@ -234,6 +282,7 @@ footer {
       <div class="navlinks">
         <a href="#inicio">Inicio</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#meteorologia">Meteorología</a>
         <a href="#laboratorio">Laboratorio</a>
         <a href="#contacto">Contacto</a>
       </div>
@@ -285,6 +334,36 @@ footer {
     </section>
   </div>
 
+  <!-- SECCION ESTACION METEOROLOGICA -->
+  <section class="weather" id="meteorologia">
+    <div class="container">
+      <div class="eyebrow">Meteorología en línea</div>
+      <h2 class="section-title">Estación Meteorológica</h2>
+      <p class="section-intro">
+        Consulta los datos de mi estación meteorológica a través de Weathercloud.
+      </p>
+
+      <div class="weather-panel">
+        <div class="icon">🌦️</div>
+        <h3>Mi estación meteorológica</h3>
+        <p>Datos meteorológicos publicados en Weathercloud.</p>
+
+        <a href="https://app.weathercloud.net/d3984253863"
+           target="_blank" rel="noopener">
+          <img
+            src="https://app.weathercloud.net/device/sticker/3984253863"
+            alt="Datos de mi estación meteorológica en Weathercloud">
+        </a>
+
+        <a class="weather-link"
+           href="https://app.weathercloud.net/d3984253863"
+           target="_blank" rel="noopener">
+          Ver estación completa →
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="about">
     <div class="container about-content">
       <div class="eyebrow">Acerca del portal</div>
@@ -315,3 +394,4 @@ footer {
 
 </body>
 </html>
+
