@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071321">
+<title>CE3DJL · Estación de radioaficionado y clima en Curacaví | djl.cl</title>
+<meta name="description" content="Estación de radioaficionado CE3DJL en Curacaví, Chile: clima local en vivo, APRS, radio digital DMR, propagación WSPR y receptor SDR.">
+<link rel="canonical" href="https://djl.cl/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="djl.cl">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://djl.cl/">
+<meta property="og:title" content="CE3DJL · Estación de radioaficionado y clima en Curacaví">
+<meta property="og:description" content="Clima local en vivo, APRS, DMR, propagación WSPR y receptor SDR desde Curacaví, Chile.">
+<!-- Pendiente: agregar og:image (foto de 1200x630 px de la estación o del valle) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "djl.cl · CE3DJL",
+  "url": "https://djl.cl/",
+  "inLanguage": "es-CL",
+  "about": {
+    "@type": "Thing",
+    "name": "Estación de radioaficionado CE3DJL",
+    "sameAs": [
+      "https://www.qrz.com/db/CE3DJL",
+      "https://aprs.fi/#!call=CE3DJL",
+      "https://app.weathercloud.net/d3984253863"
+    ]
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #071321;
+  --panel: #0d1d30;
+  --panel-dark: #0a1828;
+  --cyan: #00d9ff;
+  --green: #32e6a1;
+  --amber: #ffb347;
+  --text: #e8f4ff;
+  --muted: #8ba6bd;
+  --border: rgba(0,217,255,.19);
+  --border-soft: rgba(0,217,255,.12);
+  --sans: 'Space Grotesk', Arial, Helvetica, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --header-h: 84px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #102b48 0%, #071321 55%) no-repeat, var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+body.menu-abierto { overflow: hidden; }
+
+a { color: var(--cyan); }
+a:hover { color: #7fecff; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.salto {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--cyan);
+  color: #061321;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.salto:focus { left: 8px; }
+
+/* ---------- Cabecera fija ---------- */
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(5,15,27,.78);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .2s;
+}
+
+.cabecera.compacta { background: rgba(5,15,27,.96); }
+
+.cabecera-interior {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  transition: padding .2s;
+}
+
+.cabecera.compacta .cabecera-interior { padding-top: 10px; padding-bottom: 10px; }
+
+.marca {
+  text-decoration: none;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+.marca:hover { color: var(--text); }
+
+.marca-nombre { font-size: 26px; font-weight: 700; letter-spacing: 3px; line-height: 1.1; }
+.marca-nombre span { color: var(--cyan); }
+.marca-sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+
+.menu { display: flex; gap: 4px; }
+
+.menu a {
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.menu a:hover { color: var(--text); }
+.menu a.activo { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+.relojes {
+  display: flex;
+  gap: 18px;
+  font-family: var(--mono);
+}
+.reloj { display: flex; flex-direction: column; align-items: flex-end; }
+.reloj-etiqueta { color: var(--muted); font-size: 10.5px; letter-spacing: 2px; }
+.reloj-hora { font-size: 16px; font-weight: 600; }
+.reloj-hora.utc { color: var(--cyan); }
+
+.boton-menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Menú lateral (celular) ---------- */
+
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(2,8,15,.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.velo.visible { opacity: 1; pointer-events: auto; }
+
+.cajon {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: min(300px, 85vw);
+  background: var(--panel-dark);
+  border-right: 1px solid rgba(0,217,255,.25);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateX(-100%);
+  transition: transform .3s ease;
+  visibility: hidden;
+}
+.cajon.abierto { transform: translateX(0); visibility: visible; }
+
+.cajon-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 16px;
+  border-bottom: 1px solid var(--border-soft);
+  margin-bottom: 8px;
+}
+
+.cajon-cerrar {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cajon a.cajon-enlace {
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+}
+.cajon a.cajon-enlace span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.cajon a.cajon-enlace.activo { color: var(--cyan); background: rgba(0,217,255,.12); }
+
+.cajon-pie {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 4px 4px;
+  border-top: 1px solid var(--border-soft);
+}
+.cajon-pie small { color: var(--muted); font-size: 11px; letter-spacing: 2px; text-align: center; }
+
+/* ---------- Contenido ---------- */
+
+main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+section { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+.etiqueta-seccion { color: var(--cyan); font-size: 12px; letter-spacing: 3px; }
+h2 { margin: 6px 0 0; font-size: 34px; line-height: 1.2; }
+
+.boton {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 8px;
+  padding: 13px 18px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: 1px solid rgba(0,217,255,.3);
+  background: transparent;
+  color: var(--text);
+}
+.boton.primario { background: rgba(0,217,255,.12); border-color: var(--cyan); color: var(--cyan); }
+.boton:hover { background: var(--cyan); color: #061321; }
+
+/* Inicio */
+
+.inicio {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+}
+.inicio-texto { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; }
+.inicio .foto { flex: 1 1 380px; aspect-ratio: 16 / 10; }
+
+.en-vivo { color: var(--green); font-size: 12px; letter-spacing: 3px; }
+.punto-vivo { animation: latido 1.6s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; font-weight: 700; }
+h1 span { color: var(--cyan); }
+
+.inicio p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Clima */
+
+.seccion-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.estado-clima { color: var(--muted); font-size: 13px; }
+.estado-clima.aviso { color: var(--amber); }
+
+.clima-grilla {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.lectura {
+  background: var(--panel-dark);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lectura small { color: var(--muted); font-size: 11px; letter-spacing: 2px; }
+.lectura strong { color: var(--cyan); font-family: var(--mono); font-size: 24px; font-weight: 600; }
+
+.clima-pie { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 13px; }
+
+/* Radio */
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color .2s, transform .2s;
+}
+.tarjeta:hover, .tarjeta:focus-within { border-color: var(--cyan); }
+.tarjeta-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tarjeta h3 { margin: 0; font-size: 18px; }
+.tarjeta p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; flex: 1; }
+.tarjeta .boton { padding: 11px 14px; font-size: 12px; background: rgba(0,217,255,.1); border-color: var(--border); color: var(--cyan); }
+.tarjeta .boton:hover { background: var(--cyan); color: #061321; }
+.tarjeta .proximamente {
+  text-align: center;
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.insignia {
+  flex-shrink: 0;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+}
+.insignia.enlace { color: var(--green); }
+.insignia.preparacion { color: var(--amber); }
+
+/* Fotos: muestran un recuadro con texto hasta que exista el archivo */
+
+.foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+}
+.foto::before { content: attr(data-texto); }
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.foto-ancha { aspect-ratio: 16 / 9; }
+
+/* Webcam */
+
+.webcam {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+.webcam .foto { flex: 3 1 520px; }
+.webcam-nota {
+  flex: 1 1 240px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.webcam-nota p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* Estación */
+
+.estacion {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.estacion .foto { flex: 1 1 360px; }
+.estacion .foto img { object-position: 54% center; }
+.estacion-texto {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.estacion-texto p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: 14px;
+}
+.dato { background: var(--panel-dark); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; }
+.dato span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.dato ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.7; }
+
+/* Quién soy */
+
+.perfil {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.foto-retrato { flex: 0 1 360px; aspect-ratio: 4 / 5; }
+.foto-retrato img { object-position: center 35%; }
+.perfil-texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; }
+.perfil-texto p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
+.perfil-texto .destacado { color: var(--text); font-size: 19px; }
+
+/* Pie */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+/* ---------- Adaptación a pantallas ---------- */
+
+@media (max-width: 1080px) {
+  .menu { display: none; }
+  .boton-menu { display: flex; }
+  .cabecera-interior { padding: 12px 20px; }
+  :root { --header-h: 68px; }
+}
+
+@media (max-width: 850px) {
+  main { padding: 0 20px 48px; gap: 64px; }
+  .inicio { margin-top: 24px; gap: 24px; }
+  .clima-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 550px) {
+  .cabecera-interior { gap: 10px; padding: 10px 14px; }
+  .marca-nombre { font-size: 20px; letter-spacing: 2px; }
+  .marca-sub { display: none; }
+  .relojes { gap: 10px; }
+  .reloj-etiqueta { font-size: 9px; letter-spacing: 1px; }
+  .reloj-hora { font-size: 13px; }
+  .lectura strong { font-size: 20px; }
+  .tarjetas { grid-template-columns: 1fr; }
+  h2 { font-size: 28px; }
+  .datos { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="cabecera">
+  <div class="cabecera-interior">
+    <button class="boton-menu" id="abrirMenu" type="button"
+            aria-label="Abrir menú" aria-expanded="false" aria-controls="cajon">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+           stroke="#00d9ff" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+
+    <a class="marca" href="#inicio">
+      <span class="marca-nombre">DJL<span>.CL</span></span>
+      <span class="marca-sub">ESTACIÓN CE3DJL · CURACAVÍ</span>
+    </a>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="#inicio" data-seccion="inicio">Inicio</a>
+      <a href="#clima" data-seccion="clima">Clima</a>
+      <a href="#webcam" data-seccion="webcam">Webcam</a>
+      <a href="#radio" data-seccion="radio">Radioafición</a>
+      <a href="#estacion" data-seccion="estacion">Estación</a>
+      <a href="#quien-soy" data-seccion="quien-soy">Quién soy</a>
+    </nav>
+
+    <div class="relojes">
+      <div class="reloj">
+        <span class="reloj-etiqueta">UTC</span>
+        <span class="reloj-hora utc" id="clockUtc">--:--:--</span>
+      </div>
+      <div class="reloj">
+        <span class="reloj-etiqueta">HORA CHILE</span>
+        <span class="reloj-hora" id="clock">--:--:--</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="velo" id="velo"></div>
+
+<nav class="cajon" id="cajon" aria-label="Menú" aria-hidden="true">
+  <div class="cajon-cabeza">
+    <span class="marca-nombre">DJL<span>.CL</span></span>
+    <button class="cajon-cerrar" id="cerrarMenu" type="button" aria-label="Cerrar menú">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="#8ba6bd" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <a class="cajon-enlace" href="#inicio" data-seccion="inicio">Inicio <span>00</span></a>
+  <a class="cajon-enlace" href="#clima" data-seccion="clima">Clima <span>01</span></a>
+  <a class="cajon-enlace" href="#webcam" data-seccion="webcam">Webcam <span>02</span></a>
+  <a class="cajon-enlace" href="#radio" data-seccion="radio">Radioafición <span>03</span></a>
+  <a class="cajon-enlace" href="#estacion" data-seccion="estacion">Estación <span>04</span></a>
+  <a class="cajon-enlace" href="#quien-soy" data-seccion="quien-soy">Quién soy <span>05</span></a>
+  <div class="cajon-pie">
+    <a class="boton primario" href="https://www.qrz.com/db/CE3DJL"
+       target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+    <small>CE3DJL · CURACAVÍ · CHILE</small>
+  </div>
+</nav>
+
+<main id="contenido">
+
+  <section class="inicio" id="inicio">
+    <div class="inicio-texto">
+      <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ, REGIÓN METROPOLITANA</span>
+      <h1>Estación de radioaficionado <span>CE3DJL</span></h1>
+      <p>Clima local en vivo, APRS, radio digital DMR, propagación WSPR y recepción SDR desde la estación CE3DJL.</p>
+      <div class="acciones">
+        <a class="boton primario" href="#clima">VER CLIMA AHORA</a>
+        <a class="boton" href="#radio">RADIOAFICIÓN</a>
+      </div>
+    </div>
+
+    <!-- Muestra la misma imagen de la webcam (webcam.jpg) cuando exista en el repositorio -->
+    <div class="foto" data-texto="Última imagen de la webcam del valle · próximamente">
+      <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
+           onerror="this.remove()">
+    </div>
+  </section>
+
+  <section id="clima" aria-labelledby="tituloClima">
+    <div class="seccion-cabeza">
+      <div>
+        <span class="etiqueta-seccion">01 / CLIMA</span>
+        <h2 id="tituloClima">Curacaví en vivo</h2>
+      </div>
+      <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
+    </div>
+
+    <div class="clima-grilla">
+      <div class="lectura"><small>TEMPERATURA</small><strong id="temp">-- °C</strong></div>
+      <div class="lectura"><small>HUMEDAD</small><strong id="hum">-- %</strong></div>
+      <div class="lectura"><small>PRESIÓN</small><strong id="bar">-- hPa</strong></div>
+      <div class="lectura"><small>VIENTO</small><strong id="wind">-- km/h</strong></div>
+      <div class="lectura"><small>DIRECCIÓN</small><strong id="direction">-- °</strong></div>
+      <div class="lectura"><small>PUNTO DE ROCÍO</small><strong id="dew">-- °C</strong></div>
+      <div class="lectura"><small>RÁFAGA</small><strong id="gust">-- km/h</strong></div>
+      <div class="lectura"><small>PRECIPITACIÓN</small><strong id="rain">-- mm</strong></div>
+    </div>
+
+    <div class="clima-pie">
+      <span>Estación meteorológica LOGIA · se actualiza cada 10 minutos</span>
+      <a class="boton" href="https://app.weathercloud.net/d3984253863#profile"
+         target="_blank" rel="noopener">VER EN WEATHERCLOUD ↗</a>
+    </div>
+  </section>
+
+  <section id="webcam" aria-labelledby="tituloWebcam">
+    <span class="etiqueta-seccion">02 / WEBCAM</span>
+    <h2 id="tituloWebcam">El valle de Curacaví</h2>
+
+    <div class="webcam">
+      <!-- La imagen se muestra sola cuando exista el archivo webcam.jpg en el repositorio -->
+      <div class="foto foto-ancha" data-texto="Webcam del valle · próximamente">
+        <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
+             loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="webcam-nota">
+        <span class="insignia preparacion">EN PREPARACIÓN</span>
+        <p>Una cámara en la estación mostrará el valle con una imagen nueva cada 10 minutos.</p>
+        <p>La cámara encuadrará sólo el valle, sin viviendas ni personas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="radio" aria-labelledby="tituloRadio">
+    <span class="etiqueta-seccion">03 / RADIOAFICIÓN</span>
+    <h2 id="tituloRadio">Radioafición</h2>
+
+    <div class="tarjetas">
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>APRS.fi</h3><span class="insignia enlace">ENLACE</span></div>
+        <p>Seguimiento de estaciones de radioaficionados, posiciones y actividad APRS. Indicativo de referencia: CE3DJL.</p>
+        <a class="boton" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">ABRIR APRS.fi ↗</a>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>Receptor SDR</h3><span class="insignia preparacion">EN PREPARACIÓN</span></div>
+        <p>Receptor SDR remoto en Raspberry Pi para escuchar desde el navegador. Disponible próximamente.</p>
+        <span class="proximamente">PRÓXIMAMENTE</span>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>HamClock</h3></div>
+        <p>Reloj mundial de radioaficionados, propagación, hora UTC y condiciones globales.</p>
+        <button class="boton" type="button" onclick="openModule('hamclock')">ABRIR HAMCLOCK</button>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>BrandMeister DMR</h3><span class="insignia enlace">ENLACE</span></div>
+        <p>Acceso a Hoseline para escuchar tráfico DMR disponible públicamente.</p>
+        <a class="boton" href="https://hose.brandmeister.network/" target="_blank" rel="noopener">ESCUCHAR DMR ↗</a>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>Propagación WSPR</h3><span class="insignia enlace">ENLACE</span></div>
+        <p>Transmisiones WSPR de CE3DJL. Consulta reportes, estaciones receptoras y propagación mundial.</p>
+        <a class="boton" href="https://www.wsprnet.org/drupal/wsprnet/map" target="_blank" rel="noopener">ABRIR MAPA WSPR ↗</a>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta-cabeza"><h3>Weathercloud</h3><span class="insignia enlace">ENLACE</span></div>
+        <p>Consola meteorológica original de la estación LOGIA en Curacaví.</p>
+        <a class="boton" href="https://app.weathercloud.net/d3984253863#profile" target="_blank" rel="noopener">VER ESTACIÓN ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="estacion" aria-labelledby="tituloEstacion">
+    <div class="estacion">
+      <!-- La foto se muestra sola cuando exista el archivo foto-estacion.jpeg en el repositorio -->
+      <div class="foto" data-texto="Foto de la estación y antenas">
+        <img src="foto-estacion.jpeg" alt="Estación CE3DJL: equipos y antenas"
+             loading="lazy" onerror="this.remove()">
+      </div>
+
+      <div class="estacion-texto">
+        <div>
+          <span class="etiqueta-seccion">04 / ESTACIÓN</span>
+          <h2 id="tituloEstacion">CE3DJL · Daniel Muñoz</h2>
+        </div>
+        <p>Radioafición, monitoreo meteorológico, propagación, radio digital y experimentación con SDR desde Curacaví.</p>
+
+        <div class="datos">
+          <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
+          <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
+          <div class="dato">
+            <span>Equipos HF</span>
+            <ul>
+              <li>Yaesu FT-710</li>
+              <li>Yaesu FT-891</li>
+            </ul>
+          </div>
+          <div class="dato">
+            <span>Antenas</span>
+            <ul>
+              <li>Dipolo G5RV Jr</li>
+              <li>Dipolo ZS6BKW</li>
+              <li>Dipolo doble bazooka</li>
+              <li>Flower Pot (VHF-UHF)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quien-soy" aria-labelledby="tituloQuienSoy">
+    <div class="perfil">
+      <!-- La foto se muestra sola cuando exista el archivo foto-daniel.jpeg en el repositorio -->
+      <div class="foto foto-retrato" data-texto="Foto de Daniel">
+        <img src="foto-daniel.jpeg" alt="Daniel Muñoz, CE3DJL, en la cordillera"
+             loading="lazy" onerror="this.remove()">
+      </div>
+
+      <div class="perfil-texto">
+        <div>
+          <span class="etiqueta-seccion">05 / QUIÉN SOY</span>
+          <h2 id="tituloQuienSoy">Daniel Muñoz</h2>
+        </div>
+
+        <p class="destacado">Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana.</p>
+
+        <p lang="en">My name is Daniel, I'm an Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
+
+        <div class="acciones">
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>DJL.CL</strong> · CE3DJL<br>
+  ESTACIÓN DE RADIOAFICIONADO · CURACAVÍ · REGIÓN METROPOLITANA<br>
+  CHILE · <span id="year"></span>
+</footer>
+
+<script>
+// CONEXIÓN METEOROLÓGICA (Worker de Cloudflare)
+// La URL funciona tal como está escrita: no modificarla.
+const API_URL = "https://djl-weather.djmunozl.workers.dev/";
+const CACHE_KEY = "djl-weather-ultima";
+const TIMEOUT_MS = 8000;
+
+function show(id, value, unit = "") {
+  const el = document.getElementById(id);
+  if (el && value !== undefined && value !== null && value !== "") {
+    el.textContent = value + unit;
+  }
+}
+
+function hora(fecha) {
+  return fecha.toLocaleTimeString("es-CL", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "America/Santiago"
+  });
+}
+
+// Weathercloud entrega el viento en m/s; se muestra en km/h
+function kmh(ms) {
+  return (ms === undefined || ms === null || ms === "") ? ms : Math.round(ms * 36) / 10;
+}
+
+// Pinta los datos y devuelve la hora de la medición
+function render(d) {
+  show("temp", d.temp, " °C");
+  show("hum", d.hum, " %");
+  show("bar", d.bar, " hPa");
+  show("wind", kmh(d.wspd), " km/h");
+  show("direction", d.wdir, " °");
+  show("dew", d.dew, " °C");
+  show("gust", kmh(d.wspdhi), " km/h");
+  show("rain", d.rain, " mm");
+
+  const medida = d.epoch ? new Date(d.epoch * 1000) : new Date();
+  return medida;
+}
+
+function estado(texto, aviso) {
+  const el = document.getElementById("weatherStatus");
+  el.textContent = texto;
+  el.classList.toggle("aviso", Boolean(aviso));
+}
+
+// Muestra al instante la última lectura guardada en este navegador
+function showCached() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (saved && saved.data) {
+      const medida = render(saved.data);
+      estado("Última lectura guardada · medida a las " + hora(medida) + " · actualizando…");
+    }
+  } catch (e) { /* sin almacenamiento disponible: se espera la lectura en vivo */ }
+}
+
+async function loadWeather() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+  try {
+    const response = await fetch(API_URL, {
+      cache: "no-store",
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error("Error HTTP " + response.status);
+    }
+
+    const result = await response.json();
+    const d = result.data || result;
+    const medida = render(d);
+
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ data: d }));
+    } catch (e) { /* almacenamiento lleno o bloqueado: no es crítico */ }
+
+    if (result.stale) {
+      estado("Weathercloud no responde · mostrando la última lectura, medida a las " + hora(medida), true);
+    } else {
+      estado("Datos en vivo · medida a las " + hora(medida));
+    }
+
+  } catch (error) {
+    const lenta = error.name === "AbortError";
+    estado(lenta
+      ? "La estación está tardando en responder. Se reintentará en 10 minutos."
+      : "No fue posible obtener datos meteorológicos. Se reintentará en 10 minutos.", true);
+    console.error("Weather error:", error);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// RELOJES: UTC (referencia en radioafición) y hora de Chile
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clockUtc").textContent =
+    now.toLocaleTimeString("es-CL", { hour12: false, timeZone: "UTC" });
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("es-CL", { hour12: false, timeZone: "America/Santiago" });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// MÓDULOS PENDIENTES DE CONFIGURACIÓN
+function openModule(module) {
+  const urls = {
+    sdr: "",
+    hamclock: ""
+  };
+
+  if (urls[module]) {
+    window.open(urls[module], "_blank", "noopener");
+  } else {
+    alert(
+      "Este módulo está preparado. " +
+      "Falta configurar la dirección de tu Raspberry Pi."
+    );
+  }
+}
+
+// MENÚ: cabecera compacta al bajar y sección activa resaltada
+const cabecera = document.getElementById("cabecera");
+const enlacesMenu = document.querySelectorAll("[data-seccion]");
+const secciones = ["inicio", "clima", "webcam", "radio", "estacion", "quien-soy"]
+  .map((id) => document.getElementById(id));
+
+function marcarActiva() {
+  cabecera.classList.toggle("compacta", window.scrollY > 40);
+
+  const limite = cabecera.offsetHeight + 60;
+  let actual = "inicio";
+  secciones.forEach((s) => {
+    if (s && s.getBoundingClientRect().top <= limite) actual = s.id;
+  });
+  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+    actual = secciones[secciones.length - 1].id;
+  }
+  enlacesMenu.forEach((a) => {
+    const activo = a.dataset.seccion === actual;
+    a.classList.toggle("activo", activo);
+    if (activo) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+}
+
+window.addEventListener("scroll", marcarActiva, { passive: true });
+window.addEventListener("resize", marcarActiva);
+marcarActiva();
+
+// MENÚ LATERAL EN CELULAR
+const cajon = document.getElementById("cajon");
+const velo = document.getElementById("velo");
+const abrirMenu = document.getElementById("abrirMenu");
+const cerrarMenu = document.getElementById("cerrarMenu");
+
+function menu(abierto) {
+  cajon.classList.toggle("abierto", abierto);
+  velo.classList.toggle("visible", abierto);
+  document.body.classList.toggle("menu-abierto", abierto);
+  cajon.setAttribute("aria-hidden", abierto ? "false" : "true");
+  abrirMenu.setAttribute("aria-expanded", abierto ? "true" : "false");
+  if (abierto) cerrarMenu.focus();
+}
+
+abrirMenu.addEventListener("click", () => menu(true));
+cerrarMenu.addEventListener("click", () => { menu(false); abrirMenu.focus(); });
+velo.addEventListener("click", () => menu(false));
+cajon.querySelectorAll("a.cajon-enlace").forEach((a) =>
+  a.addEventListener("click", () => menu(false)));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && cajon.classList.contains("abierto")) {
+    menu(false);
+    abrirMenu.focus();
+  }
+});
+
+// ACTUALIZACIÓN METEOROLÓGICA
+showCached();
+loadWeather();
+setInterval(loadWeather, 600000);
+</script>
+
+</body>
+</html>
