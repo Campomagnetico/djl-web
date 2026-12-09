@@ -37,6 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
 <style>
 :root {
@@ -400,6 +401,26 @@ h1 span { color: var(--cyan); }
 .qso-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .qso-pie small { color: var(--muted); font-size: 12px; }
 
+/* Propagación WSPR */
+.tarjeta.wspr { grid-column: 1 / -1; min-width: 0; }
+.wspr-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.wspr-cifras div { background: rgba(0,217,255,.05); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.wspr-cifras small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; }
+.wspr-cifras strong { display: block; color: var(--cyan); font-family: var(--mono); font-size: 18px; font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+.wspr-mapa { position: relative; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0b1622; display: flex; align-items: center; justify-content: center; cursor: grab; }
+.wspr-aviso { color: var(--muted); font-size: 14px; }
+.wspr-leyenda { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+.wspr-leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+.acciones-tarjeta { display: flex; gap: 10px; flex-wrap: wrap; }
+.leaflet-container { font-family: inherit; background: #0b1622; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+.leaflet-popup-content { margin: 10px 14px; font-size: 13px; line-height: 1.5; }
+.leaflet-popup-content b { color: var(--cyan); font-family: var(--mono); }
+.leaflet-control-attribution { background: rgba(5,12,22,.7) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--cyan) !important; }
+@media (max-width: 850px) { .wspr-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .wspr-mapa { height: 300px; } }
+
 /* Fotos: muestran un recuadro con texto hasta que exista el archivo */
 
 .foto {
@@ -719,8 +740,8 @@ footer {
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza"><h3>Propagación WSPR</h3><span class="insignia enlace">ENLACE</span></div>
-        <p>Transmisiones WSPR de CE3DJL. Consulta reportes, estaciones receptoras y propagación mundial.</p>
-        <a class="boton" href="https://www.wsprnet.org/drupal/wsprnet/map" target="_blank" rel="noopener">ABRIR MAPA WSPR ↗</a>
+        <p>Transmisiones WSPR de CE3DJL: quién escucha la señal de Curacaví en el mundo, en las últimas 24 horas.</p>
+        <a class="boton" href="#wspr-vivo">VER MAPA EN VIVO ↓</a>
       </article>
 
       <article class="tarjeta">
@@ -745,6 +766,28 @@ footer {
         <div class="qso-pie">
           <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
           <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">VER PERFIL EN QRZ ↗</a>
+        </div>
+      </article>
+
+      <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
+      <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
+        <div class="tarjeta-cabeza"><h3 id="tituloWspr">Propagación WSPR · últimas 24 horas</h3><span class="insignia vivo">EN VIVO</span></div>
+        <div class="wspr-cifras">
+          <div><small>REPORTES</small><strong id="wsprSpots">—</strong></div>
+          <div><small>ESTACIONES QUE ESCUCHARON</small><strong id="wsprRx">—</strong></div>
+          <div><small>MÁS LEJANA</small><strong id="wsprLejos">—</strong></div>
+          <div><small>BANDAS</small><strong id="wsprBandas">—</strong></div>
+        </div>
+        <div id="wsprMapa" class="wspr-mapa" role="img" aria-label="Mapa de las estaciones que recibieron la señal WSPR de CE3DJL">
+          <span class="wspr-aviso">Cargando mapa…</span>
+        </div>
+        <div class="wspr-leyenda" id="wsprLeyenda"></div>
+        <div class="qso-pie">
+          <small id="wsprEstado">Fuente: wspr.live (datos de wsprnet.org)</small>
+          <div class="acciones-tarjeta">
+            <a class="boton" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=CE3DJL&amp;txrx=tx&amp;timerange=86400" target="_blank" rel="noopener">PSKREPORTER ↗</a>
+            <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗</a>
+          </div>
         </div>
       </article>
     </div>
@@ -1152,5 +1195,146 @@ loadWeather();
 setInterval(loadWeather, 600000);
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// PROPAGACIÓN WSPR EN VIVO (datos públicos de wspr.live, sin clave)
+(function () {
+  const INDICATIVO = "CE3DJL";
+  const CASA = [-33.40, -71.14];            // Curacaví, si la base no trae la ubicación
+  const CADA_MINUTOS = 10;
+  const BANDAS = {                           // MHz → [nombre, color]
+    "-1": ["LF", "#a0522d"], 0: ["MF", "#d98880"], 1: ["160m", "#ff7f7f"], 3: ["80m", "#ffa500"],
+    5: ["60m", "#ffd84d"], 7: ["40m", "#f2f20d"], 10: ["30m", "#b0ff4d"], 14: ["20m", "#26e026"],
+    18: ["17m", "#45c48a"], 21: ["15m", "#20b2aa"], 24: ["12m", "#5b8cff"], 28: ["10m", "#9d8cff"],
+    50: ["6m", "#ff5ca8"], 144: ["2m", "#ff8cf0"]
+  };
+  const banda = (b) => BANDAS[b] || [b + " MHz", "#cccccc"];
+
+  const caja = document.getElementById("wsprMapa");
+  if (!caja) return;
+  let mapa = null, capa = null;
+
+  function crearMapa() {
+    if (mapa || typeof L === "undefined") return !!mapa;
+    caja.replaceChildren();
+    mapa = L.map(caja, { worldCopyJump: true, minZoom: 1, maxZoom: 8, scrollWheelZoom: false })
+      .setView([10, -75], 2);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · datos <a href="https://wspr.live">wspr.live</a>'
+    }).addTo(mapa);
+    capa = L.layerGroup().addTo(mapa);
+    return true;
+  }
+
+  // Línea de círculo máximo (la ruta real de la señal), sin saltos en la línea de cambio de fecha
+  function ruta(a, b, pasos = 48) {
+    const r = Math.PI / 180, aLat = a[0] * r, aLon = a[1] * r, bLat = b[0] * r, bLon = b[1] * r;
+    const d = 2 * Math.asin(Math.sqrt(Math.sin((bLat - aLat) / 2) ** 2 + Math.cos(aLat) * Math.cos(bLat) * Math.sin((bLon - aLon) / 2) ** 2));
+    if (d === 0) return [a, b];
+    const puntos = [];
+    let previa = null;
+    for (let i = 0; i <= pasos; i++) {
+      const f = i / pasos, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+      const x = A * Math.cos(aLat) * Math.cos(aLon) + B * Math.cos(bLat) * Math.cos(bLon);
+      const y = A * Math.cos(aLat) * Math.sin(aLon) + B * Math.cos(bLat) * Math.sin(bLon);
+      const z = A * Math.sin(aLat) + B * Math.sin(bLat);
+      let lon = Math.atan2(y, x) / r;
+      if (previa !== null) while (lon - previa > 180) lon -= 360;
+      if (previa !== null) while (lon - previa < -180) lon += 360;
+      previa = lon;
+      puntos.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / r, lon]);
+    }
+    return puntos;
+  }
+
+  function texto(id, valor) { document.getElementById(id).textContent = valor; }
+
+  function popup(e) {
+    const div = document.createElement("div");
+    const t = document.createElement("b"); t.textContent = e.rx_sign; div.appendChild(t);
+    const lineas = [
+      "Locator " + e.rx_loc,
+      Number(e.dist).toLocaleString("es-CL") + " km · mejor SNR " + e.snr + " dB",
+      "Bandas: " + e.bandas.map((b) => banda(b)[0]).join(", "),
+      "Último reporte: " + e.ultimo.slice(11, 16) + " UTC"
+    ];
+    for (const l of lineas) { div.appendChild(document.createElement("br")); div.appendChild(document.createTextNode(l)); }
+    return div;
+  }
+
+  function dibujar(filas) {
+    const total = filas.reduce((s, f) => s + Number(f.n), 0);
+    texto("wsprSpots", total.toLocaleString("es-CL"));
+    texto("wsprRx", filas.length.toLocaleString("es-CL"));
+    const lejos = filas[0];
+    texto("wsprLejos", lejos ? lejos.rx_sign + " · " + Number(lejos.dist).toLocaleString("es-CL") + " km" : "—");
+
+    const conteo = {};
+    for (const f of filas) for (const b of f.bandas) conteo[b] = (conteo[b] || 0) + 1;
+    const usadas = Object.keys(conteo).sort((x, y) => Number(x) - Number(y));
+    texto("wsprBandas", usadas.length ? usadas.map((b) => banda(b)[0]).join(" · ") : "—");
+    const leyenda = document.getElementById("wsprLeyenda");
+    leyenda.replaceChildren(...usadas.map((b) => {
+      const s = document.createElement("span");
+      s.style.setProperty("--c", banda(b)[1]);
+      s.textContent = banda(b)[0] + " (" + conteo[b] + ")";
+      return s;
+    }));
+
+    if (!crearMapa()) return;
+    capa.clearLayers();
+    const casa = filas.length && filas[0].tx_lat ? [Number(filas[0].tx_lat), Number(filas[0].tx_lon)] : CASA;
+    const limites = [casa];
+    for (const f of filas) {
+      const destino = [Number(f.rx_lat), Number(f.rx_lon)];
+      const color = banda(f.bandas[f.bandas.length - 1])[1];
+      const linea = ruta(casa, destino);
+      L.polyline(linea, { color, weight: 1.3, opacity: .55, interactive: false }).addTo(capa);
+      const fin = linea[linea.length - 1];
+      L.circleMarker(fin, { radius: 5, color: "#061321", weight: 1, fillColor: color, fillOpacity: .95 })
+        .bindPopup(popup(f)).addTo(capa);
+      limites.push(fin);
+    }
+    L.circleMarker(casa, { radius: 7, color: "#ffffff", weight: 2, fillColor: "#ff3b3b", fillOpacity: 1 })
+      .bindPopup(INDICATIVO + " · Curacaví, Chile").addTo(capa);
+    if (limites.length > 1) mapa.fitBounds(limites, { padding: [24, 24], maxZoom: 4 });
+  }
+
+  async function cargar() {
+    const q = "SELECT rx_sign, any(rx_loc) AS rx_loc, any(rx_lat) AS rx_lat, any(rx_lon) AS rx_lon, " +
+      "any(tx_lat) AS tx_lat, any(tx_lon) AS tx_lon, max(distance) AS dist, max(snr) AS snr, " +
+      "arraySort(groupUniqArray(band)) AS bandas, toString(max(time)) AS ultimo, count() AS n " +
+      "FROM wspr.rx WHERE tx_sign = '" + INDICATIVO + "' AND time > now() - INTERVAL 24 HOUR " +
+      "GROUP BY rx_sign ORDER BY dist DESC LIMIT 400 FORMAT JSON";
+    const control = new AbortController();
+    const espera = setTimeout(() => control.abort(), 15000);
+    try {
+      const res = await fetch("https://db1.wspr.live/?query=" + encodeURIComponent(q), { signal: control.signal });
+      if (!res.ok) throw new Error(res.status);
+      const datos = await res.json();
+      dibujar(datos.data || []);
+      texto("wsprEstado", "Fuente: wspr.live (datos de wsprnet.org) · actualizado " +
+        new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Santiago" }) +
+        ((datos.data || []).length ? "" : " · sin reportes en las últimas 24 h"));
+      if (!(datos.data || []).length && !mapa) caja.querySelector(".wspr-aviso")?.replaceChildren("Sin reportes WSPR en las últimas 24 horas.");
+    } catch (e) {
+      texto("wsprEstado", "No se pudo cargar wspr.live en este momento. Se reintentará en " + CADA_MINUTOS + " minutos.");
+      if (!mapa) caja.querySelector(".wspr-aviso")?.replaceChildren("Mapa no disponible por ahora.");
+    } finally {
+      clearTimeout(espera);
+    }
+  }
+
+  // Carga cuando la tarjeta está por verse, para no consultar si nadie baja hasta ella
+  const tarjeta = document.getElementById("wspr-vivo");
+  let iniciado = false;
+  const iniciar = () => { if (iniciado) return; iniciado = true; cargar(); setInterval(cargar, CADA_MINUTOS * 60000); };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((ent, obs) => { if (ent.some((x) => x.isIntersecting)) { obs.disconnect(); iniciar(); } },
+      { rootMargin: "400px" }).observe(tarjeta);
+  } else iniciar();
+})();
+</script>
 </body>
 </html>
