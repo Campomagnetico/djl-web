@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#071321">
 <title>CE3DJL · Estación de radioaficionado y clima en Curacaví | djl.cl</title>
 <meta name="description" content="Estación de radioaficionado CE3DJL en Curacaví, Chile: clima local en vivo, APRS, radio digital DMR, propagación WSPR y receptor SDR.">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <link rel="canonical" href="https://djl.cl/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
@@ -135,6 +136,7 @@ a:focus-visible, button:focus-visible {
 
 .marca-nombre { font-size: 26px; font-weight: 700; letter-spacing: 3px; line-height: 1.1; }
 .marca-nombre span { color: var(--cyan); }
+.bandera-movil { display: none; }
 .marca-sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); }
 .bandera { width: 18px; height: 12px; vertical-align: -1px; margin-left: 4px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
 
@@ -385,6 +387,9 @@ h1 span { color: var(--cyan); }
 .insignia.enlace { color: var(--green); }
 .insignia.preparacion { color: var(--amber); }
 .insignia.vivo { color: var(--green); }
+/* iPhone: los datos que Safari detecta solo (vuelos, fechas) se ven como texto normal */
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
+.dato li { white-space: nowrap; }
 
 /* Últimos QSO (tarjeta ancha bajo las demás) */
 .tarjeta.qso { grid-column: 1 / -1; min-width: 0; }
@@ -567,6 +572,8 @@ footer {
   .cabecera-interior { gap: 10px; padding: 10px 14px; }
   .marca-nombre { font-size: 20px; letter-spacing: 2px; }
   .marca-sub { display: none; }
+  .marca-nombre { white-space: nowrap; }
+  .bandera-movil { display: inline-block; width: 20px; height: 13px; margin-left: 6px; vertical-align: 1px; }
   .relojes { gap: 10px; }
   .reloj-etiqueta { font-size: 9px; letter-spacing: 1px; }
   .reloj-hora { font-size: 13px; }
@@ -593,7 +600,7 @@ footer {
     </button>
 
     <a class="marca" href="#inicio">
-      <span class="marca-nombre">DJL<span>.CL</span></span>
+      <span class="marca-nombre">DJL<span>.CL</span><svg class="bandera bandera-movil" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><polygon fill="#FFFFFF" points="5,2.3 5.71,4.03 7.57,4.16 6.15,5.36 6.59,7.17 5,6.19 3.41,7.17 3.85,5.36 2.43,4.16 4.29,4.03"/></svg></span>
       <span class="marca-sub">ESTACIÓN CE3DJL · CURACAVÍ, CHILE <svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Bandera de Chile"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><polygon fill="#FFFFFF" points="5,2.3 5.71,4.03 7.57,4.16 6.15,5.36 6.59,7.17 5,6.19 3.41,7.17 3.85,5.36 2.43,4.16 4.29,4.03"/></svg></span>
     </a>
 
@@ -639,7 +646,7 @@ footer {
   <a class="cajon-enlace" href="#quien-soy" data-seccion="quien-soy">Quién soy <span>05</span></a>
   <div class="cajon-pie">
     <a class="boton primario" href="https://www.qrz.com/db/CE3DJL"
-       target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+       target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
     <small>CE3DJL · CURACAVÍ · CHILE</small>
   </div>
 </nav>
@@ -687,7 +694,7 @@ footer {
     <div class="clima-pie">
       <span>Estación meteorológica LOGIA · se actualiza cada 10 minutos</span>
       <a class="boton" href="https://app.weathercloud.net/d3984253863#profile"
-         target="_blank" rel="noopener">VER EN WEATHERCLOUD ↗</a>
+         target="_blank" rel="noopener">VER EN WEATHERCLOUD ↗︎</a>
     </div>
   </section>
 
@@ -717,7 +724,7 @@ footer {
       <article class="tarjeta">
         <div class="tarjeta-cabeza"><h3>APRS.fi</h3><span class="insignia enlace">ENLACE</span></div>
         <p>Seguimiento de estaciones de radioaficionados, posiciones y actividad APRS. Indicativo de referencia: CE3DJL.</p>
-        <a class="boton" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">ABRIR APRS.fi ↗</a>
+        <a class="boton" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">ABRIR APRS.fi ↗︎</a>
       </article>
 
       <article class="tarjeta">
@@ -735,7 +742,7 @@ footer {
       <article class="tarjeta">
         <div class="tarjeta-cabeza"><h3>BrandMeister DMR</h3><span class="insignia enlace">ENLACE</span></div>
         <p>Acceso a Hoseline para escuchar tráfico DMR disponible públicamente.</p>
-        <a class="boton" href="https://hose.brandmeister.network/" target="_blank" rel="noopener">ESCUCHAR DMR ↗</a>
+        <a class="boton" href="https://hose.brandmeister.network/" target="_blank" rel="noopener">ESCUCHAR DMR ↗︎</a>
       </article>
 
       <article class="tarjeta">
@@ -747,7 +754,7 @@ footer {
       <article class="tarjeta">
         <div class="tarjeta-cabeza"><h3>Weathercloud</h3><span class="insignia enlace">ENLACE</span></div>
         <p>Consola meteorológica original de la estación LOGIA en Curacaví.</p>
-        <a class="boton" href="https://app.weathercloud.net/d3984253863#profile" target="_blank" rel="noopener">VER ESTACIÓN ↗</a>
+        <a class="boton" href="https://app.weathercloud.net/d3984253863#profile" target="_blank" rel="noopener">VER ESTACIÓN ↗︎</a>
       </article>
 
       <!-- Últimos QSO: los entrega el Worker djl-qso desde el logbook de QRZ -->
@@ -765,7 +772,7 @@ footer {
         </div>
         <div class="qso-pie">
           <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
-          <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">VER PERFIL EN QRZ ↗</a>
+          <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">VER PERFIL EN QRZ ↗︎</a>
         </div>
       </article>
 
@@ -785,8 +792,8 @@ footer {
         <div class="qso-pie">
           <small id="wsprEstado">Fuente: wspr.live (datos de wsprnet.org)</small>
           <div class="acciones-tarjeta">
-            <a class="boton" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=CE3DJL&amp;txrx=tx&amp;timerange=86400" target="_blank" rel="noopener">PSKREPORTER ↗</a>
-            <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗</a>
+            <a class="boton" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=CE3DJL&amp;txrx=tx&amp;timerange=86400" target="_blank" rel="noopener">PSKREPORTER ↗︎</a>
+            <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗︎</a>
           </div>
         </div>
       </article>
@@ -827,8 +834,8 @@ footer {
           <div class="dato">
             <span>Equipos HF</span>
             <ul>
-              <li>Yaesu FT-710</li>
-              <li>Yaesu FT-891</li>
+              <li>Yaesu FT⁠-⁠710</li>
+              <li>Yaesu FT⁠-⁠891</li>
             </ul>
           </div>
           <div class="dato">
@@ -843,7 +850,7 @@ footer {
         </div>
 
         <div class="acciones">
-          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
         </div>
       </div>
     </div>
@@ -868,7 +875,7 @@ footer {
         <p lang="en">My name is Daniel, I'm an Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
 
         <div class="acciones">
-          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗</a>
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
         </div>
       </div>
     </div>
