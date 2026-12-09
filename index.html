@@ -528,28 +528,6 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 }
 .foto-ancha { aspect-ratio: 16 / 9; }
 
-/* Webcam */
-
-.webcam {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  align-items: flex-start;
-}
-.webcam .foto { flex: 3 1 520px; }
-.webcam-nota {
-  flex: 1 1 240px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.webcam-nota p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
 
 /* Estación */
 
@@ -686,7 +664,6 @@ footer {
     <nav class="menu" aria-label="Principal">
       <a href="#inicio" data-seccion="inicio">Inicio</a>
       <a href="#clima" data-seccion="clima">Clima</a>
-      <a href="#webcam" data-seccion="webcam">Webcam</a>
       <a href="#radio" data-seccion="radio">Radioafición</a>
       <a href="#estacion" data-seccion="estacion">Estación</a>
       <a href="#quien-soy" data-seccion="quien-soy">Quién soy</a>
@@ -719,10 +696,9 @@ footer {
   </div>
   <a class="cajon-enlace" href="#inicio" data-seccion="inicio">Inicio <span>00</span></a>
   <a class="cajon-enlace" href="#clima" data-seccion="clima">Clima <span>01</span></a>
-  <a class="cajon-enlace" href="#webcam" data-seccion="webcam">Webcam <span>02</span></a>
-  <a class="cajon-enlace" href="#radio" data-seccion="radio">Radioafición <span>03</span></a>
-  <a class="cajon-enlace" href="#estacion" data-seccion="estacion">Estación <span>04</span></a>
-  <a class="cajon-enlace" href="#quien-soy" data-seccion="quien-soy">Quién soy <span>05</span></a>
+  <a class="cajon-enlace" href="#radio" data-seccion="radio">Radioafición <span>02</span></a>
+  <a class="cajon-enlace" href="#estacion" data-seccion="estacion">Estación <span>03</span></a>
+  <a class="cajon-enlace" href="#quien-soy" data-seccion="quien-soy">Quién soy <span>04</span></a>
   <div class="cajon-pie">
     <a class="boton primario" href="https://www.qrz.com/db/CE3DJL"
        target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
@@ -808,26 +784,8 @@ footer {
     </div>
   </section>
 
-  <section id="webcam" aria-labelledby="tituloWebcam">
-    <span class="etiqueta-seccion">02 / WEBCAM</span>
-    <h2 id="tituloWebcam">El valle de Curacaví</h2>
-
-    <div class="webcam">
-      <!-- La imagen se muestra sola cuando exista el archivo webcam.jpg en el repositorio -->
-      <div class="foto foto-ancha" data-texto="Webcam del valle · próximamente">
-        <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
-             loading="lazy" onerror="this.remove()">
-      </div>
-      <div class="webcam-nota">
-        <span class="insignia preparacion">EN PREPARACIÓN</span>
-        <p>Una cámara en la estación mostrará el valle con una imagen nueva cada 10 minutos.</p>
-        <p>La cámara encuadrará sólo el valle, sin viviendas ni personas.</p>
-      </div>
-    </div>
-  </section>
-
   <section id="radio" aria-labelledby="tituloRadio">
-    <span class="etiqueta-seccion">03 / RADIOAFICIÓN</span>
+    <span class="etiqueta-seccion">02 / RADIOAFICIÓN</span>
     <h2 id="tituloRadio">Radioafición</h2>
 
     <div class="tarjetas">
@@ -935,7 +893,7 @@ footer {
 
       <div class="estacion-texto">
         <div>
-          <span class="etiqueta-seccion">04 / ESTACIÓN</span>
+          <span class="etiqueta-seccion">03 / ESTACIÓN</span>
           <h2 id="tituloEstacion">CE3DJL · Daniel Muñoz</h2>
         </div>
         <p>Radioafición, monitoreo meteorológico, propagación, radio digital y experimentación con SDR desde Curacaví.</p>
@@ -988,7 +946,7 @@ footer {
 
       <div class="perfil-texto">
         <div>
-          <span class="etiqueta-seccion">05 / QUIÉN SOY</span>
+          <span class="etiqueta-seccion">04 / QUIÉN SOY</span>
           <h2 id="tituloQuienSoy">Daniel Muñoz</h2>
         </div>
 
@@ -1145,7 +1103,7 @@ function openModule(module) {
 // MENÚ: cabecera compacta al bajar y sección activa resaltada
 const cabecera = document.getElementById("cabecera");
 const enlacesMenu = document.querySelectorAll("[data-seccion]");
-const secciones = ["inicio", "clima", "webcam", "radio", "estacion", "quien-soy"]
+const secciones = ["inicio", "clima", "radio", "estacion", "quien-soy"]
   .map((id) => document.getElementById(id));
 
 function marcarActiva() {
