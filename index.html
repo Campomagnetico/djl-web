@@ -1790,6 +1790,7 @@ setInterval(loadWeather, 600000);
     const partes = c.split("/");
     if (partes.length > 1 && partes[0].length <= 3 && partes[1].length > partes[0].length) c = partes[0]; // EA8/DF4UE → EA8
     else c = partes[0];                                                   // G6MC/K, LA3FY/2 → indicativo base
+    if (!/[0-9]/.test(c)) return null;                                     // sin números no es un indicativo (ej. WESSEX)
     for (let n = Math.min(4, c.length); n > 0; n--) if (PREFIJOS[c.slice(0, n)]) return PREFIJOS[c.slice(0, n)];
     return null;
   }
@@ -1825,7 +1826,7 @@ setInterval(loadWeather, 600000);
       if (p) (paises[b] = paises[b] || {})[p] = (paises[b][p] || 0) + 1; else swl[b] = (swl[b] || 0) + 1;
       (continentes[b] = continentes[b] || new Set()).add(continente(f.rx_lat, f.rx_lon));
     }
-    const WAC = ["Norteamérica", "Sudamérica", "Europa", "África", "Asia", "Oceanía"];
+    const WAC = ["Norteamérica", "Sudamérica", "Europa", "África", "Asia", "Oceanía"];   // orden en que se listan
 
     const ahoraHora = Math.floor(Date.now() / 3600000) * 3600;
     const inicio = ahoraHora - 23 * 3600;              // 24 casillas de una hora, la última es la hora actual
@@ -1862,7 +1863,7 @@ setInterval(loadWeather, 600000);
       const des = document.createElement("div"); des.className = "banda-destinos";
       const lista = Object.entries(paises[t.band] || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       const lp = document.createElement("p");
-      const tp = document.createElement("span"); tp.className = "banda-etq"; tp.textContent = "PAÍSES · " + lista.length;
+      const tp = document.createElement("span"); tp.className = "banda-etq"; tp.textContent = "PAÍSES (POR PREFIJO) · " + lista.length;
       lp.append(tp, document.createElement("br"));
       const MAX = 6;
       lista.slice(0, MAX).forEach(([c, n], i) => {
@@ -1871,11 +1872,11 @@ setInterval(loadWeather, 600000);
       });
       if (lista.length > MAX) lp.append(" · y " + (lista.length - MAX) + " más");
       if (!lista.length) lp.append("—");
-      if (swl[t.band]) lp.append(" (+" + swl[t.band] + " escucha" + (swl[t.band] > 1 ? "s" : "") + " SWL)");
+      if (swl[t.band]) lp.append(" (+" + swl[t.band] + " receptor" + (swl[t.band] > 1 ? "es" : "") + " sin indicativo)");
       const lc = document.createElement("p");
       const conj = continentes[t.band] || new Set();
       const enWac = WAC.filter((c) => conj.has(c));
-      const tc = document.createElement("span"); tc.className = "banda-etq"; tc.textContent = "CONTINENTES · " + enWac.length + " DE 6";
+      const tc = document.createElement("span"); tc.className = "banda-etq"; tc.textContent = "CONTINENTES ALCANZADOS · " + enWac.length;
       lc.append(tc, document.createElement("br"));
       const b2 = document.createElement("b"); b2.textContent = enWac.join(" · ") || "—"; lc.appendChild(b2);
       des.append(lp, lc);
