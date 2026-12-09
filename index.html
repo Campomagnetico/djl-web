@@ -1219,9 +1219,10 @@ setInterval(loadWeather, 600000);
     caja.replaceChildren();
     mapa = L.map(caja, { worldCopyJump: true, minZoom: 1, maxZoom: 8, scrollWheelZoom: false })
       .setView([10, -75], 2);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · datos <a href="https://wspr.live">wspr.live</a>'
+    // Mapa base oscuro de Esri: no requiere clave
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16,
+      attribution: 'Mapa &copy; <a href="https://www.esri.com">Esri</a> · datos <a href="https://wspr.live">wspr.live</a>'
     }).addTo(mapa);
     capa = L.layerGroup().addTo(mapa);
     return true;
