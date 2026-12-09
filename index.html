@@ -376,6 +376,7 @@ h1 span { color: var(--cyan); }
 .historial-leyenda i { width: 16px; height: 2px; background: var(--c); }
 .historial-leyenda i.franja { height: 10px; opacity: .3; border-radius: 2px; }
 .historial-leyenda i.barra { width: 10px; height: 10px; border-radius: 2px; }
+.historial-leyenda i.punto { width: 8px; height: 8px; border-radius: 50%; }
 .historial-nota { color: var(--muted); font-size: 12px; }
 .historial-tabla summary { cursor: pointer; color: var(--cyan); font-size: 13px; }
 .historial-tabla .qso-tabla-envoltura { max-height: 260px; overflow: auto; margin-top: 8px; }
@@ -1270,7 +1271,7 @@ document.addEventListener("keydown", (e) => {
       return Object.keys(dias).sort().map((k) => ({ clave: k, ms: medianoche(k), lluvia: Math.round(dias[k] * 10) / 10 }));
     }
     return pts.map((p) => {
-      const o = { ms: p.ms };
+      const o = { ms: p.ms, d: p.d === 1 };
       for (const s of cfg.series) o[s.k] = s.f ? s.f(p[s.k]) : p[s.k];
       if (cfg.franja) { o.min = p[cfg.franja[0]]; o.max = p[cfg.franja[1]]; }
       return o;
@@ -1296,7 +1297,7 @@ document.addEventListener("keydown", (e) => {
     const vals = [];
     for (const p of puntos) {
       if (cfg.barras) vals.push(p.lluvia);
-      else { for (const s of cfg.series) if (p[s.k] != null) vals.push(p[s.k]); if (cfg.franja) vals.push(p.min, p.max); }
+      else { for (const s of cfg.series) if (p[s.k] != null) vals.push(p[s.k]); if (cfg.franja && p.min != null) vals.push(p.min, p.max); }
     }
     let lo = Math.min(...vals.filter((v) => v != null)), hi = Math.max(...vals.filter((v) => v != null));
     if (cfg.desde0) lo = 0;
@@ -1344,19 +1345,30 @@ document.addEventListener("keydown", (e) => {
       const tramos = [];
       let actual = [];
       for (const p of puntos) {
-        if (actual.length && p.ms - actual[actual.length - 1].ms > pasoMs * 2.5) { tramos.push(actual); actual = []; }
+        const prev = actual[actual.length - 1];
+        const limite = prev && (prev.d || p.d) ? 1.6 * 86400000 : pasoMs * 2.5;
+        if (prev && p.ms - prev.ms > limite) { tramos.push(actual); actual = []; }
         actual.push(p);
       }
       if (actual.length) tramos.push(actual);
       for (const tr of tramos) {
-        if (cfg.franja && tr.length > 1) {
-          const arriba = tr.map((p) => `${X(p.ms)},${Y(p.max)}`), abajo = tr.slice().reverse().map((p) => `${X(p.ms)},${Y(p.min)}`);
-          el("polygon", { points: arriba.concat(abajo).join(" "), fill: C1, "fill-opacity": .18 }, svg);
+        if (cfg.franja) {
+          let run = [];
+          const cerrar = () => {
+            if (run.length > 1) {
+              const arriba = run.map((p) => `${X(p.ms)},${Y(p.max)}`), abajo = run.slice().reverse().map((p) => `${X(p.ms)},${Y(p.min)}`);
+              el("polygon", { points: arriba.concat(abajo).join(" "), fill: C1, "fill-opacity": .18 }, svg);
+            }
+            run = [];
+          };
+          for (const p of tr) { if (p.min != null && p.max != null) run.push(p); else cerrar(); }
+          cerrar();
         }
         for (const s of cfg.series.slice().reverse()) {
           const v = tr.filter((p) => p[s.k] != null);
           if (v.length > 1) el("path", { d: "M" + v.map((p) => `${X(p.ms)},${Y(p[s.k])}`).join(" L"), fill: "none", stroke: s.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
           else if (v.length === 1) el("circle", { cx: X(v[0].ms), cy: Y(v[0][s.k]), r: 4, fill: s.c, stroke: "var(--panel)", "stroke-width": 2 }, svg);
+          for (const p of v) if (p.d) el("circle", { cx: X(p.ms), cy: Y(p[s.k]), r: 3.5, fill: s.c, stroke: "var(--panel)", "stroke-width": 1.5 }, svg);
         }
       }
       for (const p of puntos) p.x = X(p.ms);
@@ -1382,17 +1394,18 @@ document.addEventListener("keydown", (e) => {
     } else {
       const principal = cfg.series[0];
       const b = document.createElement("b"); b.textContent = num(p[principal.k], cfg.dec) + " " + cfg.unidad; tip.appendChild(b);
-      tip.appendChild(document.createTextNode(fFecha.format(p.ms) + " · " + fHora.format(p.ms)));
+      tip.appendChild(document.createTextNode(p.d ? fFecha.format(p.ms) + " · promedio del día (Weathercloud)" : fFecha.format(p.ms) + " · " + fHora.format(p.ms)));
       cfg.series.forEach((s, i) => {
         if (p[s.k] != null) { marcas[i].setAttribute("cx", p.x); marcas[i].setAttribute("cy", Y(p[s.k])); marcas[i].setAttribute("visibility", "visible"); }
-        if (cfg.series.length > 1 || cfg.franja) {
+        if (cfg.series.length > 1 || (cfg.franja && !p.d)) {
           const f = document.createElement("div"); f.className = "fila";
           const ic = document.createElement("i"); ic.style.setProperty("--c", s.c);
-          f.append(ic, document.createTextNode(s.n + ": " + num(p[s.k], cfg.dec) + " " + cfg.unidad));
+          const nombre = p.d && s.k === "wspd" ? "Promedio del día" : s.n;
+          f.append(ic, document.createTextNode(nombre + ": " + num(p[s.k], cfg.dec) + " " + cfg.unidad));
           tip.appendChild(f);
         }
       });
-      if (cfg.franja) {
+      if (cfg.franja && p.min != null) {
         const f = document.createElement("div"); f.className = "fila";
         f.textContent = "Mín " + num(p.min, 1) + " · Máx " + num(p.max, 1) + " °C";
         tip.appendChild(f);
@@ -1439,8 +1452,8 @@ document.addEventListener("keydown", (e) => {
     if (!pts.length) return;
     const ext = (k, f = (v) => v) => { const v = pts.map((p) => f(p[k])).filter((x) => x != null); return v.length ? { max: Math.max(...v), min: Math.min(...v), prom: v.reduce((a, b) => a + b, 0) / v.length } : null; };
     if (estado.v === "temp") {
-      const mx = ext("temp_max"), mn = ext("temp_min"), pr = ext("temp");
-      linea(c, "Máxima", num(mx.max, 1) + " °C"); linea(c, "Mínima", num(mn.min, 1) + " °C"); linea(c, "Promedio", num(pr.prom, 1) + " °C");
+      const altos = pts.map((p) => p.temp_max ?? p.temp).filter((x) => x != null), bajos = pts.map((p) => p.temp_min ?? p.temp).filter((x) => x != null), pr = ext("temp");
+      linea(c, "Más alta", num(Math.max(...altos), 1) + " °C"); linea(c, "Más baja", num(Math.min(...bajos), 1) + " °C"); linea(c, "Promedio", num(pr.prom, 1) + " °C");
     } else if (estado.v === "viento") {
       const r = ext("wspdhi", kmh), pr = ext("wspd", kmh);
       linea(c, "Ráfaga máxima", num(r.max, 1) + " km/h"); linea(c, "Promedio", num(pr.prom, 1) + " km/h");
@@ -1463,15 +1476,18 @@ document.addEventListener("keydown", (e) => {
     if (cfg.barras) return item(C1, "Lluvia acumulada en el día (mm)", "barra");
     if (cfg.series.length > 1 || cfg.franja) cfg.series.forEach((s) => item(s.c, s.n));
     if (cfg.franja) item(C1, "Rango mínima – máxima", "franja");
+    if ((memo[estado.dias]?.datos.puntos || []).some((p) => p.d)) item(C1, "Promedio diario (reportes de Weathercloud)", "punto");
   }
   function nota(datos) {
     const c = document.getElementById("histNota");
     const pts = datos.puntos || [];
     if (!pts.length) { c.textContent = ""; return; }
-    const desde = pts[0].t * 1000, completo = desde + estado.dias * 86400000;
-    let t = "Historial guardado desde el " + fFecha.format(desde) + " a las " + fHora.format(desde) + " · promedios cada " +
-      ((datos.paso_segundos || 3600) / 3600) + " h · hora de Chile.";
-    if (completo > Date.now()) t += " El gráfico de " + estado.dias + " días estará completo el " + fFecha.format(completo) + ".";
+    const propios = pts.filter((p) => !p.d), diarios = pts.filter((p) => p.d);
+    let t = "";
+    if (diarios.length) t += "Hasta el " + fFecha.format(diarios[diarios.length - 1].t * 1000) + ": promedios diarios de los reportes de Weathercloud. ";
+    if (propios.length) t += "Desde el " + fFecha.format(propios[0].t * 1000) + " a las " + fHora.format(propios[0].t * 1000) +
+      ": historial propio, promedios cada " + ((datos.paso_segundos || 3600) / 3600) + " h. ";
+    t += "Hora de Chile.";
     c.textContent = t;
   }
   function tabla(puntos) {
@@ -1486,7 +1502,7 @@ document.addEventListener("keydown", (e) => {
     for (const p of puntos.slice().reverse()) {
       const r = document.createElement("tr");
       const celdas = cfg.barras ? [fFecha.format(p.ms), num(p.lluvia, 1)] :
-        [fFecha.format(p.ms) + " " + fHora.format(p.ms)].concat(cfg.series.map((s) => num(p[s.k], cfg.dec)), cfg.franja ? [num(p.min, 1), num(p.max, 1)] : []);
+        [p.d ? fFecha.format(p.ms) + " (promedio del día)" : fFecha.format(p.ms) + " " + fHora.format(p.ms)].concat(cfg.series.map((s) => num(p[s.k], cfg.dec)), cfg.franja ? [num(p.min, 1), num(p.max, 1)] : []);
       for (const v of celdas) { const td = document.createElement("td"); td.textContent = v; r.appendChild(td); }
       tb.appendChild(r);
     }
