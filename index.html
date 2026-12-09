@@ -599,6 +599,10 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .dato { background: var(--panel-dark); border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px 14px; }
 .dato span { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
 .dato ul { margin: 4px 0 0; padding-left: 18px; line-height: 1.7; }
+.dato-ancho { grid-column: 1 / -1; }
+.ficha { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 4px 0 0; }
+.ficha dt { color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.ficha dd { margin: 2px 0 0; font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--cyan); }
 
 /* Quién soy */
 
@@ -938,6 +942,16 @@ footer {
         <div class="datos">
           <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
           <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
+          <div class="dato dato-ancho">
+            <span>Datos de la estación</span>
+            <dl class="ficha">
+              <div><dt>Locator</dt><dd>FF46lo</dd></div>
+              <div><dt>Zona CQ</dt><dd>12</dd></div>
+              <div><dt>Zona ITU</dt><dd>14</dd></div>
+              <div><dt>Continente</dt><dd>SA</dd></div>
+              <div><dt>DXCC</dt><dd>Chile</dd></div>
+            </dl>
+          </div>
           <div class="dato">
             <span>Equipos HF</span>
             <ul>
