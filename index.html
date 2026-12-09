@@ -468,6 +468,12 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .wspr-bandas { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
 .wspr-bandas:empty { display: none; }
 .banda-tarjeta { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: rgba(5,15,27,.35); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.banda-tarjeta > :last-child { margin-top: auto; }
+/* Filas alineadas entre tarjetas: países con países, continentes con continentes, horas con horas */
+@supports (grid-template-rows: subgrid) {
+  .banda-tarjeta { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 12px; }
+  .banda-tarjeta > :last-child { margin-top: 0; align-self: end; }
+}
 .banda-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .banda-cabeza strong { font-family: var(--mono); font-size: 20px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; }
 .banda-cabeza strong::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
@@ -477,8 +483,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .banda-datos dt { color: var(--muted); font-size: 10px; letter-spacing: 1.4px; }
 .banda-datos dd { margin: 2px 0 0; color: var(--text); font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
 .banda-datos dd span { color: var(--muted); font-size: 12px; }
-.banda-destinos { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
-.banda-destinos p { margin: 0; line-height: 1.5; }
+.banda-destinos { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.5; }
 .banda-etq { color: var(--muted); font-size: 10px; letter-spacing: 1.4px; }
 .banda-destinos b { color: var(--text); font-weight: 500; }
 .banda-horas-titulo { color: var(--muted); font-size: 10px; letter-spacing: 1.4px; }
@@ -1860,9 +1865,8 @@ setInterval(loadWeather, 600000);
       dato("KM POR WATT", fmt(Math.round(Number(t.dmax) / watts)), "(más lejana)");
       dato("POTENCIA", t.dpow + " dBm", "(" + fmt(Math.round(watts * 1000) / 1000) + " W)");
 
-      const des = document.createElement("div"); des.className = "banda-destinos";
       const lista = Object.entries(paises[t.band] || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      const lp = document.createElement("p");
+      const lp = document.createElement("p"); lp.className = "banda-destinos";
       const tp = document.createElement("span"); tp.className = "banda-etq"; tp.textContent = "PAÍSES (POR PREFIJO) · " + lista.length;
       lp.append(tp, document.createElement("br"));
       const MAX = 6;
@@ -1873,13 +1877,13 @@ setInterval(loadWeather, 600000);
       if (lista.length > MAX) lp.append(" · y " + (lista.length - MAX) + " más");
       if (!lista.length) lp.append("—");
       if (swl[t.band]) lp.append(" (+" + swl[t.band] + " receptor" + (swl[t.band] > 1 ? "es" : "") + " sin indicativo)");
-      const lc = document.createElement("p");
+      const lc = document.createElement("p"); lc.className = "banda-destinos";
       const conj = continentes[t.band] || new Set();
       const enWac = WAC.filter((c) => conj.has(c));
       const tc = document.createElement("span"); tc.className = "banda-etq"; tc.textContent = "CONTINENTES ALCANZADOS · " + enWac.length;
       lc.append(tc, document.createElement("br"));
       const b2 = document.createElement("b"); b2.textContent = enWac.join(" · ") || "—"; lc.appendChild(b2);
-      des.append(lp, lc);
+
 
       const tt = document.createElement("div"); tt.className = "banda-horas-titulo"; tt.textContent = "HORAS CON REPORTES";
       const barra = document.createElement("div"); barra.className = "banda-horas";
@@ -1902,7 +1906,7 @@ setInterval(loadWeather, 600000);
 
       const bloque = document.createElement("div");
       bloque.append(tt, barra, eje);
-      art.append(cab, dl, des, bloque);
+      art.append(cab, dl, lp, lc, bloque);
       return art;
     });
     cont.replaceChildren(...tarjetas);
