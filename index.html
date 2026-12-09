@@ -455,10 +455,11 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 
 /* Propagación WSPR */
 .tarjeta.wspr { grid-column: 1 / -1; min-width: 0; }
-.wspr-cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.wspr-cifras div { background: rgba(0,217,255,.05); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
-.wspr-cifras small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; }
-.wspr-cifras strong { display: block; color: var(--cyan); font-family: var(--mono); font-size: 18px; font-weight: 600; margin-top: 4px; overflow-wrap: anywhere; }
+/* Cifras en una sola línea de texto */
+.wspr-cifras { display: flex; flex-wrap: wrap; gap: 6px 26px; color: var(--muted); font-size: 14px; }
+.wspr-cifras div { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+.wspr-cifras small { font-size: 14px; }
+.wspr-cifras strong { color: var(--text); font-family: var(--mono); font-size: 15px; font-weight: 600; }
 .wspr-mapa { position: relative; height: 420px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #0b1622; display: flex; align-items: center; justify-content: center; cursor: grab; }
 .wspr-aviso { color: var(--muted); font-size: 14px; }
 .wspr-leyenda { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; font-family: var(--mono); }
@@ -497,7 +498,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .leaflet-popup-content b { color: var(--cyan); font-family: var(--mono); }
 .leaflet-control-attribution { background: rgba(5,12,22,.7) !important; color: var(--muted) !important; }
 .leaflet-control-attribution a { color: var(--cyan) !important; }
-@media (max-width: 850px) { .wspr-cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 @media (max-width: 550px) { .wspr-mapa { height: 300px; } }
 
 /* Fotos: muestran un recuadro con texto hasta que exista el archivo */
@@ -889,10 +890,10 @@ footer {
       <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
         <div class="tarjeta-cabeza"><h3 id="tituloWspr">Propagación WSPR · últimas 24 horas</h3><span class="insignia vivo">EN VIVO</span></div>
         <div class="wspr-cifras">
-          <div><small>REPORTES</small><strong id="wsprSpots">—</strong></div>
-          <div><small>ESTACIONES QUE ESCUCHARON</small><strong id="wsprRx">—</strong></div>
-          <div><small>MÁS LEJANA</small><strong id="wsprLejos">—</strong></div>
-          <div><small>BANDAS</small><strong id="wsprBandas">—</strong></div>
+          <div><small>Reportes</small><strong id="wsprSpots">—</strong></div>
+          <div><small>Estaciones que escucharon</small><strong id="wsprRx">—</strong></div>
+          <div><small>Más lejana</small><strong id="wsprLejos">—</strong></div>
+          <div><small>Bandas</small><strong id="wsprBandas">—</strong></div>
         </div>
         <div id="wsprMapa" class="wspr-mapa" role="img" aria-label="Mapa de las estaciones que recibieron la señal WSPR de CE3DJL">
           <span class="wspr-aviso">Cargando mapa…</span>
