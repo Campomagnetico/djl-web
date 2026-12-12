@@ -297,7 +297,49 @@ h2 { margin: 6px 0 0; font-size: 34px; line-height: 1.2; }
   align-items: center;
 }
 .inicio-texto { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; }
-.inicio .foto { flex: 1 1 380px; aspect-ratio: 16 / 10; }
+.inicio .foto { flex: 1 1 380px; aspect-ratio: 4 / 3; margin: 0; }
+
+/* Webcam en la portada */
+.webcam-vivo img { display: none; }
+.webcam-vivo.con-foto img, .webcam-vivo.en-timelapse img { display: block; }
+.webcam-vivo.con-foto::before { content: none; }
+.webcam-vivo .webcam-sello, .webcam-vivo .webcam-boton { display: none; }
+.webcam-vivo.con-foto .webcam-sello, .webcam-vivo.con-foto .webcam-boton { display: inline-flex; }
+.webcam-sello {
+  position: absolute; left: 12px; top: 12px; z-index: 2; align-items: center; gap: 6px;
+  background: rgba(5,15,27,.72); color: var(--text); border-radius: 999px; padding: 5px 12px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1.2px;
+}
+.webcam-sello:empty { display: none !important; }
+.webcam-sello .punto-vivo { color: var(--green); }
+.webcam-boton {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2; align-items: center; gap: 6px;
+  background: rgba(5,15,27,.78); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px 14px; font: inherit; font-size: 12px; letter-spacing: 1.5px; font-weight: 600; cursor: pointer;
+}
+.webcam-boton:hover, .webcam-boton:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+.webcam-boton[hidden] { display: none !important; }
+.webcam-panel {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  background: rgba(5,15,27,.82); border: 1px solid var(--border); border-radius: 12px;
+}
+.webcam-panel[hidden] { display: none; }
+.webcam-panel button {
+  flex: none; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--text); font-size: 13px; cursor: pointer;
+}
+.webcam-panel button:hover, .webcam-panel button:focus-visible { border-color: var(--cyan); color: var(--cyan); }
+.webcam-panel input[type="range"] { flex: 1; min-width: 60px; accent-color: var(--cyan); }
+.tl-hora { flex: none; min-width: 52px; color: var(--text); font-family: var(--mono); font-size: 13px; text-align: right; }
+.webcam-panel select {
+  flex: none; max-width: 120px; background: var(--panel-dark); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px; font: inherit; font-size: 12px;
+}
+@media (max-width: 550px) {
+  .webcam-panel { flex-wrap: wrap; }
+  .webcam-panel input[type="range"] { order: 5; flex-basis: 100%; }
+}
 
 .en-vivo { color: var(--green); font-size: 12px; letter-spacing: 3px; }
 .punto-vivo { animation: latido 1.6s ease-in-out infinite; }
@@ -719,11 +761,19 @@ footer {
       </div>
     </div>
 
-    <!-- Muestra la misma imagen de la webcam (webcam.jpg) cuando exista en el repositorio -->
-    <div class="foto" data-texto="Última imagen de la webcam del valle · próximamente">
-      <img src="webcam.jpg" alt="Vista actual del valle de Curacaví desde la estación CE3DJL"
-           onerror="this.remove()">
-    </div>
+    <!-- Webcam del valle: la ESP32-CAM envía una foto al Worker djl-camara (depósito R2) -->
+    <figure class="foto webcam-vivo" id="webcam" data-texto="Última imagen de la webcam del valle · próximamente">
+      <img id="webcamImg" alt="Vista del valle de Curacaví desde la estación CE3DJL">
+      <figcaption class="webcam-sello" id="webcamSello"></figcaption>
+      <button type="button" class="webcam-boton" id="webcamTimelapse">▶&#xFE0E; TIMELAPSE</button>
+      <div class="webcam-panel" id="webcamPanel" hidden>
+        <button type="button" class="tl-play" id="tlPlay" aria-label="Pausar timelapse">❚❚</button>
+        <input type="range" id="tlBarra" min="0" max="0" value="0" aria-label="Recorrer las fotos del día">
+        <span class="tl-hora" id="tlHora">Cargando…</span>
+        <select id="tlDia" aria-label="Elegir día"></select>
+        <button type="button" class="tl-cerrar" id="tlCerrar" aria-label="Volver a la foto en vivo">✕</button>
+      </div>
+    </figure>
   </section>
 
   <section id="clima" aria-labelledby="tituloClima">
@@ -1551,6 +1601,145 @@ document.addEventListener("keydown", (e) => {
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((ent, obs) => { if (ent.some((x) => x.isIntersecting)) { obs.disconnect(); iniciar(); } }, { rootMargin: "300px" }).observe(caja);
   } else iniciar();
+})();
+
+
+// WEBCAM DEL VALLE (Worker djl-camara + depósito R2): última foto y timelapse
+(function () {
+  const BASE = "https://djl-camara.djmunozl.workers.dev";
+  const TZ = "America/Santiago";
+  const REFRESCO_MS = 5 * 60000;          // revisa si hay foto nueva cada 5 minutos
+  const VIVO_MAX_MIN = 40;                // si la foto tiene más de 40 min, ya no se marca "en vivo"
+  const FPS = 6;                          // cuadros por segundo del timelapse
+
+  const caja = document.getElementById("webcam");
+  if (!caja) return;
+  const img = document.getElementById("webcamImg");
+  const sello = document.getElementById("webcamSello");
+  const btnTl = document.getElementById("webcamTimelapse");
+  const panel = document.getElementById("webcamPanel");
+  const btnPlay = document.getElementById("tlPlay");
+  const barra = document.getElementById("tlBarra");
+  const horaTl = document.getElementById("tlHora");
+  const selDia = document.getElementById("tlDia");
+  const btnCerrar = document.getElementById("tlCerrar");
+
+  const fHora = new Intl.DateTimeFormat("es-CL", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+  const fFecha = new Intl.DateTimeFormat("es-CL", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
+  let urlActual = null, modo = "vivo";
+
+  // ---------- Última foto ----------
+  async function cargarUltima() {
+    if (modo !== "vivo") return;
+    try {
+      const r = await fetch(BASE + "/ultima.jpg?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const tomada = r.headers.get("X-Tomada");
+      const blob = await r.blob();
+      const nueva = URL.createObjectURL(blob);
+      img.onload = () => { if (urlActual && urlActual !== nueva) URL.revokeObjectURL(urlActual); urlActual = nueva; };
+      img.src = nueva;
+      caja.classList.add("con-foto");
+      if (tomada) {
+        const t = new Date(tomada), min = (Date.now() - t) / 60000;
+        sello.replaceChildren();
+        if (min <= VIVO_MAX_MIN) {
+          const p = document.createElement("span"); p.className = "punto-vivo"; p.textContent = "●";
+          sello.append(p, " EN VIVO · " + fHora.format(t));
+        } else {
+          sello.append("ÚLTIMA FOTO · " + fFecha.format(t) + " " + fHora.format(t));
+        }
+      }
+    } catch (e) {
+      // sin foto todavía o servicio no disponible: queda el recuadro "próximamente"
+    }
+  }
+
+  // ---------- Timelapse ----------
+  let cuadros = [], idx = 0, reloj = null;
+
+  function mostrar(i) {
+    if (!cuadros.length) return;
+    idx = (i + cuadros.length) % cuadros.length;
+    img.src = cuadros[idx].img.src;
+    barra.value = idx;
+    horaTl.textContent = cuadros[idx].hora;
+  }
+  function play() {
+    if (cuadros.length < 2) return;
+    clearInterval(reloj);
+    reloj = setInterval(() => mostrar(idx + 1), 1000 / FPS);
+    btnPlay.textContent = "❚❚";
+    btnPlay.setAttribute("aria-label", "Pausar timelapse");
+  }
+  function pausa() {
+    clearInterval(reloj); reloj = null;
+    btnPlay.textContent = "▶︎";
+    btnPlay.setAttribute("aria-label", "Reproducir timelapse");
+  }
+
+  async function cargarDia(fecha) {
+    pausa();
+    horaTl.textContent = "Cargando…";
+    const r = await fetch(BASE + "/dia?fecha=" + fecha);
+    const datos = await r.json();
+    const lista = datos.fotos || [];
+    if (!lista.length) { cuadros = []; horaTl.textContent = "Sin fotos ese día"; barra.max = 0; return; }
+    // Precarga todas las fotos antes de reproducir
+    let listas = 0;
+    cuadros = lista.map((f) => {
+      const im = new Image();
+      im.onload = im.onerror = () => { listas++; horaTl.textContent = "Cargando " + Math.round(100 * listas / lista.length) + " %"; };
+      im.src = f.url;
+      return { hora: f.hora, img: im };
+    });
+    await Promise.all(cuadros.map((c) => c.img.decode().catch(() => {})));
+    barra.max = cuadros.length - 1;
+    mostrar(0);
+    play();
+  }
+
+  async function abrirTimelapse() {
+    modo = "timelapse";
+    caja.classList.add("en-timelapse");
+    sello.replaceChildren("TIMELAPSE");
+    panel.hidden = false;
+    btnTl.hidden = true;
+    try {
+      const r = await fetch(BASE + "/dias");
+      const { dias = [] } = await r.json();
+      selDia.replaceChildren(...dias.map((d) => {
+        const o = document.createElement("option");
+        o.value = d;
+        o.textContent = fFecha.format(new Date(d + "T12:00:00-03:00"));
+        return o;
+      }));
+      if (dias.length) await cargarDia(dias[0]);
+      else horaTl.textContent = "Aún no hay fotos";
+    } catch (e) {
+      horaTl.textContent = "No se pudo cargar el timelapse";
+    }
+  }
+
+  function cerrarTimelapse() {
+    pausa();
+    cuadros = [];
+    modo = "vivo";
+    caja.classList.remove("en-timelapse");
+    panel.hidden = true;
+    btnTl.hidden = false;
+    if (urlActual) img.src = urlActual;
+    cargarUltima();
+  }
+
+  btnTl.addEventListener("click", abrirTimelapse);
+  btnCerrar.addEventListener("click", cerrarTimelapse);
+  btnPlay.addEventListener("click", () => (reloj ? pausa() : play()));
+  barra.addEventListener("input", () => { pausa(); mostrar(Number(barra.value)); });
+  selDia.addEventListener("change", () => cargarDia(selDia.value));
+
+  cargarUltima();
+  setInterval(() => { if (!document.hidden) cargarUltima(); }, REFRESCO_MS);
 })();
 
 
