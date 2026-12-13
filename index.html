@@ -507,6 +507,18 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .wspr-leyenda { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 12px; font-family: var(--mono); }
 .wspr-leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: var(--c); vertical-align: -1px; }
 .acciones-tarjeta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+[hidden] { display: none !important; }
+
+/* HamClock */
+.tarjeta.hamclock { grid-column: 1 / -1; min-width: 0; }
+.hamclock-marco {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 5 / 3; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000;
+}
+.hamclock-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.hamclock-aviso { color: var(--muted); font-size: 14px; }
+.hamclock-nota { color: var(--muted); font-size: 12px; }
 .wspr-subtitulo { margin: 6px 0 0; font-size: 12px; letter-spacing: 2px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
 .wspr-bandas { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
 .wspr-bandas:empty { display: none; }
@@ -846,15 +858,16 @@ footer {
       </article>
 
       <article class="tarjeta">
-        <div class="tarjeta-cabeza"><h3>Receptor SDR</h3><span class="insignia preparacion">EN PREPARACIÓN</span></div>
-        <p>Receptor SDR remoto en Raspberry Pi para escuchar desde el navegador. Disponible próximamente.</p>
-        <span class="proximamente">PRÓXIMAMENTE</span>
+        <div class="tarjeta-cabeza"><h3>Receptor SDR</h3><span class="insignia preparacion" id="sdrEstado">EN PREPARACIÓN</span></div>
+        <p>Receptor SDR remoto en Raspberry Pi para escuchar desde el navegador.</p>
+        <span class="proximamente" id="sdrProximamente">PRÓXIMAMENTE</span>
+        <a class="boton" id="sdrBoton" href="https://sdr.djl.cl/" target="_blank" rel="noopener" hidden>ESCUCHAR EN VIVO ↗︎</a>
       </article>
 
       <article class="tarjeta">
         <div class="tarjeta-cabeza"><h3>HamClock</h3></div>
         <p>Reloj mundial de radioaficionados, propagación, hora UTC y condiciones globales.</p>
-        <button class="boton" type="button" onclick="openModule('hamclock')">ABRIR HAMCLOCK</button>
+        <a class="boton" href="#hamclock-vivo">VER HAMCLOCK ↓</a>
       </article>
 
       <article class="tarjeta">
@@ -916,6 +929,15 @@ footer {
             <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗︎</a>
           </div>
         </div>
+      </article>
+
+      <!-- HamClock en vivo: la Raspberry Pi la publica en hamclock.djl.cl con un túnel de Cloudflare -->
+      <article class="tarjeta hamclock" id="hamclock-vivo" aria-labelledby="tituloHamclock">
+        <div class="tarjeta-cabeza"><h3 id="tituloHamclock">HamClock · CE3DJL</h3><span class="insignia vivo" id="hamclockSello" hidden>EN VIVO</span></div>
+        <div class="hamclock-marco" id="hamclockMarco">
+          <span class="hamclock-aviso" id="hamclockAviso">HamClock en vivo · próximamente</span>
+        </div>
+        <small class="hamclock-nota">HamClock de la estación en tiempo real: hora UTC, propagación, condiciones solares y DX. Solo para ver; no se puede controlar desde aquí.</small>
       </article>
     </div>
   </section>
@@ -1742,6 +1764,36 @@ document.addEventListener("keydown", (e) => {
   setInterval(() => { if (!document.hidden) cargarUltima(); }, REFRESCO_MS);
 })();
 
+
+// HAMCLOCK EN VIVO (hamclock.djl.cl) Y RECEPTOR SDR (sdr.djl.cl)
+(function () {
+  const HAMCLOCK = "https://hamclock.djl.cl/live.html";
+  const marco = document.getElementById("hamclockMarco");
+
+  // Se muestra solo cuando hamclock.djl.cl responde, y solo cuando la tarjeta está por verse
+  function mostrarHamclock() {
+    fetch(HAMCLOCK, { mode: "no-cors", cache: "no-store" }).then(() => {
+      const f = document.createElement("iframe");
+      f.src = HAMCLOCK;
+      f.title = "HamClock de la estación CE3DJL en vivo";
+      f.loading = "lazy";
+      f.setAttribute("tabindex", "-1");
+      marco.replaceChildren(f);
+      document.getElementById("hamclockSello").hidden = false;
+    }).catch(() => {});
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); mostrarHamclock(); } }, { rootMargin: "400px" }).observe(marco);
+  } else mostrarHamclock();
+
+  // El botón del SDR aparece solo cuando sdr.djl.cl responde
+  fetch("https://sdr.djl.cl/", { mode: "no-cors", cache: "no-store" }).then(() => {
+    document.getElementById("sdrBoton").hidden = false;
+    document.getElementById("sdrProximamente").hidden = true;
+    const est = document.getElementById("sdrEstado");
+    est.textContent = "ENLACE"; est.className = "insignia vivo";
+  }).catch(() => {});
+})();
 
 // ÚLTIMOS QSO (Worker djl-qso)
 const QSO_URL = "https://djl-qso.djmunozl.workers.dev/";
