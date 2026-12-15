@@ -20,7 +20,7 @@
       <div class="menu-grupo">
         <button type="button" id="menuRadio" class="menu-boton{% if page.seccion == 'radio' %} activo{% endif %}" aria-expanded="false" aria-controls="submenuRadio">Radioafición <span aria-hidden="true">▾</span></button>
         <div class="submenu" id="submenuRadio" hidden>
-          {% for s in site.data.radio %}<a href="{{ s.url }}" style="--c:{{ s.color }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg><span>{{ s.nombre }}<small>{{ s.breve }}</small></span></a>
+          {% for s in site.data.radio %}<a href="{{ s.url }}" style="--c:{{ s.color }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg><span>{{ s.nombre }}</span></a>
           {% endfor %}
         </div>
       </div>
