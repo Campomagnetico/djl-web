@@ -12,6 +12,8 @@
   --sans: 'Space Grotesk', Arial, Helvetica, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --header-h: 84px;
+  /* En monitores grandes el contenido crece (hasta 1560 px) en vez de quedar chico al centro */
+  --ancho-max: clamp(1240px, 80vw, 1560px);
 }
 
 * { box-sizing: border-box; }
@@ -71,7 +73,7 @@ a:focus-visible, button:focus-visible {
 .cabecera.compacta { background: rgba(5,15,27,.96); }
 
 .cabecera-interior {
-  max-width: 1240px;
+  max-width: var(--ancho-max);
   margin: 0 auto;
   padding: 18px 32px;
   display: flex;
@@ -214,7 +216,7 @@ a:focus-visible, button:focus-visible {
 
 main {
   --margen-lateral: clamp(16px, 4vw, 32px);
-  max-width: 1240px;
+  max-width: var(--ancho-max);
   margin: 0 auto;
   padding: 0 var(--margen-lateral) 64px;
   display: flex;
@@ -816,19 +818,23 @@ footer {
 @media (max-width: 900px) { .radio-dos { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .qso-corta th:nth-child(6), .qso-corta td:nth-child(6) { display: none; } }
 
-/* Portada: cierre con Quién soy y Contacto (como el boceto A1/A3) */
+/* Portada: cierre simple con Quién soy y contacto por QRZ */
 .cierre {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center;
-  padding: 32px; border: 1px solid var(--border); border-radius: 18px;
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px 48px; align-items: end;
+  padding: clamp(22px, 3vw, 36px); border: 1px solid var(--border); border-radius: 18px;
   background: linear-gradient(135deg, rgba(13,29,48,.9), rgba(20,48,96,.55));
 }
-.cierre-texto { display: flex; flex-direction: column; gap: 12px; }
-.cierre-texto h2 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); }
+.cierre-texto { display: flex; flex-direction: column; gap: 10px; }
+.cierre-texto h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); }
 .cierre-texto h2 span { color: var(--cyan); }
-.cierre-texto p, .cierre-contacto p { margin: 0; color: var(--muted); line-height: 1.6; }
-.cierre-contacto { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: rgba(6,19,33,.45); }
-.cierre-contacto h3 { margin: 0; font-size: 18px; }
-@media (max-width: 850px) { .cierre { grid-template-columns: 1fr; padding: 22px; } }
+.cierre p { margin: 0; color: var(--muted); line-height: 1.6; }
+.cierre-contacto { display: flex; flex-direction: column; gap: 6px; padding-left: 28px; border-left: 1px solid var(--border); }
+.cierre-contacto h3 { margin: 0; font-size: 17px; }
+.cierre .ir { font-size: 15px; }
+@media (max-width: 850px) {
+  .cierre { grid-template-columns: 1fr; }
+  .cierre-contacto { padding-left: 0; border-left: 0; padding-top: 18px; border-top: 1px solid var(--border); }
+}
 
 /* Página Clima: relojes */
 .relojes-clima { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
@@ -924,3 +930,11 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
   .tarjeta-cabeza h3 { font-size: 16px; }
   .wspr-cifras div:nth-child(3), .wspr-cifras div:nth-child(4) { grid-column: 1 / -1; }
 }
+
+/* Monitores grandes: relojes algo más grandes */
+@media (min-width: 1600px) {
+  .reloj-c svg.medidor { max-width: 140px; }
+  .brujula { max-width: 120px !important; }
+}
+/* QSO de la portada: los indicativos no son enlaces (el detalle está en la página QSO) */
+.qso-tabla .indicativo { color: var(--cyan); font-family: var(--mono); font-weight: 600; }
