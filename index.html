@@ -10,7 +10,7 @@ scripts: [relojes, clima, webcam, wspr, hamclock, qso]
 
   <section class="inicio" id="inicio">
     <div class="inicio-titulo">
-      <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ, REGIÓN METROPOLITANA, CHILE</span>
+      <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ<span class="solo-ancho">, REGIÓN METROPOLITANA, CHILE</span></span>
       <h1>Estación de Observación y Experimentación <span>CE3DJL</span></h1>
       <p>Explorando la Tierra y el Universo desde Curacaví: clima en vivo, radioafición y astrofotografía.</p>
     </div>
@@ -19,11 +19,11 @@ scripts: [relojes, clima, webcam, wspr, hamclock, qso]
 {% include webcam.html %}
       <!-- Clima ahora: los datos los entrega el Worker djl-weather -->
       <div class="clima-actual" aria-labelledby="tituloClimaAhora">
+        <h2 class="solo-lector" id="tituloClimaAhora">Clima ahora</h2>
         <div class="clima-cabeza">
-          <h2 class="etiqueta-seccion" id="tituloClimaAhora">CLIMA AHORA</h2>
-          <a class="ir" href="/clima/">Ver clima completo →</a>
+          <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
+          <a class="ir" href="/clima/">Ver clima →</a>
         </div>
-        <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
 {% include relojes.html %}
       </div>
     </div>

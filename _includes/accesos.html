@@ -3,7 +3,7 @@
   {% for s in site.data.radio %}{% unless s.clave == include.sin %}
   <a href="{{ s.url }}" style="--c:{{ s.color }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg>
-    <span><b>{{ s.nombre }}</b>{% unless include.sin_breve %}<small {% if s.estado_sdr %}data-sdr="estado"{% endif %}>{{ s.breve }}</small>{% endunless %}</span>
+    <span><b>{% if include.sin_breve and s.corto %}<span class="nombre-largo">{{ s.nombre }}</span><span class="nombre-corto" aria-hidden="true">{{ s.corto }}</span>{% else %}{{ s.nombre }}{% endif %}</b>{% unless include.sin_breve %}<small {% if s.estado_sdr %}data-sdr="estado"{% endif %}>{{ s.breve }}</small>{% endunless %}</span>
   </a>
   {% endunless %}{% endfor %}
 </nav>
