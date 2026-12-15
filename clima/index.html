@@ -1,0 +1,90 @@
+---
+layout: base
+title: "Clima en vivo en Curacaví: temperatura, lluvia y webcam | djl.cl"
+description: "Temperatura, humedad, presión, viento y lluvia en Curacaví cada 10 minutos desde la estación LOGIA de CE3DJL, con historial de 30 días y timelapse de la webcam del valle."
+seccion: clima
+migas: [{nombre: "Clima", url: "/clima/"}]
+scripts: [clima, webcam, historial]
+---
+
+  <header class="pagina-cabeza">
+    <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ</span>
+    <h1>Clima en vivo en <span>Curacaví</span></h1>
+    <p>Estación meteorológica LOGIA de CE3DJL. Los datos se actualizan cada 10 minutos y la webcam toma una foto del valle cada 15 minutos, entre las 6:00 y las 21:45.</p>
+  </header>
+
+  <section class="clima-arriba" aria-label="Webcam del valle">
+{% include webcam.html %}
+    <div class="texto-lateral">
+      <h2>Webcam del valle</h2>
+      <p>La foto se actualiza sola. Con el botón <b>Timelapse</b> puedes ver todas las fotos de un día y elegir otra fecha en el selector.</p>
+      <p class="nota">La cámara es una ESP32-CAM instalada en la estación.</p>
+    </div>
+  </section>
+
+  <section id="clima" aria-labelledby="tituloClima">
+    <div class="seccion-cabeza">
+      <div>
+        <span class="etiqueta-seccion">CLIMA</span>
+        <h2 id="tituloClima">Condiciones actuales</h2>
+      </div>
+      <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
+    </div>
+
+    <div class="clima-grilla">
+      <div class="lectura"><small>TEMPERATURA</small><strong id="temp">-- °C</strong></div>
+      <div class="lectura"><small>HUMEDAD</small><strong id="hum">-- %</strong></div>
+      <div class="lectura"><small>PRESIÓN</small><strong id="bar">-- hPa</strong></div>
+      <div class="lectura"><small>VIENTO</small><strong id="wind">-- km/h</strong></div>
+      <div class="lectura"><small>DIRECCIÓN</small><strong id="direction">-- °</strong></div>
+      <div class="lectura"><small>PUNTO DE ROCÍO</small><strong id="dew">-- °C</strong></div>
+      <div class="lectura"><small>RÁFAGA</small><strong id="gust">-- km/h</strong></div>
+      <div class="lectura"><small>PRECIPITACIÓN</small><strong id="rain">-- mm</strong></div>
+    </div>
+
+    <div class="clima-pie">
+      <span>Estación meteorológica LOGIA · se actualiza cada 10 minutos</span>
+      <a class="boton" href="https://app.weathercloud.net/d3984253863#profile"
+         target="_blank" rel="noopener">VER EN WEATHERCLOUD ↗︎</a>
+    </div>
+
+    <!-- Historial: lo entrega el Worker djl-historia (una lectura cada 10 minutos) -->
+    <div class="historial" id="historial" aria-labelledby="tituloHistorial">
+      <div class="historial-cabeza">
+        <h3 id="tituloHistorial">Historial</h3>
+        <div class="filtros">
+          <div class="grupo-botones" role="group" aria-label="Rango de días">
+            <button type="button" data-dias="7" aria-pressed="true">7 días</button>
+            <button type="button" data-dias="15" aria-pressed="false">15 días</button>
+            <button type="button" data-dias="30" aria-pressed="false">30 días</button>
+          </div>
+          <div class="grupo-botones" role="group" aria-label="Variable">
+            <button type="button" data-var="temp" aria-pressed="true">Temperatura</button>
+            <button type="button" data-var="hum" aria-pressed="false">Humedad</button>
+            <button type="button" data-var="bar" aria-pressed="false">Presión</button>
+            <button type="button" data-var="viento" aria-pressed="false">Viento</button>
+            <button type="button" data-var="lluvia" aria-pressed="false">Lluvia</button>
+          </div>
+        </div>
+      </div>
+      <div class="historial-resumen" id="histResumen"></div>
+      <div class="historial-grafico" id="histGrafico" aria-label="Gráfico del historial; usa las flechas para recorrer los valores">
+        <span class="historial-aviso">Cargando historial…</span>
+      </div>
+      <div class="historial-leyenda" id="histLeyenda"></div>
+      <small class="historial-nota" id="histNota"></small>
+      <details class="historial-tabla">
+        <summary>Ver datos en tabla</summary>
+        <div class="qso-tabla-envoltura"><table class="qso-tabla" id="histTabla"></table></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="info-bloque" aria-labelledby="tituloLogia">
+    <h2 id="tituloLogia">Sobre la estación LOGIA</h2>
+    <p>Estación meteorológica de CE3DJL en Curacaví, Región Metropolitana. Mide temperatura, humedad, presión, viento, ráfagas, lluvia y punto de rocío, y publica sus datos cada 10 minutos en Weathercloud y en djl.cl.</p>
+    <div class="acciones">
+      <a class="boton primario" href="https://app.weathercloud.net/d3984253863#profile" target="_blank" rel="noopener">VER EN WEATHERCLOUD ↗︎</a>
+      <a class="boton" href="/estacion/">VER LA ESTACIÓN CE3DJL →</a>
+    </div>
+  </section>

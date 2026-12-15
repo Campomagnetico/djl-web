@@ -1,0 +1,75 @@
+---
+layout: base
+title: "Estación CE3DJL: equipos, antenas y datos | djl.cl"
+description: "Estación de radioaficionado CE3DJL en Curacaví, Chile: QTH, locator FF46lo, zonas CQ e ITU, equipos Yaesu FT-710 y FT-891 y antenas."
+seccion: estacion
+migas: [{nombre: "Estación", url: "/estacion/"}]
+scripts: [carrusel]
+---
+
+  <section id="estacion" aria-labelledby="tituloEstacion">
+    <div class="estacion">
+      <!-- Cada foto se muestra sola cuando su archivo existe en el repositorio -->
+      <!-- Carrusel: una foto a la vez; cambia sola cada 6 s o con clic.
+           Para agregar otra foto, copia un bloque <div class="diapo"> y cambia el archivo. -->
+      <div class="foto carrusel" data-texto="Fotos de la estación" aria-roledescription="carrusel" aria-label="Fotos de la estación CE3DJL">
+        <div class="diapo activa">
+          <img src="/foto-estacion.jpeg" alt="Estación CE3DJL: antenas sobre el valle de Curacaví"
+               loading="lazy" onerror="this.closest('.diapo').remove()">
+        </div>
+        <div class="diapo completa">
+          <img class="fondo" src="/foto-shark.jpeg" alt="" aria-hidden="true" loading="lazy">
+          <img src="/foto-shark.jpeg" alt="Cuarto de radio de CE3DJL: pantallas, transceptores y computadores"
+               loading="lazy" onerror="this.closest('.diapo').remove()">
+        </div>
+
+        <button class="carrusel-flecha anterior" type="button" aria-label="Foto anterior">‹</button>
+        <button class="carrusel-flecha siguiente" type="button" aria-label="Foto siguiente">›</button>
+        <div class="carrusel-puntos" role="group" aria-label="Elegir foto"></div>
+      </div>
+
+      <div class="estacion-texto">
+        <div>
+          <span class="etiqueta-seccion">ESTACIÓN</span>
+          <h1 id="tituloEstacion" class="h1-seccion">CE3DJL · Daniel Muñoz</h1>
+        </div>
+        <p>Radioafición, monitoreo meteorológico, propagación, radio digital y experimentación con SDR desde Curacaví.</p>
+
+        <div class="datos">
+          <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
+          <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
+          <div class="dato dato-ancho">
+            <span>Datos de la estación</span>
+            <dl class="ficha">
+              <div><dt>Locator</dt><dd>FF46lo</dd></div>
+              <div><dt>Zona CQ</dt><dd>12</dd></div>
+              <div><dt>Zona ITU</dt><dd>14</dd></div>
+              <div><dt>Continente</dt><dd>SA</dd></div>
+              <div><dt>DXCC</dt><dd>Chile</dd></div>
+            </dl>
+          </div>
+          <div class="dato">
+            <span>Equipos HF</span>
+            <ul>
+              <li>Yaesu FT⁠-⁠710</li>
+              <li>Yaesu FT⁠-⁠891</li>
+            </ul>
+          </div>
+          <div class="dato">
+            <span>Antenas</span>
+            <ul>
+              <li>Dipolo G5RV Jr</li>
+              <li>Dipolo ZS6BKW</li>
+              <li>Dipolo doble bazooka</li>
+              <li>Flower Pot (VHF-UHF)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
+        </div>
+      </div>
+    </div>
+  </section>
+

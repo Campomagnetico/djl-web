@@ -1,0 +1,45 @@
+---
+layout: base
+title: "Propagación WSPR en vivo desde Chile · CE3DJL | djl.cl"
+description: "Quién escucha la señal WSPR de CE3DJL desde Curacaví, Chile: mapa en vivo, reportes, estaciones, distancias y tarjetas por banda de las últimas 24 horas."
+seccion: radio
+migas: [{nombre: "Radioafición", url: "/radioaficion/"}, {nombre: "Propagación WSPR", url: "/radioaficion/propagacion-wspr/"}]
+mapa: true
+scripts: [wspr]
+---
+
+  <header class="pagina-cabeza">
+    <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> ÚLTIMAS 24 HORAS</span>
+    <h1>Propagación <span>WSPR</span> de CE3DJL</h1>
+    <p>Cada punto del mapa es una estación que recibió la señal WSPR transmitida desde Curacaví. La línea muestra la ruta de la señal y su color indica la banda.</p>
+  </header>
+
+  <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
+  <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
+    <div class="tarjeta-cabeza"><h2 id="tituloWspr" class="h3">Mapa de propagación</h2><span class="insignia vivo">EN VIVO</span></div>
+    <div id="wsprMapa" class="wspr-mapa wspr-mapa-grande" role="img" aria-label="Mapa de las estaciones que recibieron la señal WSPR de CE3DJL">
+      <span class="wspr-aviso">Cargando mapa…</span>
+    </div>
+    <div class="wspr-cifras">
+      <div><small>Reportes</small><strong id="wsprSpots">—</strong></div>
+      <div><small>Estaciones que escucharon</small><strong id="wsprRx">—</strong></div>
+      <div><small>Más lejana</small><strong id="wsprLejos">—</strong></div>
+      <div><small>Bandas</small><strong id="wsprBandas">—</strong></div>
+    </div>
+    <div class="wspr-leyenda" id="wsprLeyenda"></div>
+    <h3 class="wspr-subtitulo">Por banda · últimas 24 horas</h3>
+    <div class="wspr-bandas" id="wsprPorBanda"></div>
+    <div class="qso-pie">
+      <small id="wsprEstado">Fuente: wspr.live (datos de wsprnet.org)</small>
+      <div class="acciones-tarjeta">
+        <a class="boton" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=CE3DJL&amp;txrx=tx&amp;timerange=86400" target="_blank" rel="noopener">PSKREPORTER ↗︎</a>
+        <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗︎</a>
+      </div>
+    </div>
+  </article>
+
+  <section class="info-bloque" aria-labelledby="tituloQueEs">
+    <h2 id="tituloQueEs">Qué es WSPR y cómo leer esta página</h2>
+    <p>WSPR (Weak Signal Propagation Reporter) es un modo de radio de muy baja potencia. CE3DJL transmite una señal breve y las estaciones del mundo que la decodifican la reportan a WSPRnet. Así se ve en qué bandas y hacia dónde hay propagación en cada momento.</p>
+    <p><b>Km por watt</b> mide la distancia lograda por cada watt transmitido: sirve para comparar bandas y antenas. <b>Horas con reportes</b> muestra en qué horas de las últimas 24 la banda estuvo abierta.</p>
+  </section>

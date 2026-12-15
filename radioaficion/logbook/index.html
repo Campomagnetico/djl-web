@@ -1,0 +1,33 @@
+---
+layout: base
+title: "Logbook de CE3DJL: últimos QSO | djl.cl"
+description: "Últimos contactos (QSO) de la estación CE3DJL en Curacaví, Chile, desde su logbook de QRZ: indicativo, fecha, hora UTC, banda, modo y país."
+seccion: radio
+migas: [{nombre: "Radioafición", url: "/radioaficion/"}, {nombre: "Logbook y QSO", url: "/radioaficion/logbook/"}]
+scripts: [qso]
+---
+
+  <header class="pagina-cabeza">
+    <span class="etiqueta-seccion">LOGBOOK</span>
+    <h1>Últimos <span>QSO</span> de CE3DJL</h1>
+    <p>Contactos registrados en el logbook de QRZ de la estación.</p>
+  </header>
+
+  <!-- Últimos QSO: los entrega el Worker djl-qso desde el logbook de QRZ -->
+  <article class="tarjeta qso" aria-labelledby="tituloQso">
+    <div class="tarjeta-cabeza"><h2 id="tituloQso" class="h3">Últimos QSO realizados</h2><span class="insignia vivo">EN VIVO</span></div>
+    <div class="qso-tabla-envoltura">
+      <table class="qso-tabla">
+        <thead>
+          <tr><th>INDICATIVO</th><th>FECHA</th><th>UTC</th><th>BANDA</th><th>MODO</th><th>PAÍS</th></tr>
+        </thead>
+        <tbody id="qsoFilas">
+          <tr><td colspan="6">Cargando contactos…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="qso-pie">
+      <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
+      <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">VER LOGBOOK COMPLETO EN QRZ ↗︎</a>
+    </div>
+  </article>

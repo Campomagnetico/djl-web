@@ -1,0 +1,35 @@
+---
+layout: base
+title: "Radioafición en CE3DJL: WSPR, APRS, HamClock, SDR y DMR | djl.cl"
+description: "Los servicios de radio de la estación CE3DJL en Curacaví, Chile: propagación WSPR, APRS, HamClock en vivo, receptor SDR, BrandMeister DMR y logbook."
+seccion: radio
+migas: [{nombre: "Radioafición", url: "/radioaficion/"}]
+scripts: []
+---
+
+  <header class="pagina-cabeza">
+    <span class="etiqueta-seccion">RADIOAFICIÓN</span>
+    <h1>Radioafición en <span>CE3DJL</span></h1>
+    <p>Escuchar, seguir y analizar la actividad de la estación. Cada servicio tiene su página.</p>
+  </header>
+
+  <div class="lista-servicios">
+    {% for s in site.data.radio %}
+    <a class="servicio" href="{{ s.url }}" style="--c:{{ s.color }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg>
+      <span><b>{{ s.nombre }}</b><small>{{ s.descripcion }}</small></span>
+      <span class="flecha" aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <section class="info-bloque" aria-labelledby="tituloEnlaces">
+    <h2 id="tituloEnlaces">Enlaces externos</h2>
+    <div class="acciones">
+      <a class="boton" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">QRZ · CE3DJL ↗︎</a>
+      <a class="boton" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">APRS.fi ↗︎</a>
+      <a class="boton" href="https://hose.brandmeister.network/" target="_blank" rel="noopener">HOSELINE ↗︎</a>
+      <a class="boton" href="https://pskreporter.info/pskmap.html?preset&amp;callsign=CE3DJL&amp;txrx=tx&amp;timerange=86400" target="_blank" rel="noopener">PSKREPORTER ↗︎</a>
+      <a class="boton" href="https://wspr.rocks/" target="_blank" rel="noopener">WSPR.ROCKS ↗︎</a>
+    </div>
+  </section>

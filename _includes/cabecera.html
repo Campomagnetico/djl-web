@@ -1,0 +1,68 @@
+{% assign bandera = '<svg class="bandera" viewBox="0 0 30 20" role="img" aria-label="Bandera de Chile"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><polygon fill="#FFFFFF" points="5,2.3 5.71,4.03 7.57,4.16 6.15,5.36 6.59,7.17 5,6.19 3.41,7.17 3.85,5.36 2.43,4.16 4.29,4.03"/></svg>' %}
+<header class="cabecera" id="cabecera">
+  <div class="cabecera-interior">
+    <button class="boton-menu" id="abrirMenu" type="button"
+            aria-label="Abrir menú" aria-expanded="false" aria-controls="cajon">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+           stroke="#00d9ff" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+
+    <a class="marca" href="/">
+      <span class="marca-nombre">DJL<span>.CL</span><svg class="bandera bandera-movil" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#D52B1E"/><rect width="30" height="10" fill="#FFFFFF"/><rect width="10" height="10" fill="#0039A6"/><polygon fill="#FFFFFF" points="5,2.3 5.71,4.03 7.57,4.16 6.15,5.36 6.59,7.17 5,6.19 3.41,7.17 3.85,5.36 2.43,4.16 4.29,4.03"/></svg></span>
+      <span class="marca-sub">ESTACIÓN CE3DJL · CURACAVÍ, CHILE {{ bandera }}</span>
+    </a>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="/" {% if page.seccion == "inicio" %}class="activo" aria-current="page"{% endif %}>Inicio</a>
+      <a href="/clima/" {% if page.seccion == "clima" %}class="activo" aria-current="page"{% endif %}>Clima</a>
+      <div class="menu-grupo">
+        <button type="button" id="menuRadio" class="menu-boton{% if page.seccion == 'radio' %} activo{% endif %}" aria-expanded="false" aria-controls="submenuRadio">Radioafición <span aria-hidden="true">▾</span></button>
+        <div class="submenu" id="submenuRadio" hidden>
+          {% for s in site.data.radio %}<a href="{{ s.url }}" style="--c:{{ s.color }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg><span>{{ s.nombre }}<small>{{ s.breve }}</small></span></a>
+          {% endfor %}<a class="submenu-todo" href="/radioaficion/">Todo Radioafición →</a>
+        </div>
+      </div>
+      <a href="/estacion/" {% if page.seccion == "estacion" %}class="activo" aria-current="page"{% endif %}>Estación</a>
+      <a href="/quien-soy/" {% if page.seccion == "quien-soy" %}class="activo" aria-current="page"{% endif %}>Quién soy</a>
+    </nav>
+
+    <div class="relojes">
+      <div class="reloj">
+        <span class="reloj-etiqueta">UTC</span>
+        <span class="reloj-hora utc" id="clockUtc">--:--:--</span>
+      </div>
+      <div class="reloj">
+        <span class="reloj-etiqueta">HORA CHILE</span>
+        <span class="reloj-hora" id="clock">--:--:--</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="velo" id="velo"></div>
+
+<nav class="cajon" id="cajon" aria-label="Menú" aria-hidden="true">
+  <div class="cajon-cabeza">
+    <span class="marca-nombre">DJL<span>.CL</span></span>
+    <button class="cajon-cerrar" id="cerrarMenu" type="button" aria-label="Cerrar menú">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="#8ba6bd" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+  <a class="cajon-enlace" href="/">Inicio</a>
+  <a class="cajon-enlace" href="/clima/">Clima</a>
+  <a class="cajon-enlace" href="/radioaficion/">Radioafición</a>
+  {% for s in site.data.radio %}<a class="cajon-enlace cajon-sub" href="{{ s.url }}" style="--c:{{ s.color }}">{{ s.nombre }}</a>
+  {% endfor %}
+  <a class="cajon-enlace" href="/estacion/">Estación</a>
+  <a class="cajon-enlace" href="/quien-soy/">Quién soy</a>
+  <div class="cajon-pie">
+    <a class="boton primario" href="https://www.qrz.com/db/CE3DJL"
+       target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
+    <small>CE3DJL · CURACAVÍ · CHILE</small>
+  </div>
+</nav>
