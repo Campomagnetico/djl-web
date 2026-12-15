@@ -778,3 +778,71 @@ footer {
 @media (max-width: 550px) {
   .wspr-mapa-grande { height: 340px; }
 }
+
+/* ===== Etapa 28 ===== */
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Portada: accesos rápidos en fila sobre WSPR, y HamClock debajo */
+#radio { display: flex; flex-direction: column; gap: 16px; }
+.accesos.accesos-fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.accesos-fila a {
+  min-height: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--panel); transition: border-color .2s, transform .2s;
+}
+.accesos-fila a:last-child { border-bottom: 1px solid var(--border); }
+.accesos-fila a:hover { border-color: var(--c); transform: translateY(-2px); }
+.accesos-fila svg { flex: none; }
+@media (max-width: 980px) { .accesos.accesos-fila { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+
+/* Portada: cierre con Quién soy y Contacto (como el boceto A1/A3) */
+.cierre {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: center;
+  padding: 32px; border: 1px solid var(--border); border-radius: 18px;
+  background: linear-gradient(135deg, rgba(13,29,48,.9), rgba(20,48,96,.55));
+}
+.cierre-texto { display: flex; flex-direction: column; gap: 12px; }
+.cierre-texto h2 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); }
+.cierre-texto h2 span { color: var(--cyan); }
+.cierre-texto p, .cierre-contacto p { margin: 0; color: var(--muted); line-height: 1.6; }
+.cierre-contacto { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: rgba(6,19,33,.45); }
+.cierre-contacto h3 { margin: 0; font-size: 18px; }
+@media (max-width: 850px) { .cierre { grid-template-columns: 1fr; padding: 22px; } }
+
+/* Página Clima: relojes */
+.relojes-clima { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.reloj-c {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 12px 12px;
+  background: rgba(6,19,33,.45); border: 1px solid var(--border-soft, rgba(0,217,255,.1)); border-radius: 12px; min-width: 0;
+}
+.reloj-c > small { color: var(--muted); font-size: 12px; text-align: center; }
+.reloj-c > small:first-child { letter-spacing: .04em; }
+.reloj-c svg { display: block; width: 100%; max-width: 150px; }
+.reloj-c b { font-family: var(--mono); font-weight: 600; font-size: 16px; }
+.medidor .cifra { fill: var(--text); font: 600 17px var(--mono); text-anchor: middle; }
+.medidor .cifra .u { font-size: 10px; fill: var(--muted); font-weight: 400; }
+.medidor .pista { fill: none; stroke: #1d3049; stroke-width: 9; stroke-linecap: round; }
+.medidor .valor { fill: none; stroke: var(--c); stroke-width: 9; stroke-linecap: round; transition: d .6s; }
+.medidor .tope { fill: var(--muted); font: 10px var(--mono); text-anchor: middle; }
+.brujula { max-width: 128px !important; }
+.brujula .aro { fill: none; stroke: #1d3049; stroke-width: 2; }
+.brujula .marcas path { stroke: var(--muted); stroke-width: 1.5; }
+.brujula text { fill: var(--muted); font: 10px var(--mono); text-anchor: middle; }
+.brujula .aguja { fill: var(--cyan); }
+.brujula .eje { fill: var(--text); }
+.tendencia[data-sentido="sube"] { color: var(--green) !important; }
+.tendencia[data-sentido="baja"] { color: #ffb347 !important; }
+.reloj-c.ancho { grid-column: 1 / -1; align-items: stretch; }
+.reloj-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.reloj-fila small { color: var(--muted); font-size: 12px; }
+.curva { max-width: none !important; height: 60px; margin-top: 4px; }
+.curva .linea { fill: none; stroke: #e8795a; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.curva .fin { fill: #e8795a; }
+
+/* Celular: la cámara y el clima van uno debajo del otro en flujo normal
+   (evita que Safari superponga la cámara sobre la temperatura) */
+@media (max-width: 850px) {
+  .inicio, .inicio-grilla, .clima-arriba { display: block; }
+  .inicio > * + * { margin-top: 24px; }
+  .inicio-grilla > * + *, .clima-arriba > * + * { margin-top: 24px; }
+  .inicio-grilla .foto, .clima-arriba .foto { width: 100%; height: auto; }
+}

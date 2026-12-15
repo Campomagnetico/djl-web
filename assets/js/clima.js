@@ -36,6 +36,8 @@ function render(d) {
   show("rain", d.rain, " mm");
 
   const medida = d.epoch ? new Date(d.epoch * 1000) : new Date();
+  // Avisa a otros scripts de la página (por ejemplo, los relojes del clima)
+  document.dispatchEvent(new CustomEvent("djl:clima", { detail: d }));
   return medida;
 }
 
