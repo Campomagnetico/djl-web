@@ -142,11 +142,11 @@ a:focus-visible, button:focus-visible {
   padding: 10px 14px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--color-enlace);
+  color: var(--muted);
   border-bottom: 2px solid transparent;
   transition: color .15s, border-color .15s;
 }
-.menu a:hover { color: var(--color-enlace-hover); }
+.menu a:hover { color: var(--text); }
 .menu a.activo { color: var(--cyan); border-bottom-color: var(--cyan); }
 
 .relojes {
@@ -233,10 +233,8 @@ a:focus-visible, button:focus-visible {
   border-radius: 10px;
   font-size: 17px;
   font-weight: 500;
-  color: var(--color-enlace);
+  color: var(--text);
 }
-.cajon .cajon-titulo { color: var(--text); }
-.cajon a.cajon-enlace:hover { color: var(--color-enlace-hover); }
 .cajon a.cajon-enlace span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .cajon a.cajon-enlace.activo { color: var(--cyan); background: rgba(var(--color-acento-rgb), .12); }
 
@@ -705,9 +703,9 @@ footer {
 .menu-grupo { position: relative; }
 .menu-boton {
   background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
-  padding: 10px 14px; font: 500 15px var(--sans); color: var(--color-enlace);
+  padding: 10px 14px; font: 500 15px var(--sans); color: var(--muted);
 }
-.menu-boton:hover, .menu-boton[aria-expanded="true"] { color: var(--color-enlace-hover); }
+.menu-boton:hover, .menu-boton[aria-expanded="true"] { color: var(--text); }
 .menu-boton.activo { color: var(--cyan); border-bottom-color: var(--cyan); }
 .submenu {
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 25; min-width: 290px;
@@ -717,9 +715,9 @@ footer {
 .submenu[hidden] { display: none; }
 .menu .submenu a {
   display: flex; gap: 12px; align-items: center; padding: 9px 10px; border-radius: 8px; border: 0;
-  color: var(--color-enlace); font-size: 15px;
+  color: var(--text); font-size: 15px;
 }
-.menu .submenu a:hover { background: rgba(var(--color-acento-rgb), .08); color: var(--color-enlace-hover); }
+.menu .submenu a:hover { background: rgba(var(--color-acento-rgb), .08); color: var(--text); }
 .submenu svg, .accesos svg, .servicio svg {
   flex: none; width: 30px; height: 30px; padding: 5px; border-radius: 8px;
   border: 1px solid var(--c, var(--cyan)); color: var(--c, var(--cyan)); fill: none; stroke: currentColor;
@@ -727,7 +725,7 @@ footer {
 }
 .submenu small, .accesos small, .servicio small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
 .menu .submenu a.submenu-todo { color: var(--cyan); font-weight: 600; justify-content: flex-end; }
-.cajon a.cajon-enlace.cajon-sub { min-height: 42px; padding-left: 30px; font-size: 14px; color: var(--color-enlace); border-left: 2px solid var(--c, var(--cyan)); margin-left: 14px; border-radius: 0; }
+.cajon a.cajon-enlace.cajon-sub { min-height: 42px; padding-left: 30px; font-size: 14px; color: var(--muted); border-left: 2px solid var(--c, var(--cyan)); margin-left: 14px; border-radius: 0; }
 
 /* Migas de pan */
 .migas { margin-top: 28px; margin-bottom: -60px; color: var(--muted); font-size: 13px; }
