@@ -3,40 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071321">
+<meta name="theme-color" content="#0B111B">
 <meta name="robots" content="noindex">
 <title>Página no encontrada | djl.cl</title>
 <link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+:root {
+  --color-fondo: #0B111B;
+  --color-texto: #EDF2F7;
+  --color-texto-2: #94A3B8;
+  --color-acento: #58A6C4;
+  --color-borde: #253549;
+  --fuente-texto: 'Inter', Arial, Helvetica, sans-serif;
+}
 body {
   margin: 0;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at top, #102b48 0%, #071321 55%);
-  color: #e8f4ff;
-  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(ellipse at top, #16243A 0%, var(--color-fondo) 55%);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
   text-align: center;
   padding: 24px;
 }
-.code { color: #00d9ff; font-size: 64px; font-weight: 900; letter-spacing: 6px; }
-p { color: #8ba6bd; line-height: 1.6; }
+.code { color: var(--color-acento); font-size: 64px; font-weight: 900; letter-spacing: 6px; }
+p { color: var(--color-texto-2); line-height: 1.6; }
 a {
   display: inline-block;
   margin-top: 12px;
   text-decoration: none;
-  background: rgba(0,217,255,.1);
-  border: 1px solid rgba(0,217,255,.19);
-  color: #00d9ff;
+  background: rgba(88,166,196,.1);
+  border: 1px solid var(--color-acento);
+  color: var(--color-acento);
   border-radius: 8px;
   padding: 11px 16px;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 1px;
 }
-a:hover { background: #00d9ff; color: #061321; }
-a:focus-visible { outline: 2px solid #00d9ff; outline-offset: 3px; }
+a:hover { background: var(--color-acento); color: var(--color-fondo); }
+a:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
 </style>
 </head>
 <body>

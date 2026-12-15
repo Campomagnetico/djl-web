@@ -135,7 +135,7 @@
     const limites = [];
     for (const e of conPos) {
       const cfg = ESTACIONES[e.nombre] || {};
-      const m = L.circleMarker([e.lat, e.lng], { radius: 8, weight: 2, color: "#071321", fillColor: cfg.color || "#00d9ff", fillOpacity: 1 });
+      const m = L.circleMarker([e.lat, e.lng], { radius: 8, weight: 2, color: "#0B111B", fillColor: cfg.color || "#00d9ff", fillOpacity: 1 });
       const p = document.createElement("div");
       p.append(el("b", null, e.nombre), document.createElement("br"), (cfg.rol || "") + " · " + hace(e.ultima));
       m.bindPopup(p);
