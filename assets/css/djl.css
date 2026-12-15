@@ -959,7 +959,7 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
   .wspr .tarjeta-cabeza, .wspr-cifras, .wspr-leyenda, .wspr .qso-pie,
   .hamclock .tarjeta-cabeza, .hamclock .qso-pie,
   .pagina-cabeza, .migas, .estacion, .perfil, .lista-servicios,
-  main > .tarjeta:not(.wspr):not(.hamclock), main > section > .tarjeta:not(.wspr):not(.hamclock),
+  main > .tarjeta:not(.wspr):not(.hamclock):not(.sin-zoom), main > section > .tarjeta:not(.wspr):not(.hamclock):not(.sin-zoom),
   .historial-cabeza, .historial-resumen, .historial-leyenda, .historial-nota, .historial-tabla { zoom: var(--z); }
   .cabecera-interior { max-width: calc(var(--ancho-max) / var(--z)); }
   .wspr-mapa { height: clamp(420px, 30vw, 760px); }
@@ -980,3 +980,36 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 .ficha-cuadros small { color: var(--muted); font-size: 12.5px; }
 /* Menú del celular: "Radioafición" es solo un título del grupo */
 .cajon-titulo { cursor: default; }
+
+/* ===== APRS (etapa 34) ===== */
+.aprs-aviso { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.aprs-filas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.aprs-filas li { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--border-soft); }
+.aprs-filas li:last-child { border-bottom: 0; }
+.aprs-nombre { display: flex; flex-direction: column; min-width: 0; }
+.aprs-nombre b { font-family: var(--mono); color: var(--c); font-size: 15px; }
+.aprs-nombre small { color: var(--muted); font-size: 12.5px; }
+.aprs-cuando { margin-left: auto; color: var(--text); font-size: 13px; white-space: nowrap; }
+.aprs-punto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #4c5d70; }
+.aprs-punto.vivo { background: var(--green); box-shadow: 0 0 8px rgba(50,230,161,.6); }
+.aprs-punto.hoy { background: var(--amber); }
+.aprs-resumen .qso-pie small a { color: var(--muted); }
+.aprs-tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: -40px; }
+.aprs-tarjetas > .aprs-aviso { grid-column: 1 / -1; }
+.aprs-estacion { border-top: 3px solid var(--c); }
+.aprs-indicativo { font-family: var(--mono); color: var(--c); }
+.aprs-rol { border-color: var(--c); color: var(--c); }
+.aprs-escuchado { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.aprs-datos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.aprs-datos dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.aprs-estacion .qso-pie { margin-top: auto; }
+.aprs-mapa { height: clamp(320px, 34vw, 520px); }
+.leaflet-tooltip.aprs-etiqueta { background: rgba(7,19,33,.85); color: #e8f4ff; border: 1px solid rgba(0,217,255,.3); font: 600 11px var(--mono); box-shadow: none; }
+.leaflet-tooltip.aprs-etiqueta::before { display: none; }
+@media (max-width: 760px) { .aprs-tarjetas { grid-template-columns: 1fr; margin-top: -24px; } }
+@media (min-width: 1400px) { main > .aprs-tarjetas { zoom: var(--z); } }
+/* Mapa APRS: la cabecera y el pie crecen; el mapa no se escala (Leaflet mide su tamaño) */
+@media (min-width: 1400px) { .sin-zoom > .tarjeta-cabeza, .sin-zoom > .qso-pie { zoom: var(--z); } }
+.tarjeta .aprs-escuchado, .tarjeta .aprs-aviso { flex: none; }
+.aprs-escuchado { color: var(--text) !important; font-size: 15px !important; }
+.aprs-datos dd { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--text); }

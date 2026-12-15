@@ -1,10 +1,11 @@
 ---
 layout: base
-title: "APRS de CE3DJL: posición y actividad | djl.cl"
-description: "Qué es APRS y la actividad de los indicativos APRS de la estación CE3DJL en Curacaví, Chile: última escucha, iGates y ubicación."
+title: "APRS de CE3DJL: posición y actividad en vivo | djl.cl"
+description: "Actividad APRS en vivo de la estación CE3DJL: estación de Curacaví, iGate LoRa en Apoquindo, repetidor y móvil, con última escucha, iGate y ubicación."
 seccion: radio
 migas: [{nombre: "APRS", url: "/radioaficion/aprs/"}]
-scripts: []
+mapa: true
+scripts: [aprs]
 ---
 
   <header class="pagina-cabeza">
@@ -15,7 +16,22 @@ scripts: []
     </div>
   </header>
 
-  <article class="tarjeta" aria-labelledby="tituloPanel">
-    <div class="tarjeta-cabeza"><h2 id="tituloPanel" class="h3">Panel de actividad</h2><span class="insignia preparacion">EN DESARROLLO</span></div>
-    <p>Aquí se mostrará la actividad de los indicativos APRS de CE3DJL: estaciones escuchadas, recepciones, iGates, última escucha, estado del servidor, estación principal y ubicación.</p>
+  <!-- Datos en vivo: los entrega el Worker djl-aprs con la API de aprs.fi -->
+  <article class="tarjeta sin-zoom" aria-labelledby="tituloAprsMapa">
+    <div class="tarjeta-cabeza"><h2 id="tituloAprsMapa" class="h3">Dónde están</h2><span class="insignia preparacion" data-aprs-insignia>CARGANDO</span></div>
+    <div id="aprsMapa" class="wspr-mapa aprs-mapa" role="img" aria-label="Mapa con la última posición de cada indicativo APRS de CE3DJL">
+      <span class="wspr-aviso">Cargando mapa…</span>
+    </div>
+    <div class="qso-pie">
+      <small><span id="aprsEstado">Consultando aprs.fi…</span> · Datos: <a href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">aprs.fi</a></small>
+    </div>
+  </article>
+
+  <section class="aprs-tarjetas" id="aprsTarjetas" aria-label="Indicativos APRS de CE3DJL">
+    <p class="aprs-aviso">Consultando aprs.fi…</p>
+  </section>
+
+  <article class="tarjeta" aria-labelledby="tituloAprs24">
+    <div class="tarjeta-cabeza"><h2 id="tituloAprs24" class="h3">Últimas 24 horas</h2><span class="insignia preparacion">EN PREPARACIÓN</span></div>
+    <p class="aprs-aviso">Recepciones, estaciones escuchadas por los iGates y un resumen de las últimas estaciones: se calcularán desde la estación con los datos de APRS-IS.</p>
   </article>
