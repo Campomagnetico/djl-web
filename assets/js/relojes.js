@@ -116,7 +116,7 @@
     if (d.rain != null) porDia[hoy] = Math.max(porDia[hoy] ?? 0, Number(d.rain));
     const semana = Object.keys(porDia).sort().slice(-7).reduce((a, k) => a + porDia[k], 0);
     texto("rLluviaHoy", num(porDia[hoy] ?? d.rain, 1));
-    texto("rLluvia7", num(semana, 1) + " mm en los últimos 7 días");
+    texto("rLluvia7", "7 días: " + num(semana, 1) + " mm");
   }
 
   document.addEventListener("djl:clima", (e) => { actual = e.detail; pintar(); });

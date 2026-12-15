@@ -795,15 +795,15 @@ footer {
 .accesos-fila a:hover { border-color: var(--c); transform: translateY(-2px); }
 .accesos-fila svg { flex: none; }
 .accesos-fila b { font-size: clamp(13px, 1.15vw, 15px); line-height: 1.25; }
-/* Celular: una fila que se desliza, todos los cuadritos del mismo tamaño */
+/* Celular: los 5 cuadritos en una fila, iguales, con nombre corto */
+.nombre-corto { display: none; }
 @media (max-width: 600px) {
-  .accesos.accesos-fila {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px;
-    margin-inline: calc(-1 * var(--margen-lateral, 20px)); padding-inline: var(--margen-lateral, 20px);
-    scrollbar-width: none;
-  }
-  .accesos.accesos-fila::-webkit-scrollbar { display: none; }
-  .accesos-fila a { flex: 0 0 112px; scroll-snap-align: start; }
+  .accesos.accesos-fila { gap: 6px; }
+  .accesos-fila a { padding: 10px 2px; gap: 6px; border-radius: 10px; }
+  .accesos-fila svg { width: 30px; height: 30px; padding: 5px; }
+  .accesos-fila b { font-size: 11.5px; }
+  .nombre-largo { display: none; }
+  .nombre-corto { display: inline; }
 }
 
 /* Portada: últimos QSO y resumen APRS lado a lado */
@@ -891,6 +891,36 @@ footer {
 .radio-dos .tarjeta { grid-column: auto; }
 .accesos-fila a { justify-content: flex-start; }
 .accesos-fila svg { margin-top: 2px; }
-@media (max-width: 600px) { .accesos.accesos-fila { flex-direction: row; } }
 .reloj-fila { flex-wrap: wrap; row-gap: 2px; }
 .historial { padding: clamp(14px, 3vw, 22px); }
+
+/* Etapa 30: la portada cabe mejor en pantallas anchas pero bajas */
+h1 { font-size: clamp(32px, min(5vw, 7.5vh), 56px); }
+.inicio { margin-top: clamp(20px, 5vh, 48px); }
+.inicio-titulo { gap: 10px; }
+.clima-cabeza { align-items: center; }
+.clima-cabeza .ir { white-space: nowrap; }
+.lluvia-fila { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
+.lluvia-fila b { font-family: var(--mono); color: var(--text); margin-left: 4px; }
+.reloj-c svg.medidor { max-width: 128px; }
+.brujula { max-width: 112px !important; }
+.curva { height: 52px; }
+h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
+.inicio-titulo p { max-width: 80ch; }
+.reloj-c svg.medidor { max-width: 116px; }
+.brujula { max-width: 100px !important; }
+.reloj-c { padding: 8px 10px 10px; }
+
+/* Etapa 30: celular más compacto */
+.tarjeta { padding: clamp(14px, 3.6vw, 22px); }
+@media (max-width: 600px) {
+  .solo-ancho { display: none; }
+  h1 { font-size: clamp(28px, 8.2vw, 36px); line-height: 1.1; }
+  .inicio-titulo p { font-size: 15px; line-height: 1.5; }
+  .inicio-titulo { gap: 8px; }
+  .wspr-cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+  .wspr-cifras div { flex-direction: column; gap: 0; }
+  .wspr-cifras small { font-size: 12px; }
+  .tarjeta-cabeza h3 { font-size: 16px; }
+  .wspr-cifras div:nth-child(3), .wspr-cifras div:nth-child(4) { grid-column: 1 / -1; }
+}
