@@ -1,20 +1,20 @@
 :root {
   /* ===== Identidad DJL: colores y tipografías (cambiar aquí) ===== */
-  --color-fondo: #0B111B;          /* fondo principal */
-  --color-tarjeta: #141E2C;        /* tarjetas y módulos */
-  --color-tarjeta-oscura: #0F1723; /* zonas hundidas: mapas, pistas */
-  --color-borde: #253549;          /* bordes y separadores */
-  --color-texto: #EDF2F7;          /* textos principales */
-  --color-texto-2: #94A3B8;        /* textos secundarios */
-  --color-acento: #58A6C4;         /* botones, enlaces e iconos */
-  --color-acento-claro: #8CC4DA;   /* acento al pasar el cursor */
-  --color-acento-rgb: 88, 166, 196;
-  --color-fondo-rgb: 11, 17, 27;
-  --color-tarjeta-rgb: 20, 30, 44;
+  --color-fondo: #121416;          /* fondo principal */
+  --color-tarjeta: #1D2024;        /* tarjetas y módulos */
+  --color-tarjeta-oscura: #17191C; /* zonas hundidas: mapas, pistas */
+  --color-borde: #34383D;          /* bordes y separadores */
+  --color-texto: #F1F2F4;          /* textos principales */
+  --color-texto-2: #A5ABB3;        /* textos secundarios */
+  --color-acento: #8CAFC5;         /* botones, enlaces e iconos */
+  --color-acento-claro: #B4CEDD;   /* acento al pasar el cursor */
+  --color-acento-rgb: 140, 175, 197;
+  --color-fondo-rgb: 18, 20, 22;
+  --color-tarjeta-rgb: 29, 32, 36;
   --color-activo: #34D399;         /* conexión activa */
   --color-activo-rgb: 52, 211, 153;
   --color-aviso: var(--color-aviso);          /* en preparación / avisos (sin cambio) */
-  --color-inactivo: #64748B;       /* sin actividad */
+  --color-inactivo: #6E747C;       /* sin actividad */
   --fuente-texto: 'Inter', Arial, Helvetica, sans-serif;
   --fuente-datos: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
 
@@ -48,7 +48,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at top, #16243A 0%, var(--color-fondo) 55%) no-repeat, var(--bg);
+  background: radial-gradient(ellipse at top, #1D2024 0%, var(--color-fondo) 55%) no-repeat, var(--bg);
   color: var(--text);
   font-family: var(--sans);
   line-height: 1.5;
