@@ -1,5 +1,5 @@
 {% comment %} Lista compacta de accesos a las paginas de radio. Se usa con include accesos.html y el parametro sin, que omite un servicio. {% endcomment %}
-<nav class="accesos" aria-label="Servicios de radio">
+<nav class="accesos{% if include.clase %} {{ include.clase }}{% endif %}" aria-label="Servicios de radio">
   {% for s in site.data.radio %}{% unless s.clave == include.sin %}
   <a href="{{ s.url }}" style="--c:{{ s.color }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg>

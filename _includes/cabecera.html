@@ -24,7 +24,7 @@
           {% endfor %}<a class="submenu-todo" href="/radioaficion/">Todo Radioafición →</a>
         </div>
       </div>
-      <a href="/astronomia/" {% if page.seccion == "astronomia" %}class="activo" aria-current="page"{% endif %}>Astronomía</a>
+      <a href="/astrofotografia/" {% if page.seccion == "astrofotografia" %}class="activo" aria-current="page"{% endif %}>Astrofotografía</a>
       <a href="/estacion/" {% if page.seccion == "estacion" %}class="activo" aria-current="page"{% endif %}>Estación</a>
       <a href="/quien-soy/" {% if page.seccion == "quien-soy" %}class="activo" aria-current="page"{% endif %}>Quién soy</a>
     </nav>
@@ -59,7 +59,7 @@
   <a class="cajon-enlace" href="/radioaficion/">Radioafición</a>
   {% for s in site.data.radio %}<a class="cajon-enlace cajon-sub" href="{{ s.url }}" style="--c:{{ s.color }}">{{ s.nombre }}</a>
   {% endfor %}
-  <a class="cajon-enlace" href="/astronomia/">Astronomía</a>
+  <a class="cajon-enlace" href="/astrofotografia/">Astrofotografía</a>
   <a class="cajon-enlace" href="/estacion/">Estación</a>
   <a class="cajon-enlace" href="/quien-soy/">Quién soy</a>
   <div class="cajon-pie">

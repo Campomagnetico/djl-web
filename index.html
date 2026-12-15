@@ -1,18 +1,18 @@
 ---
 layout: base
-title: "CE3DJL · Estación de radioaficionado y clima en Curacaví | djl.cl"
-og_title: "CE3DJL · Estación de radioaficionado y clima en Curacaví"
-description: "Estación de radioaficionado CE3DJL en Curacaví, Chile: clima local en vivo, webcam del valle, propagación WSPR, APRS, HamClock, DMR y receptor SDR."
+title: "CE3DJL · Estación de Observación y Experimentación en Curacaví | djl.cl"
+og_title: "CE3DJL · Estación de Observación y Experimentación en Curacaví"
+description: "Explorando la Tierra y el Universo desde Curacaví, Chile: clima local en vivo, webcam del valle, propagación WSPR, HamClock, APRS, DMR, receptor SDR y astrofotografía."
 seccion: inicio
 mapa: true
-scripts: [clima, webcam, wspr, carrusel]
+scripts: [clima, webcam, wspr, hamclock]
 ---
 
   <section class="inicio" id="inicio">
     <div class="inicio-titulo">
       <span class="en-vivo"><span class="punto-vivo" aria-hidden="true">●</span> EN VIVO DESDE CURACAVÍ, REGIÓN METROPOLITANA, CHILE</span>
-      <h1>Estación de radioaficionado <span>CE3DJL</span></h1>
-      <p>Clima local en vivo, APRS, radio digital DMR, propagación WSPR y recepción SDR desde la estación CE3DJL.</p>
+      <h1>Estación de Observación y Experimentación <span>CE3DJL</span></h1>
+      <p>Explorando la Tierra y el Universo desde Curacaví: clima en vivo, radioafición y astrofotografía.</p>
     </div>
 
     <div class="inicio-grilla">
@@ -38,123 +38,55 @@ scripts: [clima, webcam, wspr, carrusel]
   <section id="radio" aria-labelledby="tituloRadio">
     <h2 id="tituloRadio" class="etiqueta-seccion">RADIOAFICIÓN</h2>
 
-    <div class="radio-grilla">
-      <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
-      <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
-        <div class="tarjeta-cabeza"><h3 id="tituloWspr">Propagación WSPR · últimas 24 horas</h3><span class="insignia vivo">EN VIVO</span></div>
-        <div id="wsprMapa" class="wspr-mapa" role="img" aria-label="Mapa de las estaciones que recibieron la señal WSPR de CE3DJL">
-          <span class="wspr-aviso">Cargando mapa…</span>
-        </div>
-        <div class="wspr-cifras">
-          <div><small>Reportes</small><strong id="wsprSpots">—</strong></div>
-          <div><small>Estaciones que escucharon</small><strong id="wsprRx">—</strong></div>
-          <div><small>Más lejana</small><strong id="wsprLejos">—</strong></div>
-          <div><small>Bandas</small><strong id="wsprBandas">—</strong></div>
-        </div>
-        <div class="wspr-leyenda" id="wsprLeyenda"></div>
-        <div class="qso-pie">
-          <small id="wsprEstado">Fuente: wspr.live (datos de wsprnet.org)</small>
-          <a class="ir" href="/radioaficion/propagacion-wspr/">Ver propagación →</a>
-        </div>
-      </article>
+    <!-- Accesos rápidos: salen de _data/radio.yml -->
+{% include accesos.html sin="wspr" clase="accesos-fila" %}
 
-      <div class="tarjeta radio-lateral">
-        <div class="tarjeta-cabeza"><h3>Más de la estación</h3></div>
-{% include accesos.html sin="wspr" %}
+    <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
+    <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
+      <div class="tarjeta-cabeza"><h3 id="tituloWspr">Propagación WSPR · últimas 24 horas</h3><span class="insignia vivo">EN VIVO</span></div>
+      <div id="wsprMapa" class="wspr-mapa" role="img" aria-label="Mapa de las estaciones que recibieron la señal WSPR de CE3DJL">
+        <span class="wspr-aviso">Cargando mapa…</span>
       </div>
-    </div>
+      <div class="wspr-cifras">
+        <div><small>Reportes</small><strong id="wsprSpots">—</strong></div>
+        <div><small>Estaciones que escucharon</small><strong id="wsprRx">—</strong></div>
+        <div><small>Más lejana</small><strong id="wsprLejos">—</strong></div>
+        <div><small>Bandas</small><strong id="wsprBandas">—</strong></div>
+      </div>
+      <div class="wspr-leyenda" id="wsprLeyenda"></div>
+      <div class="qso-pie">
+        <small id="wsprEstado">Fuente: wspr.live (datos de wsprnet.org)</small>
+        <a class="ir" href="/radioaficion/propagacion-wspr/">Ver propagación →</a>
+      </div>
+    </article>
+
+    <!-- HamClock en vivo: la Raspberry Pi lo publica en hamclock.djl.cl con un túnel de Cloudflare -->
+    <article class="tarjeta hamclock" aria-labelledby="tituloHamclock">
+      <div class="tarjeta-cabeza"><h3 id="tituloHamclock">HamClock en vivo</h3><span class="insignia vivo" id="hamclockSello" hidden>EN VIVO</span></div>
+      <div class="hamclock-marco" id="hamclockMarco">
+        <span class="hamclock-aviso" id="hamclockAviso">Conectando con HamClock…</span>
+      </div>
+      <div class="qso-pie">
+        <small class="hamclock-nota">Pantalla de la estación en tiempo real; solo para ver.</small>
+        <button type="button" class="boton" id="hamclockAmpliar" hidden>PANTALLA COMPLETA ⤢</button>
+      </div>
+    </article>
   </section>
 
-  <section id="estacion" aria-labelledby="tituloEstacion">
-    <div class="estacion">
-      <!-- Cada foto se muestra sola cuando su archivo existe en el repositorio -->
-      <!-- Carrusel: una foto a la vez; cambia sola cada 6 s o con clic.
-           Para agregar otra foto, copia un bloque <div class="diapo"> y cambia el archivo. -->
-      <div class="foto carrusel" data-texto="Fotos de la estación" aria-roledescription="carrusel" aria-label="Fotos de la estación CE3DJL">
-        <div class="diapo activa">
-          <img src="/foto-estacion.jpeg" alt="Estación CE3DJL: antenas sobre el valle de Curacaví"
-               loading="lazy" onerror="this.closest('.diapo').remove()">
-        </div>
-        <div class="diapo completa">
-          <img class="fondo" src="/foto-shark.jpeg" alt="" aria-hidden="true" loading="lazy">
-          <img src="/foto-shark.jpeg" alt="Cuarto de radio de CE3DJL: pantallas, transceptores y computadores"
-               loading="lazy" onerror="this.closest('.diapo').remove()">
-        </div>
-
-        <button class="carrusel-flecha anterior" type="button" aria-label="Foto anterior">‹</button>
-        <button class="carrusel-flecha siguiente" type="button" aria-label="Foto siguiente">›</button>
-        <div class="carrusel-puntos" role="group" aria-label="Elegir foto"></div>
-      </div>
-
-      <div class="estacion-texto">
-        <div>
-          <span class="etiqueta-seccion">ESTACIÓN</span>
-          <h2 id="tituloEstacion">CE3DJL · Daniel Muñoz</h2>
-        </div>
-        <p>Radioafición, monitoreo meteorológico, propagación, radio digital y experimentación con SDR desde Curacaví.</p>
-
-        <div class="datos">
-          <div class="dato"><span>QTH</span>Curacaví, Región Metropolitana</div>
-          <div class="dato"><span>Modos y servicios</span>APRS · DMR · WSPR · SDR</div>
-          <div class="dato dato-ancho">
-            <span>Datos de la estación</span>
-            <dl class="ficha">
-              <div><dt>Locator</dt><dd>FF46lo</dd></div>
-              <div><dt>Zona CQ</dt><dd>12</dd></div>
-              <div><dt>Zona ITU</dt><dd>14</dd></div>
-              <div><dt>Continente</dt><dd>SA</dd></div>
-              <div><dt>DXCC</dt><dd>Chile</dd></div>
-            </dl>
-          </div>
-          <div class="dato">
-            <span>Equipos HF</span>
-            <ul>
-              <li>Yaesu FT⁠-⁠710</li>
-              <li>Yaesu FT⁠-⁠891</li>
-            </ul>
-          </div>
-          <div class="dato">
-            <span>Antenas</span>
-            <ul>
-              <li>Dipolo G5RV Jr</li>
-              <li>Dipolo ZS6BKW</li>
-              <li>Dipolo doble bazooka</li>
-              <li>Flower Pot (VHF-UHF)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="acciones">
-          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
-          <a class="boton" href="/estacion/">VER LA ESTACIÓN →</a>
-        </div>
+  <!-- Cierre: la información completa está en las páginas Estación y Quién soy -->
+  <section class="cierre" aria-label="Estación y quién soy">
+    <div class="cierre-texto">
+      <span class="etiqueta-seccion">QUIÉN SOY</span>
+      <h2>Daniel Muñoz · <span>CE3DJL</span></h2>
+      <p>Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana. Ingeniero eléctrico y entusiasta de la tecnología.</p>
+      <div class="acciones">
+        <a class="boton" href="/estacion/">VER LA ESTACIÓN →</a>
+        <a class="boton" href="/quien-soy/">MÁS SOBRE MÍ →</a>
       </div>
     </div>
-  </section>
-
-
-  <section id="quien-soy" aria-labelledby="tituloQuienSoy">
-    <div class="perfil">
-      <!-- La foto se muestra sola cuando exista el archivo foto-daniel.jpeg en el repositorio -->
-      <div class="foto foto-retrato" data-texto="Foto de Daniel">
-        <img src="/foto-daniel.jpeg" alt="Daniel Muñoz, CE3DJL, en la cordillera"
-             loading="lazy" onerror="this.remove()">
-      </div>
-
-      <div class="perfil-texto">
-        <div>
-          <span class="etiqueta-seccion">QUIÉN SOY</span>
-          <h2 id="tituloQuienSoy">Daniel Muñoz</h2>
-        </div>
-
-        <p class="destacado">Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana.</p>
-
-        <p lang="en">My name is Daniel, I'm an Electrical Engineer and Technology enthusiast from Curacaví, CHILE.</p>
-
-        <div class="acciones">
-          <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
-          <a class="boton" href="/quien-soy/">MÁS SOBRE MÍ →</a>
-        </div>
-      </div>
+    <div class="cierre-contacto">
+      <h3>Contacto</h3>
+      <p>Escríbeme a través de mi perfil en QRZ.</p>
+      <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
     </div>
   </section>
