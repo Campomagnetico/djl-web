@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible {
   justify-content: center;
 }
 
-.cajon a.cajon-enlace {
+.cajon a.cajon-enlace, .cajon .cajon-titulo {
   text-decoration: none;
   display: flex;
   justify-content: space-between;
@@ -938,3 +938,45 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 }
 /* QSO de la portada: los indicativos no son enlaces (el detalle está en la página QSO) */
 .qso-tabla .indicativo { color: var(--cyan); font-family: var(--mono); font-weight: 600; }
+
+/* ===== Etapa 32: pantallas grandes =====
+   En monitores grandes todo crece en proporción (texto, relojes, tarjetas) en vez de
+   quedar chico al centro. --z sube según el ancho Y el alto de la pantalla, para que en
+   monitores anchos pero bajos el inicio siga cabiendo. Mapas y gráficos no se escalan
+   (miden su propio tamaño); solo se hacen más grandes. */
+:root { --z: 1; --ancho-base: 1320px; }
+@media (min-width: 1500px) and (min-height: 780px)  { :root { --z: 1.04; } }
+@media (min-width: 1800px) and (min-height: 900px)  { :root { --z: 1.06; } }
+@media (min-width: 1800px) and (min-height: 1040px) { :root { --z: 1.2; } }
+@media (min-width: 2300px) and (min-height: 1250px) { :root { --z: 1.4; } }
+@media (min-width: 3000px) and (min-height: 1250px) { :root { --z: 1.5; } }
+@media (min-width: 3400px) and (min-height: 1800px) { :root { --z: 1.85; } }
+@media (min-width: 1400px) {
+  :root { --ancho-max: min(calc(var(--ancho-base) * var(--z) * 1.2), 94vw); }
+  main { --margen-lateral: clamp(24px, 2.5vw, 64px); }
+  .cabecera-interior, footer,
+  .inicio-titulo, .clima-actual, #radio > h2, .accesos-fila, .radio-dos, .cierre,
+  .wspr .tarjeta-cabeza, .wspr-cifras, .wspr-leyenda, .wspr .qso-pie,
+  .hamclock .tarjeta-cabeza, .hamclock .qso-pie,
+  .pagina-cabeza, .migas, .estacion, .perfil, .lista-servicios,
+  main > .tarjeta:not(.wspr):not(.hamclock), main > section > .tarjeta:not(.wspr):not(.hamclock),
+  .historial-cabeza, .historial-resumen, .historial-leyenda, .historial-nota, .historial-tabla { zoom: var(--z); }
+  .cabecera-interior { max-width: calc(var(--ancho-max) / var(--z)); }
+  .wspr-mapa { height: clamp(420px, 30vw, 760px); }
+  .wspr-mapa-grande { height: clamp(520px, 36vw, 900px); }
+}
+/* Monitores ultra anchos (21:9): el contenido usa casi todo el ancho */
+@media (min-width: 1400px) and (min-aspect-ratio: 2/1) { :root { --ancho-max: 92vw; } }
+@media (min-width: 1400px) { .pagina-cabeza { max-width: none; } }
+
+/* Receptor SDR: equipos en cuadros ordenados */
+.ficha-cuadros { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 4px 0 0; }
+.ficha-cuadros div {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
+  border: 1px solid var(--border-soft); background: linear-gradient(160deg, rgba(20,44,72,.55), rgba(6,19,33,.55));
+}
+.ficha-cuadros dt { color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.ficha-cuadros dd { margin: 0; color: var(--cyan); font-family: var(--mono); font-weight: 600; font-size: 17px; }
+.ficha-cuadros small { color: var(--muted); font-size: 12.5px; }
+/* Menú del celular: "Radioafición" es solo un título del grupo */
+.cajon-titulo { cursor: default; }
