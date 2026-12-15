@@ -8,10 +8,11 @@
 
   // Cómo se presenta cada indicativo (el orden de la página es este)
   const ESTACIONES = {
-    "CE3DJL-10": { rol: "Estación principal", lugar: "Curacaví (Miraflores)", color: "#32e6a1" },
-    "CE3DJL-15": { rol: "iGate LoRa", lugar: "Apoquindo, Las Condes", color: "#00d9ff" },
-    "CE3DJL-8":  { rol: "Repetidor", lugar: null, color: "#ffb347" },
-    "CE3DJL-9":  { rol: "Móvil", lugar: "Auto", color: "#ff5ca8" }
+    // etiqueta: hacia qué lado del punto va el nombre en el mapa (para que no se tapen)
+    "CE3DJL-10": { rol: "Estación principal · iGate", lugar: "Curacaví (Miraflores)", color: "#32e6a1", etiqueta: "right" },
+    "CE3DJL-15": { rol: "iGate LoRa", lugar: "Apoquindo, Las Condes", color: "#00d9ff", etiqueta: "right" },
+    "CE3DJL-8":  { rol: "Repetidor", lugar: null, color: "#ffb347", etiqueta: "top" },
+    "CE3DJL-9":  { rol: "Móvil", lugar: "Auto", color: "#ff5ca8", etiqueta: "left" }
   };
   const ORDEN = Object.keys(ESTACIONES);
 
@@ -104,7 +105,6 @@
       if (e.encontrado) {
         fila("Último reporte", e.ultima ? fFecha.format(new Date(e.ultima * 1000)) : null);
         fila("Lugar", cfg.lugar);
-        fila("Comentario", e.comentario);
         fila("Entró a APRS-IS", entrada(e));
         fila("Estado", e.estado);
         if (e.velocidad) fila("Velocidad", Math.round(e.velocidad) + " km/h");
@@ -123,7 +123,8 @@
     if (!conPos.length) { cajaMapa.querySelector(".wspr-aviso")?.replaceChildren("Sin posiciones para mostrar."); return; }
     if (!mapa) {
       cajaMapa.replaceChildren();
-      mapa = L.map(cajaMapa, { scrollWheelZoom: false, maxZoom: 16 });
+      // Zoom máximo 12: las posiciones llegan aproximadas (~1 km) desde el Worker
+      mapa = L.map(cajaMapa, { scrollWheelZoom: false, maxZoom: 12 });
       L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 16,
         attribution: 'Mapa &copy; <a href="https://www.esri.com">Esri</a> · datos <a href="https://aprs.fi">aprs.fi</a>'
@@ -138,12 +139,14 @@
       const p = document.createElement("div");
       p.append(el("b", null, e.nombre), document.createElement("br"), (cfg.rol || "") + " · " + hace(e.ultima));
       m.bindPopup(p);
-      m.bindTooltip(e.nombre, { permanent: true, direction: "right", offset: [8, 0], className: "aprs-etiqueta" });
+      const lado = cfg.etiqueta || "right";
+      const desplaza = { right: [8, 0], left: [-8, 0], top: [0, -8], bottom: [0, 8] }[lado];
+      m.bindTooltip(e.nombre, { permanent: true, direction: lado, offset: desplaza, className: "aprs-etiqueta" });
       m.addTo(capa);
       limites.push([e.lat, e.lng]);
     }
-    if (limites.length > 1) mapa.fitBounds(limites, { padding: [40, 40], maxZoom: 13 });
-    else mapa.setView(limites[0], 12);
+    if (limites.length > 1) mapa.fitBounds(limites, { padding: [60, 60], maxZoom: 11 });
+    else mapa.setView(limites[0], 11);
   }
 
   // ---------- cargar ----------
