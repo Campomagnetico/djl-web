@@ -708,12 +708,12 @@ footer {
 .menu .submenu a:hover { background: rgba(var(--color-acento-rgb), .08); color: var(--text); }
 .submenu svg, .accesos svg, .servicio svg {
   flex: none; width: 30px; height: 30px; padding: 5px; border-radius: 8px;
-  border: 1px solid var(--cyan); color: var(--cyan); fill: none; stroke: currentColor;
+  border: 1px solid var(--c, var(--cyan)); color: var(--c, var(--cyan)); fill: none; stroke: currentColor;
   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
 .submenu small, .accesos small, .servicio small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 400; }
 .menu .submenu a.submenu-todo { color: var(--cyan); font-weight: 600; justify-content: flex-end; }
-.cajon a.cajon-enlace.cajon-sub { min-height: 42px; padding-left: 30px; font-size: 14px; color: var(--muted); border-left: 2px solid var(--cyan); margin-left: 14px; border-radius: 0; }
+.cajon a.cajon-enlace.cajon-sub { min-height: 42px; padding-left: 30px; font-size: 14px; color: var(--muted); border-left: 2px solid var(--c, var(--cyan)); margin-left: 14px; border-radius: 0; }
 
 /* Migas de pan */
 .migas { margin-top: 28px; margin-bottom: -60px; color: var(--muted); font-size: 13px; }
@@ -822,7 +822,7 @@ footer {
   flex-direction: column; justify-content: center; text-align: center; gap: 8px;
 }
 .accesos-fila a:last-child { border-bottom: 1px solid var(--border); }
-.accesos-fila a:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.accesos-fila a:hover { border-color: var(--c, var(--cyan)); transform: translateY(-2px); }
 .accesos-fila svg { flex: none; }
 .accesos-fila b { font-size: clamp(13px, 1.15vw, 15px); line-height: 1.25; }
 /* Celular: los 5 cuadritos en una fila, iguales, con nombre corto */
@@ -1044,3 +1044,6 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 
 /* Inicio en computador: los enlaces "Ver todos los QSO" y "Ver APRS" alineados abajo en ambas tarjetas */
 @media (min-width: 901px) { .radio-dos .tarjeta > .qso-pie { margin-top: auto; } }
+
+/* Etapa 39: los mapas no se montan sobre la cabecera ni el menú del celular */
+.leaflet-container { position: relative; z-index: 0; isolation: isolate; }
