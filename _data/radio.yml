@@ -1,0 +1,45 @@
+# Servicios de radio: alimentan el menú, el menú del celular, los accesos de la portada y la página Radioafición.
+# Para agregar un servicio, copia un bloque y cambia sus datos.
+- clave: wspr
+  nombre: Propagación WSPR
+  url: /radioaficion/propagacion-wspr/
+  color: "#00d9ff"
+  breve: Mapa y bandas · 24 h
+  descripcion: Quién escucha la señal de Curacaví en el mundo, en las últimas 24 horas.
+  icono: '<circle cx="6" cy="18" r="1.6"/><path d="M6 12a6 6 0 0 1 6 6M6 7a11 11 0 0 1 11 11"/>'
+- clave: aprs
+  nombre: APRS
+  url: /radioaficion/aprs/
+  color: "#32e6a1"
+  breve: Actividad de CE3DJL
+  descripcion: Posición y actividad APRS de los indicativos de CE3DJL.
+  icono: '<path d="M12 21s-6-5.6-6-10a6 6 0 1 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'
+- clave: hamclock
+  nombre: HamClock
+  url: /radioaficion/hamclock/
+  color: "#ffb347"
+  breve: En vivo desde la Raspberry Pi
+  descripcion: Reloj mundial de radioaficionados, propagación, hora UTC y condiciones solares.
+  icono: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
+- clave: sdr
+  nombre: Receptor SDR
+  url: /radioaficion/receptor-sdr/
+  color: "#9d8cff"
+  breve: Escuchar 40 m en vivo
+  estado_sdr: true
+  descripcion: Receptor SDR remoto en Raspberry Pi para escuchar la banda de 40 m desde el navegador.
+  icono: '<path d="M4 18h16M6 18V9m4 9V5m4 13v-7m4 7V8"/>'
+- clave: dmr
+  nombre: BrandMeister DMR
+  url: /radioaficion/brandmeister-dmr/
+  color: "#ff5ca8"
+  breve: Escuchar en Hoseline
+  descripcion: Voz digital DMR y acceso a Hoseline para escuchar los grupos activos.
+  icono: '<rect x="7" y="6" width="10" height="15" rx="2"/><path d="M10 6V2M10 10h4M10 13h4"/>'
+- clave: logbook
+  nombre: QSO
+  url: /radioaficion/logbook/
+  color: "#f2f20d"
+  breve: Últimos contactos
+  descripcion: Últimos contactos de CE3DJL desde el logbook de QRZ.
+  icono: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'
