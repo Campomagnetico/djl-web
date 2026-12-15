@@ -76,14 +76,14 @@ scripts: [relojes, clima, webcam, wspr, hamclock, qso]
             <thead>
               <tr><th>INDICATIVO</th><th>FECHA</th><th>UTC</th><th>BANDA</th><th>MODO</th><th>PAÍS</th></tr>
             </thead>
-            <tbody id="qsoFilas" data-max="5">
+            <tbody id="qsoFilas" data-max="5" data-enlaces="no">
               <tr><td colspan="6">Cargando contactos…</td></tr>
             </tbody>
           </table>
         </div>
         <div class="qso-pie">
           <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
-          <a class="ir" href="/radioaficion/logbook/">Ver todos →</a>
+          <a class="ir" href="/radioaficion/logbook/">Ver todos los QSO →</a>
         </div>
       </article>
 
@@ -100,27 +100,24 @@ scripts: [relojes, clima, webcam, wspr, hamclock, qso]
         </dl>
         <small class="hamclock-nota">Falta conectar los datos de aprs.fi: se necesita la clave de API de la cuenta de Daniel y confirmar sus 4 indicativos.</small>
         <div class="qso-pie">
-          <a class="ir" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">Ver en aprs.fi ↗︎</a>
-          <a class="ir" href="/radioaficion/aprs/">Página APRS →</a>
+          <span></span>
+          <a class="ir" href="/radioaficion/aprs/">Ver APRS →</a>
         </div>
       </article>
     </div>
   </section>
 
   <!-- Cierre: la información completa está en las páginas Estación y Quién soy -->
-  <section class="cierre" aria-label="Estación y quién soy">
+  <section class="cierre" aria-labelledby="tituloCierre">
     <div class="cierre-texto">
       <span class="etiqueta-seccion">QUIÉN SOY</span>
-      <h2>Daniel Muñoz · <span>CE3DJL</span></h2>
+      <h2 id="tituloCierre">Daniel Muñoz · <span>CE3DJL</span></h2>
       <p>Radioaficionado con indicativo CE3DJL en Curacaví, Región Metropolitana. Ingeniero eléctrico y entusiasta de la tecnología.</p>
-      <div class="acciones">
-        <a class="boton" href="/estacion/">VER LA ESTACIÓN →</a>
-        <a class="boton" href="/quien-soy/">MÁS SOBRE MÍ →</a>
-      </div>
+      <a class="ir" href="/quien-soy/">Más sobre mí →</a>
     </div>
     <div class="cierre-contacto">
       <h3>Contacto</h3>
       <p>Escríbeme a través de mi perfil en QRZ.</p>
-      <a class="boton primario" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">PERFIL EN QRZ ↗︎</a>
+      <a class="ir" href="https://www.qrz.com/db/CE3DJL" target="_blank" rel="noopener">Perfil en QRZ ↗︎</a>
     </div>
   </section>

@@ -2,6 +2,7 @@
 (function () {
 if (!document.getElementById("qsoFilas")) return;
 const MAX_QSO = Number(document.getElementById("qsoFilas").dataset.max || 0);   // 0 = todos los que entrega el Worker
+const CON_ENLACES = document.getElementById("qsoFilas").dataset.enlaces !== "no"; // en la portada no se enlaza a QRZ
 const hora = (f) => f.toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Santiago" });
 const QSO_URL = "https://djl-qso.djmunozl.workers.dev/";
 
@@ -27,6 +28,14 @@ function mostrarQsos(datos) {
     for (const q of (MAX_QSO ? datos.qsos.slice(0, MAX_QSO) : datos.qsos)) {
       const tr = document.createElement("tr");
       const tdCall = document.createElement("td");
+      if (!CON_ENLACES) {
+        tdCall.className = "indicativo";
+        tdCall.textContent = q.call;
+        tr.append(tdCall, celda(q.date, "mono"), celda(q.time_utc, "mono"),
+                  celda(q.band, "mono"), celda(q.mode), celda(q.country));
+        filas.appendChild(tr);
+        continue;
+      }
       const a = document.createElement("a");
       a.href = "https://www.qrz.com/db/" + encodeURIComponent(q.call);
       a.target = "_blank";
@@ -54,7 +63,7 @@ async function cargarQsos() {
     mostrarQsos(await res.json());
   } catch (e) {
     const filas = document.getElementById("qsoFilas");
-    if (filas.querySelector("a")) return; // ya hay una lista: se deja como está
+    if (filas.querySelector("a, .indicativo")) return; // ya hay una lista: se deja como está
     filas.replaceChildren();
     const tr = document.createElement("tr");
     const td = celda("No se pudo cargar el logbook en este momento.");
