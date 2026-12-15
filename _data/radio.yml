@@ -37,7 +37,7 @@
   descripcion: Voz digital DMR y acceso a Hoseline para escuchar los grupos activos.
   icono: '<rect x="7" y="6" width="10" height="15" rx="2"/><path d="M10 6V2M10 10h4M10 13h4"/>'
 - clave: logbook
-  nombre: Logbook y QSO
+  nombre: QSO
   url: /radioaficion/logbook/
   color: "#f2f20d"
   breve: Últimos contactos

@@ -698,7 +698,7 @@ footer {
 .inicio { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
 .inicio-titulo { display: flex; flex-direction: column; gap: 14px; }
 .inicio-titulo p { max-width: 62ch; }
-.inicio-grilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 32px; align-items: start; }
+.inicio-grilla { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 .inicio-grilla .foto { aspect-ratio: 4 / 3; margin: 0; }
 .clima-resumen { display: flex; flex-direction: column; gap: 6px; }
 .temp-grande { font-family: var(--mono); font-size: clamp(52px, 7vw, 80px); line-height: 1; font-weight: 600; color: var(--text); margin-top: 4px; }
@@ -709,14 +709,17 @@ footer {
 .clima-lista dd { margin: 0; font-family: var(--mono); font-weight: 600; font-size: 16px; }
 
 /* Portada: WSPR con los accesos a la derecha */
-.radio-grilla { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 24px; margin-top: 20px; align-items: start; }
+.radio-grilla { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; margin-top: 16px; align-items: stretch; }
 .radio-grilla .tarjeta.wspr { grid-column: auto; }
 .radio-lateral { display: flex; flex-direction: column; gap: 6px; }
+.radio-lateral .accesos { flex: 1; justify-content: space-around; }
+#radio > h2.etiqueta-seccion { margin: 0; font-size: 12px; }
 .accesos { display: flex; flex-direction: column; }
 .accesos a {
   display: flex; gap: 12px; align-items: center; min-height: 58px; padding: 8px 4px;
   border-bottom: 1px solid var(--border-soft); color: var(--text); text-decoration: none;
 }
+.accesos a:last-child { border-bottom: 0; }
 .accesos a:hover b { color: var(--c); }
 .accesos b { font-size: 15px; font-weight: 600; }
 
@@ -734,7 +737,14 @@ footer {
 .lista-puntos li { margin: 6px 0; }
 .lista-puntos b { color: var(--text); }
 .ficha-ancha { gap: 14px 36px; }
-.clima-arriba { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.clima-arriba { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.clima-actual { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.clima-grilla.compacta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.clima-grilla.compacta .lectura { padding: 10px 14px; }
+.clima-grilla.compacta .lectura strong { font-size: 20px; }
+.cielo { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.cielo-luna { width: 110px; height: 110px; flex: none; }
+.cielo-luna svg { width: 100%; height: 100%; display: block; }
 .clima-arriba .foto { aspect-ratio: 4 / 3; margin: 0; }
 .texto-lateral { display: flex; flex-direction: column; gap: 10px; }
 .texto-lateral p { margin: 0; color: var(--muted); line-height: 1.6; }

@@ -1,0 +1,35 @@
+---
+layout: base
+title: "Astronomía en Curacaví: Sol, Luna y cielo de hoy | djl.cl"
+description: "Salida y puesta del Sol, crepúsculo astronómico y fase de la Luna calculados para Curacaví, Chile, desde la estación CE3DJL."
+seccion: astronomia
+migas: [{nombre: "Astronomía", url: "/astronomia/"}]
+scripts: [astronomia]
+---
+
+  <header class="pagina-cabeza">
+    <span class="etiqueta-seccion">ASTRONOMÍA</span>
+    <h1><span>Astronomía</span></h1>
+  </header>
+
+  <!-- Cielo de hoy: se calcula en el navegador para Curacaví (33,4° S · 71,1° O), sin servicios externos -->
+  <article class="tarjeta" aria-labelledby="tituloCielo">
+    <div class="tarjeta-cabeza"><h2 id="tituloCielo" class="h3">Cielo de hoy en Curacaví</h2><span class="insignia vivo">CALCULADO</span></div>
+    <div class="cielo">
+      <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
+      <dl class="ficha ficha-ancha" id="cieloDatos">
+        <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
+        <div><dt>Se pone el Sol</dt><dd id="solPone">--:--</dd></div>
+        <div><dt>Duración del día</dt><dd id="solDura">--</dd></div>
+        <div><dt>Noche cerrada desde</dt><dd id="nocheDesde">--:--</dd></div>
+        <div><dt>Luna</dt><dd id="lunaFase">--</dd></div>
+        <div><dt>Próxima luna llena</dt><dd id="lunaLlena">--</dd></div>
+        <div><dt>Próxima luna nueva</dt><dd id="lunaNueva">--</dd></div>
+      </dl>
+    </div>
+    <small class="hamclock-nota">Horarios en hora de Chile. «Noche cerrada» es el fin del crepúsculo astronómico, cuando el cielo queda oscuro para observar.</small>
+  </article>
+
+  <article class="tarjeta" aria-labelledby="tituloTelescopio">
+    <div class="tarjeta-cabeza"><h2 id="tituloTelescopio" class="h3">Esta noche para el telescopio</h2><span class="insignia preparacion">EN PREPARACIÓN</span></div>
+  </article>

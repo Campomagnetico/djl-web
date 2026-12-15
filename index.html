@@ -16,6 +16,7 @@ scripts: [clima, webcam, wspr, carrusel]
     </div>
 
     <div class="inicio-grilla">
+{% include webcam.html %}
       <!-- Resumen del clima: los datos los entrega el Worker djl-weather -->
       <div class="clima-resumen" aria-labelledby="tituloClimaAhora">
         <span class="etiqueta-seccion" id="tituloClimaAhora">CLIMA AHORA</span>
@@ -31,14 +32,11 @@ scripts: [clima, webcam, wspr, carrusel]
         </dl>
         <a class="ir" href="/clima/">Ver clima completo →</a>
       </div>
-
-{% include webcam.html %}
     </div>
   </section>
 
   <section id="radio" aria-labelledby="tituloRadio">
-    <span class="etiqueta-seccion">RADIOAFICIÓN</span>
-    <h2 id="tituloRadio">¿Dónde se escucha Curacaví?</h2>
+    <h2 id="tituloRadio" class="etiqueta-seccion">RADIOAFICIÓN</h2>
 
     <div class="radio-grilla">
       <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
@@ -60,8 +58,8 @@ scripts: [clima, webcam, wspr, carrusel]
         </div>
       </article>
 
-      <div class="radio-lateral">
-        <span class="etiqueta-seccion">MÁS DE LA ESTACIÓN</span>
+      <div class="tarjeta radio-lateral">
+        <div class="tarjeta-cabeza"><h3>Más de la estación</h3></div>
 {% include accesos.html sin="wspr" %}
       </div>
     </div>
