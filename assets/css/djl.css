@@ -213,12 +213,13 @@ a:focus-visible, button:focus-visible {
 /* ---------- Contenido ---------- */
 
 main {
+  --margen-lateral: clamp(16px, 4vw, 32px);
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 32px 64px;
+  padding: 0 var(--margen-lateral) 64px;
   display: flex;
   flex-direction: column;
-  gap: 88px;
+  gap: clamp(56px, 8vw, 88px);
 }
 
 section { scroll-margin-top: calc(var(--header-h) + 12px); }
@@ -630,7 +631,7 @@ footer {
 }
 
 @media (max-width: 850px) {
-  main { padding: 0 20px 48px; gap: 64px; }
+  main { padding-bottom: 48px; }
   .inicio { margin-top: 24px; gap: 24px; }
   .clima-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -784,15 +785,36 @@ footer {
 
 /* Portada: accesos rápidos en fila sobre WSPR, y HamClock debajo */
 #radio { display: flex; flex-direction: column; gap: 16px; }
-.accesos.accesos-fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.accesos.accesos-fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px); }
 .accesos-fila a {
-  min-height: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px;
+  min-height: 0; padding: clamp(10px, 1.4vw, 16px) 10px; border: 1px solid var(--border); border-radius: 12px;
   background: var(--panel); transition: border-color .2s, transform .2s;
+  flex-direction: column; justify-content: center; text-align: center; gap: 8px;
 }
 .accesos-fila a:last-child { border-bottom: 1px solid var(--border); }
 .accesos-fila a:hover { border-color: var(--c); transform: translateY(-2px); }
 .accesos-fila svg { flex: none; }
-@media (max-width: 980px) { .accesos.accesos-fila { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+.accesos-fila b { font-size: clamp(13px, 1.15vw, 15px); line-height: 1.25; }
+/* Celular: una fila que se desliza, todos los cuadritos del mismo tamaño */
+@media (max-width: 600px) {
+  .accesos.accesos-fila {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px;
+    margin-inline: calc(-1 * var(--margen-lateral, 20px)); padding-inline: var(--margen-lateral, 20px);
+    scrollbar-width: none;
+  }
+  .accesos.accesos-fila::-webkit-scrollbar { display: none; }
+  .accesos-fila a { flex: 0 0 112px; scroll-snap-align: start; }
+}
+
+/* Portada: últimos QSO y resumen APRS lado a lado */
+.radio-dos { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.radio-dos .tarjeta { min-width: 0; }
+.qso-corta th:nth-child(3), .qso-corta td:nth-child(3) { display: none; }
+.aprs-ficha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.aprs-ficha dd { color: var(--muted); }
+.aprs-resumen .qso-pie { margin-top: auto; }
+@media (max-width: 900px) { .radio-dos { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .qso-corta th:nth-child(6), .qso-corta td:nth-child(6) { display: none; } }
 
 /* Portada: cierre con Quién soy y Contacto (como el boceto A1/A3) */
 .cierre {
@@ -846,3 +868,29 @@ footer {
   .inicio-grilla > * + *, .clima-arriba > * + * { margin-top: 24px; }
   .inicio-grilla .foto, .clima-arriba .foto { width: 100%; height: auto; }
 }
+
+/* Relojes también en la portada; la cámara acompaña la altura de los relojes */
+.clima-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; }
+.clima-cabeza h2 { margin: 0; }
+.inicio-grilla .clima-actual, .clima-arriba .clima-actual { gap: 10px; }
+.inicio-grilla .estado-clima, .clima-arriba .estado-clima { font-size: 13px; }
+@media (min-width: 851px) {
+  .inicio-grilla, .clima-arriba { align-items: stretch; }
+  .inicio-grilla .foto, .clima-arriba .foto { aspect-ratio: auto; min-height: 360px; height: 100%; }
+}
+.reloj-c { background: linear-gradient(160deg, rgba(20,44,72,.55), rgba(6,19,33,.55)); transition: border-color .2s; }
+.reloj-c:hover { border-color: var(--border); }
+.medidor .valor { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c) 45%, transparent)); }
+.brujula .aguja { filter: drop-shadow(0 0 4px rgba(0,217,255,.45)); }
+.curva-vacia { color: var(--muted); font-size: 12px; text-align: center; padding: 18px 0 8px; }
+.curva-vacia[hidden] { display: none; }
+.curva-vacia:not([hidden]) + .curva { display: none; }
+@media (max-width: 420px) { #rVientoTxt { font-size: 13.5px; white-space: nowrap; } }
+
+/* Ajustes de pantallas (etapa 29) */
+.radio-dos .tarjeta { grid-column: auto; }
+.accesos-fila a { justify-content: flex-start; }
+.accesos-fila svg { margin-top: 2px; }
+@media (max-width: 600px) { .accesos.accesos-fila { flex-direction: row; } }
+.reloj-fila { flex-wrap: wrap; row-gap: 2px; }
+.historial { padding: clamp(14px, 3vw, 22px); }
