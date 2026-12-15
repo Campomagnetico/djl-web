@@ -17,52 +17,7 @@ scripts: [relojes, clima, webcam, historial]
     <div class="clima-actual">
       <div class="tarjeta-cabeza"><h2 id="tituloClima" class="h3">Condiciones actuales</h2></div>
       <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
-      <!-- Relojes: los arcos los dibuja relojes.js; los números los pone clima.js -->
-      <div class="relojes-clima" id="relojesClima">
-        <div class="reloj-c">
-          <small>Viento</small>
-          <svg viewBox="0 0 120 120" class="brujula" aria-hidden="true">
-            <circle cx="60" cy="60" r="44" class="aro"/>
-            <g class="marcas"><path d="M60 14v8M60 98v8M14 60h8M98 60h8"/></g>
-            <text x="60" y="11">N</text><text x="60" y="118">S</text><text x="112" y="63.5">E</text><text x="8" y="63.5">O</text>
-            <g id="rAguja" hidden><path d="M60 26 L66 60 L60 94 L54 60 Z" class="aguja"/><circle cx="60" cy="60" r="4" class="eje"/></g>
-          </svg>
-          <b id="rVientoTxt">— km/h</b>
-          <small id="rRafaga">ráfaga —</small>
-          <span class="solo-lector">Viento <span id="wind">--</span>, dirección <span id="direction">--</span>, ráfaga <span id="gust">--</span></span>
-        </div>
-        <div class="reloj-c" style="--c:#f2b84b">
-          <small>Presión</small>
-          <svg viewBox="0 0 120 106" class="medidor" id="rBar" aria-hidden="true"><path class="pista"/><path class="valor"/>
-            <text x="60" y="64" class="cifra"><tspan class="n">--</tspan><tspan class="u" dx="2">hPa</tspan></text>
-            <text x="24" y="105" class="tope">970</text><text x="96" y="105" class="tope">1050</text></svg>
-          <small class="tendencia" id="rBarTend"></small>
-        </div>
-        <div class="reloj-c" style="--c:#e8795a">
-          <small>Temperatura</small>
-          <svg viewBox="0 0 120 106" class="medidor" id="rTemp" aria-hidden="true"><path class="pista"/><path class="valor"/>
-            <text x="60" y="64" class="cifra"><tspan class="n">--</tspan><tspan class="u" dx="2">°C</tspan></text>
-            <text x="24" y="105" class="tope">-5</text><text x="96" y="105" class="tope">40</text></svg>
-          <small id="rTempMinMax"></small>
-        </div>
-        <div class="reloj-c" style="--c:#5ab4e8">
-          <small>Humedad</small>
-          <svg viewBox="0 0 120 106" class="medidor" id="rHum" aria-hidden="true"><path class="pista"/><path class="valor"/>
-            <text x="60" y="64" class="cifra"><tspan class="n">--</tspan><tspan class="u" dx="2">%</tspan></text>
-            <text x="24" y="105" class="tope">0</text><text x="96" y="105" class="tope">100</text></svg>
-          <small id="rRocio">punto de rocío —</small>
-          <span class="solo-lector">Temperatura <span id="temp">--</span>, humedad <span id="hum">--</span>, presión <span id="bar">--</span>, punto de rocío <span id="dew">--</span></span>
-        </div>
-        <div class="reloj-c ancho">
-          <div class="reloj-fila"><small>Temperatura · últimas 24 h</small><small id="rCurvaRango"></small></div>
-          <svg viewBox="0 0 300 60" preserveAspectRatio="none" class="curva" id="rCurva" aria-hidden="true"><path class="linea"/><circle class="fin" r="0"/></svg>
-        </div>
-        <div class="reloj-c ancho">
-          <div class="reloj-fila"><small>Lluvia hoy</small><b><span id="rLluviaHoy">—</span> <small>mm</small></b></div>
-          <small id="rLluvia7"></small>
-          <span class="solo-lector">Precipitación <span id="rain">--</span></span>
-        </div>
-      </div>
+{% include relojes.html %}
     </div>
   </section>
 

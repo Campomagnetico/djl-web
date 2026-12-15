@@ -1,9 +1,9 @@
-{% comment %} Lista compacta de accesos a las paginas de radio. Se usa con include accesos.html y el parametro sin, que omite un servicio. {% endcomment %}
+{% comment %} Lista compacta de accesos a las paginas de radio. Se usa con include accesos.html el parametro sin (omite un servicio), clase (clase extra) y sin_breve (sin la descripcion corta). {% endcomment %}
 <nav class="accesos{% if include.clase %} {{ include.clase }}{% endif %}" aria-label="Servicios de radio">
   {% for s in site.data.radio %}{% unless s.clave == include.sin %}
   <a href="{{ s.url }}" style="--c:{{ s.color }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg>
-    <span><b>{{ s.nombre }}</b><small {% if s.estado_sdr %}data-sdr="estado"{% endif %}>{{ s.breve }}</small></span>
+    <span><b>{{ s.nombre }}</b>{% unless include.sin_breve %}<small {% if s.estado_sdr %}data-sdr="estado"{% endif %}>{{ s.breve }}</small>{% endunless %}</span>
   </a>
   {% endunless %}{% endfor %}
 </nav>

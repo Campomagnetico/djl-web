@@ -51,6 +51,8 @@
     const svg = document.getElementById("rCurva");
     if (!svg) return;
     const linea = svg.querySelector(".linea"), fin = svg.querySelector(".fin");
+    const vacio = document.getElementById("rCurvaVacia");
+    if (vacio) { vacio.hidden = puntos.length >= 2; if (hist) vacio.textContent = "Aún no hay lecturas de las últimas 24 horas."; }
     if (puntos.length < 2) { linea.setAttribute("d", ""); fin.setAttribute("r", 0); return; }
     const W = 300, H = 60, m = 4;
     const t0 = puntos[0].ms, t1 = puntos[puntos.length - 1].ms;
@@ -73,7 +75,8 @@
     reloj("rBar", bar, 970, 1050, 1);
     reloj("rHum", d.hum != null ? Number(d.hum) : null, 0, 100, 0);
     brujula(d.wdir);
-    texto("rVientoTxt", num(kmh(d.wspd), 1) + " km/h · " + cardinal(d.wdir));
+    const v = kmh(d.wspd);
+    texto("rVientoTxt", num(v, 1) + " km/h · " + cardinal(d.wdir));
     texto("rRafaga", "ráfaga " + num(kmh(d.wspdhi), 1) + " km/h");
     texto("rRocio", "punto de rocío " + num(d.dew, 1) + "°");
 
@@ -125,7 +128,10 @@
       const datos = await r.json();
       hist = (datos.puntos || []).map((p) => ({ ...p, ms: p.t * 1000 })).sort((a, b) => a.ms - b.ms);
       pintar();
-    } catch (e) { /* sin historial: los relojes muestran solo la lectura actual */ }
+    } catch (e) {
+      // sin historial: los relojes muestran solo la lectura actual
+      if (!hist) texto("rCurvaVacia", "Historial no disponible por ahora.");
+    }
   }
   pintar();
   cargarHistorial();

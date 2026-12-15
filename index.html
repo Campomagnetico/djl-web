@@ -5,7 +5,7 @@ og_title: "CE3DJL · Estación de Observación y Experimentación en Curacaví"
 description: "Explorando la Tierra y el Universo desde Curacaví, Chile: clima local en vivo, webcam del valle, propagación WSPR, HamClock, APRS, DMR, receptor SDR y astrofotografía."
 seccion: inicio
 mapa: true
-scripts: [clima, webcam, wspr, hamclock]
+scripts: [relojes, clima, webcam, wspr, hamclock, qso]
 ---
 
   <section class="inicio" id="inicio">
@@ -17,20 +17,14 @@ scripts: [clima, webcam, wspr, hamclock]
 
     <div class="inicio-grilla">
 {% include webcam.html %}
-      <!-- Resumen del clima: los datos los entrega el Worker djl-weather -->
-      <div class="clima-resumen" aria-labelledby="tituloClimaAhora">
-        <span class="etiqueta-seccion" id="tituloClimaAhora">CLIMA AHORA</span>
-        <strong class="temp-grande" id="temp">-- °C</strong>
+      <!-- Clima ahora: los datos los entrega el Worker djl-weather -->
+      <div class="clima-actual" aria-labelledby="tituloClimaAhora">
+        <div class="clima-cabeza">
+          <h2 class="etiqueta-seccion" id="tituloClimaAhora">CLIMA AHORA</h2>
+          <a class="ir" href="/clima/">Ver clima completo →</a>
+        </div>
         <span class="estado-clima" id="weatherStatus">Conectando con la estación meteorológica…</span>
-        <dl class="clima-lista">
-          <div><dt>Humedad</dt><dd id="hum">-- %</dd></div>
-          <div><dt>Presión</dt><dd id="bar">-- hPa</dd></div>
-          <div><dt>Viento</dt><dd id="wind">-- km/h</dd></div>
-          <div><dt>Dirección</dt><dd id="direction">-- °</dd></div>
-          <div><dt>Ráfaga</dt><dd id="gust">-- km/h</dd></div>
-          <div><dt>Precipitación</dt><dd id="rain">-- mm</dd></div>
-        </dl>
-        <a class="ir" href="/clima/">Ver clima completo →</a>
+{% include relojes.html %}
       </div>
     </div>
   </section>
@@ -39,7 +33,7 @@ scripts: [clima, webcam, wspr, hamclock]
     <h2 id="tituloRadio" class="etiqueta-seccion">RADIOAFICIÓN</h2>
 
     <!-- Accesos rápidos: salen de _data/radio.yml -->
-{% include accesos.html sin="wspr" clase="accesos-fila" %}
+{% include accesos.html sin="wspr" clase="accesos-fila" sin_breve="si" %}
 
     <!-- Propagación WSPR en vivo: datos públicos de wspr.live (copia de wsprnet.org) -->
     <article class="tarjeta wspr" id="wspr-vivo" aria-labelledby="tituloWspr">
@@ -71,6 +65,46 @@ scripts: [clima, webcam, wspr, hamclock]
         <button type="button" class="boton" id="hamclockAmpliar" hidden>PANTALLA COMPLETA ⤢</button>
       </div>
     </article>
+
+    <!-- Debajo de HamClock: últimos QSO y resumen APRS -->
+    <div class="radio-dos">
+      <!-- Últimos 5 QSO: los entrega el Worker djl-qso desde el logbook de QRZ -->
+      <article class="tarjeta qso" aria-labelledby="tituloQsoInicio">
+        <div class="tarjeta-cabeza"><h3 id="tituloQsoInicio">Últimos QSO</h3><span class="insignia vivo">EN VIVO</span></div>
+        <div class="qso-tabla-envoltura">
+          <table class="qso-tabla qso-corta">
+            <thead>
+              <tr><th>INDICATIVO</th><th>FECHA</th><th>UTC</th><th>BANDA</th><th>MODO</th><th>PAÍS</th></tr>
+            </thead>
+            <tbody id="qsoFilas" data-max="5">
+              <tr><td colspan="6">Cargando contactos…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qso-pie">
+          <small id="qsoEstado">Fuente: logbook QRZ de CE3DJL</small>
+          <a class="ir" href="/radioaficion/logbook/">Ver todos →</a>
+        </div>
+      </article>
+
+      <!-- Resumen APRS: se llenará con los datos de aprs.fi cuando esté la API key de Daniel -->
+      <article class="tarjeta aprs-resumen" aria-labelledby="tituloAprsInicio">
+        <div class="tarjeta-cabeza"><h3 id="tituloAprsInicio">APRS · CE3DJL</h3><span class="insignia preparacion">EN DESARROLLO</span></div>
+        <dl class="ficha aprs-ficha">
+          <div><dt>Estación principal</dt><dd>—</dd></div>
+          <div><dt>Última escucha</dt><dd>—</dd></div>
+          <div><dt>Recibido por (iGate)</dt><dd>—</dd></div>
+          <div><dt>Ubicación</dt><dd>—</dd></div>
+          <div><dt>Recepciones 24 h</dt><dd>—</dd></div>
+          <div><dt>Estaciones escuchadas</dt><dd>—</dd></div>
+        </dl>
+        <small class="hamclock-nota">Falta conectar los datos de aprs.fi: se necesita la clave de API de la cuenta de Daniel y confirmar sus 4 indicativos.</small>
+        <div class="qso-pie">
+          <a class="ir" href="https://aprs.fi/#!call=CE3DJL" target="_blank" rel="noopener">Ver en aprs.fi ↗︎</a>
+          <a class="ir" href="/radioaficion/aprs/">Página APRS →</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- Cierre: la información completa está en las páginas Estación y Quién soy -->
