@@ -21,7 +21,7 @@
         <button type="button" id="menuRadio" class="menu-boton{% if page.seccion == 'radio' %} activo{% endif %}" aria-expanded="false" aria-controls="submenuRadio">Radioafición <span aria-hidden="true">▾</span></button>
         <div class="submenu" id="submenuRadio" hidden>
           {% for s in site.data.radio %}<a href="{{ s.url }}" style="--c:{{ s.color }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ s.icono }}</svg><span>{{ s.nombre }}<small>{{ s.breve }}</small></span></a>
-          {% endfor %}<a class="submenu-todo" href="/radioaficion/">Todo Radioafición →</a>
+          {% endfor %}
         </div>
       </div>
       <a href="/astrofotografia/" {% if page.seccion == "astrofotografia" %}class="activo" aria-current="page"{% endif %}>Astrofotografía</a>
@@ -56,7 +56,7 @@
   </div>
   <a class="cajon-enlace" href="/">Inicio</a>
   <a class="cajon-enlace" href="/clima/">Clima</a>
-  <a class="cajon-enlace" href="/radioaficion/">Radioafición</a>
+  <span class="cajon-enlace cajon-titulo">Radioafición</span>
   {% for s in site.data.radio %}<a class="cajon-enlace cajon-sub" href="{{ s.url }}" style="--c:{{ s.color }}">{{ s.nombre }}</a>
   {% endfor %}
   <a class="cajon-enlace" href="/astrofotografia/">Astrofotografía</a>
