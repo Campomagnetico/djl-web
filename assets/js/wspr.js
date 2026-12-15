@@ -4,10 +4,10 @@
   const CASA = [-33.40, -71.14];            // Curacaví, si la base no trae la ubicación
   const CADA_MINUTOS = 10;
   const BANDAS = {                           // MHz → [nombre, color]
-    "-1": ["LF", "#a0522d"], 0: ["MF", "#d98880"], 1: ["160m", "#ff7f7f"], 3: ["80m", "#ffa500"],
-    5: ["60m", "#ffd84d"], 7: ["40m", "#f2f20d"], 10: ["30m", "#b0ff4d"], 14: ["20m", "#26e026"],
-    18: ["17m", "#45c48a"], 21: ["15m", "#20b2aa"], 24: ["12m", "#ff7a1a"], 28: ["10m", "#9d8cff"],
-    50: ["6m", "#ff5ca8"], 144: ["2m", "#ff8cf0"]
+    "-1": ["LF", "#8c6e5a"], 0: ["MF", "#d98880"], 1: ["160m", "#ff9e9e"], 3: ["80m", "#00d4e0"],
+    5: ["60m", "#b8e62e"], 7: ["40m", "#ffd60a"], 10: ["30m", "#2f6bff"], 14: ["20m", "#2ee07a"],
+    18: ["17m", "#ff3d8b"], 21: ["15m", "#f2f2f2"], 24: ["12m", "#ff8a1a"], 28: ["10m", "#c99bff"],
+    50: ["6m", "#ffb3e6"], 144: ["2m", "#a8a8a8"]
   };
   const banda = (b) => BANDAS[b] || [b + " MHz", "#cccccc"];
 
@@ -94,7 +94,7 @@
       const linea = ruta(casa, destino);
       L.polyline(linea, { color, weight: 1.3, opacity: .55, interactive: false }).addTo(capa);
       const fin = linea[linea.length - 1];
-      L.circleMarker(fin, { radius: 5, color: "#061321", weight: 1, fillColor: color, fillOpacity: .95 })
+      L.circleMarker(fin, { radius: 5, color: "#101010", weight: 1, fillColor: color, fillOpacity: .95 })
         .bindPopup(popup(f)).addTo(capa);
       limites.push(fin);
     }
