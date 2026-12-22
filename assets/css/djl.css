@@ -1165,9 +1165,8 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 /* Etapa 51: Astrofotografía más compacta (franja de una línea, foto destacada más baja, M42 con datos arriba) */
 main > .astro-seccion { margin-top: calc(clamp(28px, 4vw, 40px) - clamp(56px, 8vw, 88px)); }   /* menos aire entre los bloques de Astrofotografía */
 .franja-cielo { padding: 14px 20px; gap: 6px; }
-.franja-cielo .cielo h2 { margin: 0; flex: none; font-size: 15px; line-height: 1.25; }
 .franja-cielo .hamclock-nota { font-size: 11px; }
-@media (max-width: 600px) { .franja-cielo .cielo h2 br { display: none; } .franja-cielo .cielo h2 { flex: 1 1 auto; } .franja-cielo .cielo { gap: 12px 14px; } }
+@media (max-width: 600px) { .franja-cielo .cielo { gap: 12px 14px; } }
 .astro-destacada-img img { height: clamp(220px, 24vw, 360px); }
 .astro-destacada-texto { padding: 22px 26px; }
 .astro-destacada-texto h3 { font-size: clamp(24px, 2.4vw, 30px); }
@@ -1176,11 +1175,18 @@ main > .astro-seccion { margin-top: calc(clamp(28px, 4vw, 40px) - clamp(56px, 8v
 .plan-arriba .astro-vista { min-height: 460px; }
 @media (max-width: 900px) { .plan-arriba .plan-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .plan-arriba .astro-vista { min-height: 380px; } }
-@media (min-width: 1200px) and (max-width: 1599px) {
-  .franja-cielo .ficha-franja { grid-template-columns: repeat(8, auto); }
-  .franja-cielo .ficha-franja dt { white-space: normal; }
-}
 @media (max-width: 600px) {
-  .franja-cielo .ficha-franja { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .franja-cielo .ficha-franja { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
   .franja-cielo .ficha-franja div:has(#lunaFase) { grid-column: 1 / -1; }
 }
+/* Etapa 52: título de la franja fuera del recuadro, pequeño; datos siempre en una línea */
+.franja-bloque { display: flex; flex-direction: column; gap: 8px; }
+.franja-titulo { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.ficha-franja > div { display: flex; flex-direction: column; }
+.ficha-franja dd { margin-top: auto; padding-top: 2px; }        /* los valores de una fila quedan alineados aunque una etiqueta use dos líneas */
+@media (max-width: 600px) {
+  .franja-cielo .cielo { flex-wrap: nowrap; align-items: flex-start; }
+  .franja-cielo .cielo:has(.ficha-franja) .cielo-luna { width: 36px; height: 36px; }
+  .franja-cielo .ficha-franja { flex-basis: auto; }
+}
+@media (max-width: 360px) { .franja-cielo .ficha-franja dd { font-size: 13px; } }
