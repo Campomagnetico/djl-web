@@ -1083,8 +1083,6 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 .ficha-compacta dt { font-size: 10px; }
 .ficha-compacta dd { font-size: 14px; }
 .ficha-ancha.ficha-compacta { gap: 10px 28px; }
-.cielo:has(.ficha-compacta) { gap: 22px; }
-.cielo:has(.ficha-compacta) .cielo-luna { width: 80px; height: 80px; }
 .plan-m42 { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 22px; align-items: stretch; margin-top: 4px; }
 .plan-datos { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin: 0; }
 .plan-m42 .astro-vista { height: auto; min-height: 400px; }
@@ -1094,3 +1092,19 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
   .plan-m42 .astro-vista { min-height: 300px; }
 }
 .boton.boton-chico { padding: 7px 12px; font-size: 11px; }
+/* Etapa 47: «Cielo de hoy» como franja (una fila en computador) y Stellarium en la tarjeta de M42 */
+.cielo:has(.ficha-franja) { flex-wrap: nowrap; gap: 20px; }
+.cielo:has(.ficha-franja) .cielo-luna { width: 52px; height: 52px; }
+.ficha-franja { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(8, auto); justify-content: space-between; gap: 10px 14px; margin: 0; }
+.ficha-franja #lunaFase { white-space: normal; }
+.ficha-franja dt { font-size: 10px; white-space: nowrap; }
+.ficha-franja dd { font-size: 14px; white-space: nowrap; }
+@media (max-width: 1199px) { .ficha-franja { grid-template-columns: repeat(4, auto); } }
+@media (max-width: 600px) {
+  .cielo:has(.ficha-franja) { flex-wrap: wrap; }
+  .ficha-franja { flex-basis: 100%; grid-template-columns: 1fr 1fr; }
+  .ficha-franja dd { white-space: normal; }
+}
+.astro-vista iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.plan-m42 .astro-vista { min-height: 460px; }
+@media (max-width: 760px) { .plan-m42 .astro-vista { min-height: 380px; } }

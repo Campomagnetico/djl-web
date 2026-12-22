@@ -17,7 +17,7 @@ scripts: [astronomia]
     <div class="tarjeta-cabeza"><h2 id="tituloCielo" class="h3">Cielo de hoy en Curacaví</h2></div>
     <div class="cielo">
       <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
-      <dl class="ficha ficha-ancha ficha-compacta" id="cieloDatos">
+      <dl class="ficha ficha-franja" id="cieloDatos">
         <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
         <div><dt>Se pone el Sol</dt><dd id="solPone">--:--</dd></div>
         <div><dt>Duración del día</dt><dd id="solDura">--</dd></div>
@@ -41,13 +41,12 @@ scripts: [astronomia]
       <div><dt>Luna en la ventana</dt><dd id="planLuna">--</dd></div>
       <div><dt>Próxima noche sin Luna</dt><dd id="planProxima">--</dd></div>
     </dl>
-    <!-- Vista interactiva de M42: Aladin Lite (CDS, Observatorio de Estrasburgo), imagen del sondeo DSS2 en color.
-         Se carga solo cuando la tarjeta aparece en pantalla. Condición de uso: mantener el logo de Aladin. -->
-    <div class="astro-vista" id="m42Vista" role="img" aria-label="Imagen interactiva de la Nebulosa de Orión (M42)"><span class="wspr-aviso">Cargando imagen…</span></div>
+    <!-- Cielo de Curacaví en Stellarium Web, centrado en M42 a la hora de su punto más alto esta noche (lo fija astronomia.js) -->
+    <div class="astro-vista" id="m42Vista"><iframe id="m42Stellarium" title="Cielo de Curacaví en Stellarium Web con la Nebulosa de Orión (M42)" loading="lazy" allow="fullscreen" referrerpolicy="no-referrer"></iframe></div>
     </div>
     <div class="qso-pie">
-      <small>Referencia: información calculada Curacaví · ventana = noche cerrada con M42 sobre 30° · Imagen: <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank" rel="noopener">Aladin Lite</a> (DSS2)</small>
-      <a class="boton boton-chico" href="https://stellarium.com/sky/" target="_blank" rel="noopener">STELLARIUM WEB ↗︎</a>
+      <small>Referencia: información calculada Curacaví · ventana = noche cerrada con M42 sobre 30° · vista: Stellarium Web</small>
+      <a class="boton boton-chico" id="m42StellariumEnlace" href="https://stellarium.com/sky/" target="_blank" rel="noopener">STELLARIUM WEB ↗︎</a>
     </div>
   </article>
 
@@ -62,10 +61,11 @@ scripts: [astronomia]
     {% if nfotos > 0 %}
     <div class="astro-galeria">
       {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
-      {% assign info = nil %}{% if site.data.astrofotos %}{% assign info = site.data.astrofotos | where: "archivo", f.name | first %}{% endif %}
-      {% assign fecha = "" %}{% assign resto = f.basename %}
+      {% assign clave = f.basename | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}
+      {% assign info = nil %}{% for x in site.data.astrofotos %}{% assign cx = x.archivo | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}{% if cx == clave %}{% assign info = x %}{% endif %}{% endfor %}
+      {% assign fecha = "" %}{% assign resto = clave %}
       {% assign g1 = f.basename | slice: 4, 1 %}{% assign g2 = f.basename | slice: 7, 1 %}
-      {% if g1 == "-" and g2 == "-" %}{% assign mes = f.basename | slice: 5, 2 | plus: 0 | minus: 1 %}{% assign dian = f.basename | slice: 8, 2 | plus: 0 %}{% assign fecha = f.basename | slice: 0, 4 | prepend: " " | prepend: meses[mes] | prepend: " " | prepend: dian %}{% assign resto = f.basename | slice: 11, 200 %}{% endif %}
+      {% if g1 == "-" and g2 == "-" %}{% assign mes = f.basename | slice: 5, 2 | plus: 0 | minus: 1 %}{% assign dian = f.basename | slice: 8, 2 | plus: 0 %}{% assign fecha = f.basename | slice: 0, 4 | prepend: " " | prepend: meses[mes] | prepend: " " | prepend: dian %}{% assign resto = clave | slice: 11, 200 %}{% endif %}
       {% assign titulo = resto | replace: "-", " " | replace: "_", " " | capitalize %}{% if info and info.titulo %}{% assign titulo = info.titulo %}{% endif %}
       {% assign enlace = f.path %}{% if info and info.enlace %}{% assign enlace = info.enlace %}{% endif %}
       <figure class="astro-foto">
