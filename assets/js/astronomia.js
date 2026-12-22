@@ -41,16 +41,92 @@
   const dia = (f) => f.toLocaleDateString("es-CL", { timeZone: "America/Santiago", weekday: "short", day: "numeric", month: "short" });
   const poner = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
 
+  // Noche cerrada de la noche en curso: desde el fin del crepúsculo astronómico de la tarde (Sol a −18°)
+  // hasta el inicio del de la mañana siguiente. Entre medianoche y el amanecer se muestra la noche que ya empezó.
+  const fechaChile = (f) => f.toLocaleDateString("en-CA", { timeZone: "America/Santiago" });   // AAAA-MM-DD
+  const mediodia = (iso, dias) => { const f = new Date(iso + "T16:00:00Z"); f.setUTCDate(f.getUTCDate() + dias); return f; };
+  function nocheCerrada(ahora) {
+    const hoy = fechaChile(ahora), deHoy = sol(mediodia(hoy, 0), -18);
+    const base = deHoy && ahora < deHoy.sale ? -1 : 0;
+    const tarde = sol(mediodia(hoy, base), -18), manana = sol(mediodia(hoy, base + 1), -18);
+    return { desde: tarde && tarde.pone, hasta: manana && manana.sale };
+  }
+
+  // ---------- Planificación de objetos de cielo profundo ----------
+  // Altura de un objeto (AR/Dec J2000, grados) para una hora dada. Precesión aproximada hasta la fecha.
+  const diasJ2000 = (f) => f.getTime() / 864e5 + 2440587.5 - 2451545;
+  function altura(f, ra, de) {
+    const d = diasJ2000(f), anos = d / 365.25;
+    const ra2 = ra + (3.075 + 1.336 * Math.sin(ra * rad) * Math.tan(de * rad)) * anos / 240;
+    const de2 = de + 20.04 * Math.cos(ra * rad) * anos / 3600;
+    const lst = (280.46061837 + 360.98564736629 * d + LON) % 360;
+    const h = (lst - ra2) * rad;
+    return Math.asin(Math.sin(LAT * rad) * Math.sin(de2 * rad) + Math.cos(LAT * rad) * Math.cos(de2 * rad) * Math.cos(h)) / rad;
+  }
+  // Posición aproximada de la Luna (precisión ~1°, suficiente para saber si está sobre el horizonte)
+  function alturaLuna(f) {
+    const d = diasJ2000(f), e = 23.4397 * rad;
+    const L = (218.316 + 13.176396 * d) * rad, M = (134.963 + 13.064993 * d) * rad, F = (93.272 + 13.229350 * d) * rad;
+    const l = L + 6.289 * rad * Math.sin(M), b = 5.128 * rad * Math.sin(F);
+    const ra = Math.atan2(Math.sin(l) * Math.cos(e) - Math.tan(b) * Math.sin(e), Math.cos(l)) / rad;
+    const de = Math.asin(Math.sin(b) * Math.cos(e) + Math.cos(b) * Math.sin(e) * Math.sin(l)) / rad;
+    const lst = (280.46061837 + 360.98564736629 * d + LON) % 360;
+    const h = (lst - ra) * rad;
+    return Math.asin(Math.sin(LAT * rad) * Math.sin(de * rad) + Math.cos(LAT * rad) * Math.cos(de * rad) * Math.cos(h)) / rad;
+  }
+  // Ventana de una noche: tramo de la noche cerrada con el objeto sobre ALTURA_MIN grados
+  const ALTURA_MIN = 30, PASO = 5 * 60000;
+  function ventana(noche, obj) {
+    let ini = null, fin = null, max = -90, tMax = null, conLuna = [], total = 0;
+    for (let t = noche.desde.getTime(); t <= noche.hasta.getTime(); t += PASO) {
+      const f = new Date(t), a = altura(f, obj.ra, obj.dec);
+      if (a > max) { max = a; tMax = f; }
+      if (a >= ALTURA_MIN) { if (!ini) ini = f; fin = f; total++; if (alturaLuna(f) > 0) conLuna.push(f); }
+    }
+    return { ini, fin, max, tMax, horas: total * PASO / 36e5, luna: conLuna, lunaFraccion: total ? conLuna.length / total : 0 };
+  }
+  function nocheDe(iso, dias) {
+    const tarde = sol(mediodia(iso, dias), -18), manana = sol(mediodia(iso, dias + 1), -18);
+    return tarde && manana ? { desde: tarde.pone, hasta: manana.sale } : null;
+  }
+  const M42 = { ra: 83.8221, dec: -5.3911 };
+  function planificar(ahora, noche) {
+    if (!document.getElementById("planVentana") || !noche.desde || !noche.hasta) return;
+    const v = ventana(noche, M42);
+    if (!v.ini) {
+      poner("planVentana", `No sube de ${ALTURA_MIN}° en la noche cerrada`);
+      poner("planAltura", `${Math.round(v.max)}° a las ${hora(v.tMax)}`);
+      poner("planLuna", "—");
+    } else {
+      poner("planVentana", `${hora(v.ini)} – ${hora(v.fin)}`);
+      poner("planAltura", `${Math.round(v.max)}° a las ${hora(v.tMax)}`);
+      const luz = Math.round(luna(v.tMax).luz * 100);
+      poner("planLuna", !v.luna.length ? "Bajo el horizonte" :
+        v.lunaFraccion > .97 ? `Sobre el horizonte toda la ventana · ${luz} %` :
+        `Sobre el horizonte de ${hora(v.luna[0])} a ${hora(v.luna[v.luna.length - 1])} · ${luz} %`);
+    }
+    // Próxima noche con al menos 2 h de ventana y la Luna bajo el horizonte en casi toda ella
+    const hoy = fechaChile(noche.desde);
+    for (let i = 0; i <= 45; i++) {
+      const n = nocheDe(hoy, i); if (!n) continue;
+      const w = ventana(n, M42);
+      if (w.ini && w.horas >= 2 && w.lunaFraccion <= .1) { poner("planProxima", `${i === 0 ? "Esta noche" : dia(n.desde)} · ${hora(w.ini)} – ${hora(w.fin)}`); return; }
+    }
+    poner("planProxima", "Sin noches favorables en las próximas 6 semanas");
+  }
+
   function actualizar() {
-    const ahora = new Date(), s = sol(ahora, -0.833), noche = sol(ahora, -18), l = luna(ahora);
+    const ahora = new Date(), s = sol(ahora, -0.833), noche = nocheCerrada(ahora), l = luna(ahora);
     poner("solSale", hora(s && s.sale));
     poner("solPone", hora(s && s.pone));
     if (s) { const h = (s.pone - s.sale) / 36e5; poner("solDura", `${Math.floor(h)} h ${Math.round((h % 1) * 60)} min`); }
-    poner("nocheDesde", hora(noche && noche.pone));
+    poner("nocheDesde", hora(noche.desde));
+    poner("nocheHasta", hora(noche.hasta));
     poner("lunaFase", `${l.nombre} · ${Math.round(l.luz * 100)} %`);
     poner("lunaLlena", dia(l.llena));
     poner("lunaNueva", dia(l.nueva));
     document.getElementById("lunaDibujo").innerHTML = dibujo(l.edad, l.luz);
+    planificar(ahora, noche);
   }
   actualizar();
   setInterval(actualizar, 10 * 60 * 1000);

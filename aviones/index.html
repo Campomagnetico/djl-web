@@ -1,0 +1,42 @@
+---
+layout: base
+title: "Radar de aviones sobre Curacaví: ADS-B en vivo | djl.cl"
+description: "Aviones en vuelo cerca de Curacaví y Santiago en tiempo real, con su ruta, altitud y velocidad, recibidos por ADS-B (datos de adsb.lol)."
+seccion: aviones
+migas: [{nombre: "Radar de aviones", url: "/aviones/"}]
+mapa: true
+scripts: [aviones]
+---
+
+  <header class="pagina-cabeza">
+    <span class="etiqueta-seccion">RADAR DE AVIONES</span>
+    <h1>Aviones sobre <span>Curacaví</span></h1>
+    <div class="acciones">
+      <a class="boton primario" href="https://globe.adsb.lol/?lat=-33.40&lon=-71.13&zoom=9" target="_blank" rel="noopener">VER EN ADSB.LOL ↗︎</a>
+    </div>
+  </header>
+
+  <!-- Datos en vivo: los entrega el Worker djl-aviones con la API pública de adsb.lol (se actualiza cada 10 s) -->
+  <article class="tarjeta sin-zoom" aria-labelledby="tituloAvionesMapa">
+    <div class="tarjeta-cabeza"><h2 id="tituloAvionesMapa" class="h3">En el aire ahora</h2><span class="insignia preparacion" data-aviones-insignia>CARGANDO</span></div>
+    <div id="avionesMapa" class="wspr-mapa aprs-mapa" role="img" aria-label="Mapa con los aviones en vuelo cerca de Curacaví y la ruta que han seguido">
+      <span class="wspr-aviso">Cargando mapa…</span>
+    </div>
+    <div class="qso-pie">
+      <small><span id="avionesEstado">Consultando…</span> · Las líneas muestran la ruta desde que abriste la página · Datos: <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL)</small>
+    </div>
+  </article>
+
+  <article class="tarjeta qso" aria-labelledby="tituloAvionesLista">
+    <div class="tarjeta-cabeza"><h2 id="tituloAvionesLista" class="h3">Aviones a menos de 110 km</h2></div>
+    <div class="qso-tabla-envoltura">
+      <table class="qso-tabla">
+        <thead>
+          <tr><th>VUELO</th><th>TIPO</th><th>ALTITUD</th><th>VELOCIDAD</th><th>DISTANCIA</th></tr>
+        </thead>
+        <tbody id="avionesFilas">
+          <tr><td colspan="5">Cargando aviones…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>

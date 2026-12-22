@@ -25,6 +25,7 @@
         </div>
       </div>
       <a href="/astrofotografia/" {% if page.seccion == "astrofotografia" %}class="activo" aria-current="page"{% endif %}>Astrofotografía</a>
+      <a href="/aviones/" {% if page.seccion == "aviones" %}class="activo" aria-current="page"{% endif %}>Radar de aviones</a>
       <a href="/estacion/" {% if page.seccion == "estacion" %}class="activo" aria-current="page"{% endif %}>Estación</a>
       <a href="/quien-soy/" {% if page.seccion == "quien-soy" %}class="activo" aria-current="page"{% endif %}>Quién soy</a>
     </nav>
@@ -60,6 +61,7 @@
   {% for s in site.data.radio %}<a class="cajon-enlace cajon-sub" href="{{ s.url }}" style="--c:{{ s.color }}">{{ s.nombre }}</a>
   {% endfor %}
   <a class="cajon-enlace" href="/astrofotografia/">Astrofotografía</a>
+  <a class="cajon-enlace" href="/aviones/">Radar de aviones</a>
   <a class="cajon-enlace" href="/estacion/">Estación</a>
   <a class="cajon-enlace" href="/quien-soy/">Quién soy</a>
   <div class="cajon-pie">

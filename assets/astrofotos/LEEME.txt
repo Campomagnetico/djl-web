@@ -1,0 +1,11 @@
+FOTOS CON EL TELESCOPIO (página Astrofotografía de djl.cl)
+
+Cada imagen JPG, PNG o WEBP que se suba a esta carpeta aparece sola en la página, las más nuevas primero.
+
+Nombre recomendado: AAAA-MM-DD-objeto.jpg
+  Ejemplo: 2026-12-28-m42-orion.jpg  ->  título "M42 orion", fecha "28 dic 2026"
+
+Tamaño recomendado: lado mayor de unos 2000 px, en JPG (idealmente menos de 1,5 MB por foto).
+Los archivos originales (RAW, FITS, TIFF) no se suben aquí.
+
+Títulos, detalles del equipo o enlaces opcionales: archivo _data/astrofotos.yml

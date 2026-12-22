@@ -1058,3 +1058,21 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 
 /* Etapa 39: los mapas no se montan sobre la cabecera ni el menú del celular */
 .leaflet-container { position: relative; z-index: 0; isolation: isolate; }
+
+/* Etapa 43: galería «Fotos con el telescopio» (tarjetas de nivel 2 dentro de la tarjeta) */
+.astro-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.astro-foto { margin: 0; background: var(--color-tarjeta-interior); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.astro-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-fondo); }
+.astro-foto figcaption { padding: 10px 12px 12px; }
+.astro-foto b { display: block; font-size: 14px; font-weight: 600; }
+.astro-foto small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
+/* Etapa 43: radar de aviones */
+.avion-icono { background: none; border: 0; }
+.avion-icono svg { display: block; transition: transform .4s; }
+/* Etapa 44: el menú principal suma «Radar de aviones»; cada ítem en una sola línea
+   y, en pantallas intermedias, menos espacio lateral para que todo quepa */
+.menu a, .menu-boton { white-space: nowrap; }
+@media (min-width: 1081px) and (max-width: 1499px) {
+  .menu { gap: 0; }
+  .menu a, .menu-boton { padding-left: 9px; padding-right: 9px; }
+}
