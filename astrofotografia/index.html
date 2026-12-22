@@ -13,9 +13,9 @@ scripts: [astronomia, galeria]
   </header>
 
   <!-- Cielo de hoy: se calcula en el navegador para Curacaví (33,4° S · 71,1° O), sin servicios externos -->
-  <article class="tarjeta" aria-labelledby="tituloCielo">
-    <div class="tarjeta-cabeza"><h2 id="tituloCielo" class="h3">Cielo de hoy en Curacaví</h2></div>
+  <article class="tarjeta franja-cielo" aria-labelledby="tituloCielo">
     <div class="cielo">
+      <h2 id="tituloCielo" class="h3">Cielo de hoy <br>en Curacaví</h2>
       <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
       <dl class="ficha ficha-franja" id="cieloDatos">
         <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
@@ -38,14 +38,14 @@ scripts: [astronomia, galeria]
   {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}{% assign fotos = fotos | push: f %}{% endif %}{% endif %}{% endfor %}
 
   <section class="astro-seccion" aria-labelledby="tituloUltima">
-    <div class="astro-seccion-cabeza"><h2 id="tituloUltima" class="h3">Última captura</h2><span class="astro-equipo">Seestar S50 Pro</span></div>
+    <div class="astro-seccion-cabeza"><h2 id="tituloUltima" class="h3">Seestar S50 Pro</h2>{% if fotos.size > 0 %}<a class="ir" href="/astrofotografia/galeria/">Ver toda la galería →</a>{% endif %}</div>
     {% if fotos.size > 0 %}{% assign primera = fotos.first %}{% include astrofoto.html foto=primera modo="destacada" %}
     {% else %}<article class="tarjeta"><div class="tarjeta-cabeza"><h3 class="h3">Fotos con el telescopio</h3><span class="insignia preparacion">EN PREPARACIÓN</span></div></article>{% endif %}
   </section>
 
   {% if fotos.size > 1 %}
   <section class="astro-seccion" aria-labelledby="tituloRecientes">
-    <div class="astro-seccion-cabeza"><h2 id="tituloRecientes" class="h3">Capturas recientes</h2><a class="ir" href="/astrofotografia/galeria/">Ver toda la galería →</a></div>
+    <div class="astro-seccion-cabeza"><h2 id="tituloRecientes" class="h3">Capturas recientes</h2></div>
     <div class="astro-tira-marco">
       <button type="button" class="astro-flecha anterior" aria-label="Fotos anteriores" data-tira="-1">‹</button>
       <div class="astro-tira" id="astroTira" tabindex="0" aria-label="Capturas recientes">
@@ -61,7 +61,7 @@ scripts: [astronomia, galeria]
   <!-- Planificación: ventana de M42 en la noche cerrada, calculada en el navegador (astronomia.js) -->
   <article class="tarjeta" aria-labelledby="tituloPlan">
     <div class="tarjeta-cabeza"><h3 id="tituloPlan" class="h3">M42, Nebulosa de Orión</h3></div>
-    <div class="plan-m42">
+    <div class="plan-m42 plan-arriba">
     <dl class="ficha ficha-compacta plan-datos">
       <div><dt>Ventana esta noche (sobre 30°)</dt><dd id="planVentana">--:--</dd></div>
       <div><dt>Punto más alto</dt><dd id="planAltura">--</dd></div>
