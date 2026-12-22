@@ -1,0 +1,27 @@
+---
+layout: base
+title: "Galería de astrofotografía: todas las fotos | djl.cl"
+description: "Todas las fotos tomadas con el telescopio Seestar S50 Pro desde la estación CE3DJL en Curacaví, Chile."
+seccion: astrofotografia
+migas: [{nombre: "Astrofotografía", url: "/astrofotografia/"}, {nombre: "Galería", url: "/astrofotografia/galeria/"}]
+scripts: [galeria]
+---
+
+  <header class="pagina-cabeza">
+    <span class="etiqueta-seccion">ASTROFOTOGRAFÍA</span>
+    <h1>Galería <span>Seestar S50 Pro</span></h1>
+  </header>
+
+  <!-- Se arma sola con todas las imágenes de assets/astrofotos/ (más nuevas primero) -->
+  {% assign archivos = site.static_files | sort: "path" | reverse %}
+  {% assign fotos = "" | split: "" %}
+  {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}{% assign fotos = fotos | push: f %}{% endif %}{% endif %}{% endfor %}
+  <article class="tarjeta" aria-labelledby="tituloGaleria">
+    <div class="tarjeta-cabeza"><h2 id="tituloGaleria" class="h3">Todas las fotos</h2>{% if fotos.size == 0 %}<span class="insignia preparacion">EN PREPARACIÓN</span>{% else %}<span class="insignia">{{ fotos.size }} {% if fotos.size == 1 %}FOTO{% else %}FOTOS{% endif %}</span>{% endif %}</div>
+    {% if fotos.size > 0 %}
+    <div class="astro-galeria">
+      {% for f in fotos %}{% include astrofoto.html foto=f modo="cuadro" %}{% endfor %}
+    </div>
+    {% endif %}
+    <div class="qso-pie"><span></span><a class="ir" href="/astrofotografia/">← Volver a Astrofotografía</a></div>
+  </article>

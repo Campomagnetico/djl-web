@@ -1,12 +1,16 @@
 # Fotos con el telescopio: datos OPCIONALES para las imágenes de assets/astrofotos/.
-# No es obligatorio llenar nada: sin este archivo la foto se muestra con el título y la fecha de su nombre.
-# Para agregar un título, un detalle o un enlace (por ejemplo a AstroBin), copia un bloque y quítale los #.
+# Sin este archivo la foto igual aparece, con el título y la fecha que salen de su nombre (AAAA-MM-DD-objeto.jpg).
+# Para agregar datos a una foto, copia un bloque al final y cambia sus valores. Lo que no pongas, no se muestra.
 #
 # - archivo: 2026-12-28-m42-orion.jpg        # nombre exacto del archivo subido
 #   titulo: "M42 · Nebulosa de Orión"
-#   detalle: "Telescopio 130 mm · 40 × 30 s"
-#   enlace: https://www.astrobin.com/...      # opcional: abre esta dirección en vez de la imagen
+#   hora: "23:40"
+#   equipo: "Seestar S50 Pro"
+#   lugar: "Curacaví, Chile"
+#   descripcion: "Texto breve escrito por Daniel."
+#   enlace: https://www.astrobin.com/...      # opcional: botón «Ver original»
 
 - archivo: 2026-12-18-sol.jpg
-  titulo: "Sol"
-  detalle: "Seestar S50 Pro · 19:24"
+  titulo: "El Sol"
+  hora: "19:24"
+  equipo: "Seestar S50 Pro"

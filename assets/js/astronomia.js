@@ -92,7 +92,7 @@
   const M42 = { ra: 83.8221, dec: -5.3911 };
   // Stellarium Web en Curacaví, mirando a M42 a la hora indicada (parámetros lat, lng, elev, date, fov)
   function stellarium(fecha) {
-    const url = `https://stellarium-web.org/skysource/M42?fov=60&lat=${LAT}&lng=${LON}&elev=200&date=${fecha.toISOString().slice(0, 19)}Z`;
+    const url = `https://stellarium-web.org/skysource/M42?fov=4&lat=${LAT}&lng=${LON}&elev=200&date=${fecha.toISOString().slice(0, 19)}Z`;
     const marco = document.getElementById("m42Stellarium"), enlace = document.getElementById("m42StellariumEnlace");
     if (marco && !marco.src) marco.src = url;          // se fija una sola vez para no recargar el planetario
     if (enlace) enlace.href = url;

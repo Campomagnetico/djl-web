@@ -4,7 +4,7 @@ title: "Astrofotografía en Curacaví: Sol, Luna y cielo de hoy | djl.cl"
 description: "Astrofotografía desde la estación CE3DJL en Curacaví, Chile: salida y puesta del Sol, noche cerrada y fase de la Luna calculadas para el valle."
 seccion: astrofotografia
 migas: [{nombre: "Astrofotografía", url: "/astrofotografia/"}]
-scripts: [astronomia]
+scripts: [astronomia, galeria]
 ---
 
   <header class="pagina-cabeza">
@@ -31,9 +31,36 @@ scripts: [astronomia]
     <small class="hamclock-nota">Referencia: información calculada Curacaví (33,4° S · 71,1° O)</small>
   </article>
 
+  <!-- Fotos: todas las imágenes de assets/astrofotos/ (más nuevas primero). Nombre: AAAA-MM-DD-objeto.jpg.
+       Título, hora, equipo, lugar y descripción opcionales en _data/astrofotos.yml -->
+  {% assign archivos = site.static_files | sort: "path" | reverse %}
+  {% assign fotos = "" | split: "" %}
+  {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}{% assign fotos = fotos | push: f %}{% endif %}{% endif %}{% endfor %}
+
+  <section class="astro-seccion" aria-labelledby="tituloUltima">
+    <div class="astro-seccion-cabeza"><h2 id="tituloUltima" class="h3">Última captura</h2><span class="astro-equipo">Seestar S50 Pro</span></div>
+    {% if fotos.size > 0 %}{% assign primera = fotos.first %}{% include astrofoto.html foto=primera modo="destacada" %}
+    {% else %}<article class="tarjeta"><div class="tarjeta-cabeza"><h3 class="h3">Fotos con el telescopio</h3><span class="insignia preparacion">EN PREPARACIÓN</span></div></article>{% endif %}
+  </section>
+
+  {% if fotos.size > 1 %}
+  <section class="astro-seccion" aria-labelledby="tituloRecientes">
+    <div class="astro-seccion-cabeza"><h2 id="tituloRecientes" class="h3">Capturas recientes</h2><a class="ir" href="/astrofotografia/galeria/">Ver toda la galería →</a></div>
+    <div class="astro-tira-marco">
+      <button type="button" class="astro-flecha anterior" aria-label="Fotos anteriores" data-tira="-1">‹</button>
+      <div class="astro-tira" id="astroTira" tabindex="0" aria-label="Capturas recientes">
+        {% for f in fotos offset: 1 limit: 5 %}{% include astrofoto.html foto=f modo="cuadro" %}{% endfor %}
+      </div>
+      <button type="button" class="astro-flecha siguiente" aria-label="Fotos siguientes" data-tira="1">›</button>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="astro-seccion" aria-labelledby="tituloPlanSeccion">
+    <div class="astro-seccion-cabeza"><h2 id="tituloPlanSeccion" class="h3">Planificación de observaciones</h2></div>
   <!-- Planificación: ventana de M42 en la noche cerrada, calculada en el navegador (astronomia.js) -->
   <article class="tarjeta" aria-labelledby="tituloPlan">
-    <div class="tarjeta-cabeza"><h2 id="tituloPlan" class="h3">M42, Nebulosa de Orión</h2></div>
+    <div class="tarjeta-cabeza"><h3 id="tituloPlan" class="h3">M42, Nebulosa de Orión</h3></div>
     <div class="plan-m42">
     <dl class="ficha ficha-compacta plan-datos">
       <div><dt>Ventana esta noche (sobre 30°)</dt><dd id="planVentana">--:--</dd></div>
@@ -49,30 +76,4 @@ scripts: [astronomia]
       <a class="boton boton-chico" id="m42StellariumEnlace" href="https://stellarium.com/sky/" target="_blank" rel="noopener">STELLARIUM WEB ↗︎</a>
     </div>
   </article>
-
-  <!-- Fotos con el telescopio: se muestran solas todas las imágenes de assets/astrofotos/ (más nuevas primero).
-       Nombre sugerido: AAAA-MM-DD-objeto.jpg (ej. 2026-12-28-m42-orion.jpg). Títulos y detalles opcionales en _data/astrofotos.yml -->
-  {% assign meses = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}
-  {% assign archivos = site.static_files | sort: "path" | reverse %}
-  {% assign nfotos = 0 %}
-  {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}{% assign nfotos = nfotos | plus: 1 %}{% endif %}{% endif %}{% endfor %}
-  <article class="tarjeta" aria-labelledby="tituloTelescopio">
-    <div class="tarjeta-cabeza"><h2 id="tituloTelescopio" class="h3">Astrofotografía – Seestar S50 Pro</h2>{% if nfotos == 0 %}<span class="insignia preparacion">EN PREPARACIÓN</span>{% else %}<span class="insignia">{{ nfotos }} {% if nfotos == 1 %}FOTO{% else %}FOTOS{% endif %}</span>{% endif %}</div>
-    {% if nfotos > 0 %}
-    <div class="astro-galeria">
-      {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
-      {% assign clave = f.basename | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}
-      {% assign info = nil %}{% for x in site.data.astrofotos %}{% assign cx = x.archivo | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}{% if cx == clave %}{% assign info = x %}{% endif %}{% endfor %}
-      {% assign fecha = "" %}{% assign resto = clave %}
-      {% assign g1 = f.basename | slice: 4, 1 %}{% assign g2 = f.basename | slice: 7, 1 %}
-      {% if g1 == "-" and g2 == "-" %}{% assign mes = f.basename | slice: 5, 2 | plus: 0 | minus: 1 %}{% assign dian = f.basename | slice: 8, 2 | plus: 0 %}{% assign fecha = f.basename | slice: 0, 4 | prepend: " " | prepend: meses[mes] | prepend: " " | prepend: dian %}{% assign resto = clave | slice: 11, 200 %}{% endif %}
-      {% assign titulo = resto | replace: "-", " " | replace: "_", " " | capitalize %}{% if info and info.titulo %}{% assign titulo = info.titulo %}{% endif %}
-      {% assign enlace = f.path %}{% if info and info.enlace %}{% assign enlace = info.enlace %}{% endif %}
-      <figure class="astro-foto">
-        <a href="{{ enlace }}" target="_blank" rel="noopener"><img src="{{ f.path }}" alt="{{ titulo | escape }}" loading="lazy" decoding="async"></a>
-        <figcaption><b>{{ titulo }}</b><small>{{ fecha }}{% if info and info.detalle %}{% if fecha != "" %} · {% endif %}{{ info.detalle }}{% endif %}</small></figcaption>
-      </figure>
-      {% endif %}{% endif %}{% endfor %}
-    </div>
-    {% endif %}
-  </article>
+  </section>

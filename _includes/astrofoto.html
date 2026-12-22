@@ -1,0 +1,25 @@
+{% comment %}
+  Una foto de assets/astrofotos/. Parámetros: foto (archivo de site.static_files) y modo:
+    "destacada" = foto grande con su ficha · "cuadro" = foto chica con título (fila y galería).
+  Datos: fecha y título salen del nombre (AAAA-MM-DD-objeto.jpg); lo demás, opcional, de _data/astrofotos.yml
+  (titulo, hora, equipo, lugar, descripcion, enlace; "detalle" se sigue aceptando). Nada se inventa: lo que falta no se muestra.
+{% endcomment %}{% assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," %}{% assign mesesc = "ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic" | split: "," %}{% assign f = include.foto %}{% assign clave = f.basename | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}{% assign info = nil %}{% for x in site.data.astrofotos %}{% assign cx = x.archivo | downcase | remove: ".jpeg" | remove: ".jpg" | remove: ".png" | remove: ".webp" %}{% if cx == clave %}{% assign info = x %}{% endif %}{% endfor %}{% assign fecha = "" %}{% assign fechac = "" %}{% assign resto = clave %}{% assign g1 = clave | slice: 4, 1 %}{% assign g2 = clave | slice: 7, 1 %}{% if g1 == "-" and g2 == "-" %}{% assign mes = clave | slice: 5, 2 | plus: 0 | minus: 1 %}{% assign dian = clave | slice: 8, 2 | plus: 0 %}{% assign anio = clave | slice: 0, 4 %}{% capture fecha %}{{ dian }} de {{ meses[mes] }} de {{ anio }}{% endcapture %}{% capture fechac %}{{ dian }} {{ mesesc[mes] }} {{ anio }}{% endcapture %}{% assign resto = clave | slice: 11, 200 %}{% endif %}{% assign titulo = resto | replace: "-", " " | replace: "_", " " | capitalize %}{% if info and info.titulo %}{% assign titulo = info.titulo %}{% endif %}{% assign hora = "" %}{% if info and info.hora %}{% assign hora = info.hora %}{% endif %}{% assign equipo = "" %}{% if info and info.equipo %}{% assign equipo = info.equipo %}{% endif %}{% assign detalle = "" %}{% if info and info.detalle %}{% assign detalle = info.detalle %}{% endif %}{% capture sub %}{{ fechac }}{% if hora != "" %} · {{ hora }}{% endif %}{% if equipo != "" %} · {{ equipo }}{% endif %}{% if detalle != "" %} · {{ detalle }}{% endif %}{% endcapture %}{% assign sub = sub | strip %}{% assign ini = sub | slice: 0, 2 %}{% if ini == "· " %}{% assign sub = sub | slice: 2, 500 %}{% endif %}{% if include.modo == "destacada" %}
+    <div class="astro-destacada">
+      <a class="astro-destacada-img" href="{{ f.path }}" data-foto data-titulo="{{ titulo | escape }}" data-sub="{{ sub | escape }}"><img src="{{ f.path }}" alt="{{ titulo | escape }}{% if fecha != '' %}, {{ fecha }}{% endif %}" decoding="async"></a>
+      <div class="astro-destacada-texto">
+        <h3>{{ titulo }}</h3>
+        {% if fecha != "" %}<p class="astro-dato">{{ fecha }}{% if hora != "" %} · {{ hora }} h{% endif %}</p>{% endif %}
+        {% if equipo != "" %}<p class="astro-dato">{{ equipo }}</p>{% endif %}
+        {% if info and info.lugar %}<p class="astro-dato">{{ info.lugar }}</p>{% endif %}
+        {% if detalle != "" %}<p class="astro-dato">{{ detalle }}</p>{% endif %}
+        {% if info and info.descripcion %}<p class="astro-descripcion">{{ info.descripcion }}</p>{% endif %}
+        <div class="astro-acciones">
+          <button type="button" class="boton boton-chico astro-ampliar" data-abrir="{{ f.path }}">AMPLIAR FOTOGRAFÍA ⤢</button>
+          {% if info and info.enlace %}<a class="boton boton-chico" href="{{ info.enlace }}" target="_blank" rel="noopener">VER ORIGINAL ↗︎</a>{% endif %}
+        </div>
+      </div>
+    </div>{% else %}
+      <figure class="astro-foto">
+        <a href="{{ f.path }}" data-foto data-titulo="{{ titulo | escape }}" data-sub="{{ sub | escape }}"><img src="{{ f.path }}" alt="{{ titulo | escape }}" loading="lazy" decoding="async"></a>
+        <figcaption><b>{{ titulo }}</b>{% if sub != "" %}<small>{{ sub }}</small>{% endif %}</figcaption>
+      </figure>{% endif %}
