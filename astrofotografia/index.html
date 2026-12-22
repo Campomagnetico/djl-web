@@ -13,23 +13,25 @@ scripts: [astronomia, galeria]
   </header>
 
   <!-- Cielo de hoy: se calcula en el navegador para Curacaví (33,4° S · 71,1° O), sin servicios externos -->
-  <article class="tarjeta franja-cielo" aria-labelledby="tituloCielo">
-    <div class="cielo">
-      <h2 id="tituloCielo" class="h3">Cielo de hoy <br>en Curacaví</h2>
-      <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
-      <dl class="ficha ficha-franja" id="cieloDatos">
-        <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
-        <div><dt>Se pone el Sol</dt><dd id="solPone">--:--</dd></div>
-        <div><dt>Duración del día</dt><dd id="solDura">--</dd></div>
-        <div><dt>Noche cerrada desde</dt><dd id="nocheDesde">--:--</dd></div>
-        <div><dt>Noche cerrada hasta</dt><dd id="nocheHasta">--:--</dd></div>
-        <div><dt>Luna</dt><dd id="lunaFase">--</dd></div>
-        <div><dt>Próxima luna llena</dt><dd id="lunaLlena">--</dd></div>
-        <div><dt>Próxima luna nueva</dt><dd id="lunaNueva">--</dd></div>
-      </dl>
-    </div>
-    <small class="hamclock-nota">Referencia: información calculada Curacaví (33,4° S · 71,1° O)</small>
-  </article>
+  <section class="franja-bloque" aria-labelledby="tituloCielo">
+    <h2 id="tituloCielo" class="franja-titulo">Cielo de hoy en Curacaví</h2>
+    <article class="tarjeta franja-cielo">
+      <div class="cielo">
+        <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
+        <dl class="ficha ficha-franja" id="cieloDatos">
+          <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
+          <div><dt>Se pone el Sol</dt><dd id="solPone">--:--</dd></div>
+          <div><dt>Duración del día</dt><dd id="solDura">--</dd></div>
+          <div><dt>Noche cerrada desde</dt><dd id="nocheDesde">--:--</dd></div>
+          <div><dt>Noche cerrada hasta</dt><dd id="nocheHasta">--:--</dd></div>
+          <div><dt>Luna</dt><dd id="lunaFase">--</dd></div>
+          <div><dt>Próxima luna llena</dt><dd id="lunaLlena">--</dd></div>
+          <div><dt>Próxima luna nueva</dt><dd id="lunaNueva">--</dd></div>
+        </dl>
+      </div>
+      <small class="hamclock-nota">Referencia: información calculada Curacaví (33,4° S · 71,1° O)</small>
+    </article>
+  </section>
 
   <!-- Fotos: todas las imágenes de assets/astrofotos/ (más nuevas primero). Nombre: AAAA-MM-DD-objeto.jpg.
        Título, hora, equipo, lugar y descripción opcionales en _data/astrofotos.yml -->
