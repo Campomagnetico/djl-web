@@ -130,4 +130,28 @@
   }
   actualizar();
   setInterval(actualizar, 10 * 60 * 1000);
+
+  // Vista interactiva de M42 con Aladin Lite (se carga al aparecer la tarjeta en pantalla)
+  const vista = document.getElementById("m42Vista");
+  if (vista) {
+    const cargarVista = () => {
+      const s = document.createElement("script");
+      s.src = "https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js";
+      s.onload = () => A.init.then(() => {
+        vista.replaceChildren();
+        A.aladin(vista, {
+          survey: "P/DSS2/color", fov: 1.6, target: `${M42.ra} ${M42.dec}`,
+          showReticle: false, showLayersControl: false, showGotoControl: false, showFrame: false,
+          showCooLocation: false, showCooGridControl: false, showSimbadPointerControl: false,
+          showProjectionControl: false, showFullscreenControl: true, showZoomControl: true
+        });
+      }).catch(() => vista.querySelector(".wspr-aviso")?.replaceChildren("Imagen no disponible por ahora."));
+      s.onerror = () => vista.querySelector(".wspr-aviso")?.replaceChildren("Imagen no disponible por ahora.");
+      document.head.appendChild(s);
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); cargarVista(); } }, { rootMargin: "200px" });
+      io.observe(vista);
+    } else cargarVista();
+  }
 })();

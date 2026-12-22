@@ -132,7 +132,7 @@ a:focus-visible, button:focus-visible {
 .marca-nombre { font-size: 26px; font-weight: 700; letter-spacing: 3px; line-height: 1.1; }
 .marca-nombre span { color: var(--cyan); }
 .bandera-movil { display: none; }
-.marca-sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); }
+.marca-sub { font-size: 11px; letter-spacing: 3px; color: var(--muted); white-space: nowrap; }
 .bandera { width: 18px; height: 12px; vertical-align: -1px; margin-left: 4px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
 
 .menu { display: flex; gap: 4px; }
@@ -665,7 +665,7 @@ footer {
 
 /* ---------- Adaptación a pantallas ---------- */
 
-@media (max-width: 1080px) {
+@media (max-width: 1199px) {
   .menu { display: none; }
   .boton-menu { display: flex; }
   .cabecera-interior { padding: 12px 20px; }
@@ -1062,7 +1062,7 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 /* Etapa 43: galería «Fotos con el telescopio» (tarjetas de nivel 2 dentro de la tarjeta) */
 .astro-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
 .astro-foto { margin: 0; background: var(--color-tarjeta-interior); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.astro-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-fondo); }
+.astro-foto img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #000; }
 .astro-foto figcaption { padding: 10px 12px 12px; }
 .astro-foto b { display: block; font-size: 14px; font-weight: 600; }
 .astro-foto small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; }
@@ -1072,7 +1072,25 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 /* Etapa 44: el menú principal suma «Radar de aviones»; cada ítem en una sola línea
    y, en pantallas intermedias, menos espacio lateral para que todo quepa */
 .menu a, .menu-boton { white-space: nowrap; }
-@media (min-width: 1081px) and (max-width: 1499px) {
+@media (min-width: 1200px) and (max-width: 1499px) {
   .menu { gap: 0; }
   .menu a, .menu-boton { padding-left: 9px; padding-right: 9px; }
 }
+/* Etapa 45: vista interactiva de M42 (nivel 2 dentro de la tarjeta) */
+.astro-vista { position: relative; height: 380px; margin-top: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--color-tarjeta-interior); display: flex; align-items: center; justify-content: center; }
+@media (max-width: 550px) { .astro-vista { height: 300px; } }
+/* Etapa 46: datos más compactos en Astrofotografía y más espacio para la imagen de M42 */
+.ficha-compacta dt { font-size: 10px; }
+.ficha-compacta dd { font-size: 14px; }
+.ficha-ancha.ficha-compacta { gap: 10px 28px; }
+.cielo:has(.ficha-compacta) { gap: 22px; }
+.cielo:has(.ficha-compacta) .cielo-luna { width: 80px; height: 80px; }
+.plan-m42 { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 22px; align-items: stretch; margin-top: 4px; }
+.plan-datos { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin: 0; }
+.plan-m42 .astro-vista { height: auto; min-height: 400px; }
+@media (max-width: 760px) {
+  .plan-m42 { grid-template-columns: 1fr; }
+  .plan-datos { display: grid; grid-template-columns: 1fr 1fr; }
+  .plan-m42 .astro-vista { min-height: 300px; }
+}
+.boton.boton-chico { padding: 7px 12px; font-size: 11px; }
