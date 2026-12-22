@@ -110,8 +110,8 @@
       poner("planAltura", `${Math.round(v.max)}° a las ${hora(v.tMax)}`);
       const luz = Math.round(luna(v.tMax).luz * 100);
       poner("planLuna", !v.luna.length ? "Bajo el horizonte" :
-        v.lunaFraccion > .97 ? `Sobre el horizonte toda la ventana · ${luz} %` :
-        `Sobre el horizonte de ${hora(v.luna[0])} a ${hora(v.luna[v.luna.length - 1])} · ${luz} %`);
+        v.lunaFraccion > .97 ? `Visible toda la ventana · ${luz}\u00a0%` :
+        `Visible de ${hora(v.luna[0])} a ${hora(v.luna[v.luna.length - 1])} · ${luz}\u00a0%`);
     }
     // Próxima noche con al menos 2 h de ventana y la Luna bajo el horizonte en casi toda ella
     const hoy = fechaChile(noche.desde);
@@ -130,7 +130,7 @@
     if (s) { const h = (s.pone - s.sale) / 36e5; poner("solDura", `${Math.floor(h)} h ${Math.round((h % 1) * 60)} min`); }
     poner("nocheDesde", hora(noche.desde));
     poner("nocheHasta", hora(noche.hasta));
-    poner("lunaFase", `${l.nombre} · ${Math.round(l.luz * 100)} %`);
+    poner("lunaFase", `${l.nombre} · ${Math.round(l.luz * 100)}\u00a0%`);
     poner("lunaLlena", dia(l.llena));
     poner("lunaNueva", dia(l.nueva));
     document.getElementById("lunaDibujo").innerHTML = dibujo(l.edad, l.luz);

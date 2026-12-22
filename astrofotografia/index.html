@@ -57,7 +57,7 @@ scripts: [astronomia]
   {% assign nfotos = 0 %}
   {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}{% assign nfotos = nfotos | plus: 1 %}{% endif %}{% endif %}{% endfor %}
   <article class="tarjeta" aria-labelledby="tituloTelescopio">
-    <div class="tarjeta-cabeza"><h2 id="tituloTelescopio" class="h3">Fotos con el telescopio</h2>{% if nfotos == 0 %}<span class="insignia preparacion">EN PREPARACIÓN</span>{% else %}<span class="insignia">{{ nfotos }} {% if nfotos == 1 %}FOTO{% else %}FOTOS{% endif %}</span>{% endif %}</div>
+    <div class="tarjeta-cabeza"><h2 id="tituloTelescopio" class="h3">Astrofotografía – Seestar S50 Pro</h2>{% if nfotos == 0 %}<span class="insignia preparacion">EN PREPARACIÓN</span>{% else %}<span class="insignia">{{ nfotos }} {% if nfotos == 1 %}FOTO{% else %}FOTOS{% endif %}</span>{% endif %}</div>
     {% if nfotos > 0 %}
     <div class="astro-galeria">
       {% for f in archivos %}{% assign ext = f.extname | downcase %}{% if f.path contains "/assets/astrofotos/" %}{% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
