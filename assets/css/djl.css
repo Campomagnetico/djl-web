@@ -1162,3 +1162,25 @@ h1 { font-size: clamp(30px, min(4.2vw, 5.6vh), 52px); }
 .astro-visor-flecha.anterior { left: 16px; }
 .astro-visor-flecha.siguiente { right: 16px; }
 .astro-visor-flecha[hidden] { display: none; }
+/* Etapa 51: Astrofotografía más compacta (franja de una línea, foto destacada más baja, M42 con datos arriba) */
+main > .astro-seccion { margin-top: calc(clamp(28px, 4vw, 40px) - clamp(56px, 8vw, 88px)); }   /* menos aire entre los bloques de Astrofotografía */
+.franja-cielo { padding: 14px 20px; gap: 6px; }
+.franja-cielo .cielo h2 { margin: 0; flex: none; font-size: 15px; line-height: 1.25; }
+.franja-cielo .hamclock-nota { font-size: 11px; }
+@media (max-width: 600px) { .franja-cielo .cielo h2 br { display: none; } .franja-cielo .cielo h2 { flex: 1 1 auto; } .franja-cielo .cielo { gap: 12px 14px; } }
+.astro-destacada-img img { height: clamp(220px, 24vw, 360px); }
+.astro-destacada-texto { padding: 22px 26px; }
+.astro-destacada-texto h3 { font-size: clamp(24px, 2.4vw, 30px); }
+.plan-m42.plan-arriba { grid-template-columns: 1fr; }
+.plan-arriba .plan-datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 24px; }
+.plan-arriba .astro-vista { min-height: 460px; }
+@media (max-width: 900px) { .plan-arriba .plan-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .plan-arriba .astro-vista { min-height: 380px; } }
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .franja-cielo .ficha-franja { grid-template-columns: repeat(8, auto); }
+  .franja-cielo .ficha-franja dt { white-space: normal; }
+}
+@media (max-width: 600px) {
+  .franja-cielo .ficha-franja { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .franja-cielo .ficha-franja div:has(#lunaFase) { grid-column: 1 / -1; }
+}
