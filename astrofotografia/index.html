@@ -17,7 +17,7 @@ scripts: [astronomia]
     <div class="tarjeta-cabeza"><h2 id="tituloCielo" class="h3">Cielo de hoy en Curacaví</h2></div>
     <div class="cielo">
       <div class="cielo-luna" id="lunaDibujo" aria-hidden="true"></div>
-      <dl class="ficha ficha-ancha" id="cieloDatos">
+      <dl class="ficha ficha-ancha ficha-compacta" id="cieloDatos">
         <div><dt>Sale el Sol</dt><dd id="solSale">--:--</dd></div>
         <div><dt>Se pone el Sol</dt><dd id="solPone">--:--</dd></div>
         <div><dt>Duración del día</dt><dd id="solDura">--</dd></div>
@@ -28,21 +28,26 @@ scripts: [astronomia]
         <div><dt>Próxima luna nueva</dt><dd id="lunaNueva">--</dd></div>
       </dl>
     </div>
-    <small class="hamclock-nota">Referencia: información calculada para Curacaví (33,4° S · 71,1° O) con fórmulas astronómicas, sin servicios externos.</small>
+    <small class="hamclock-nota">Referencia: información calculada Curacaví (33,4° S · 71,1° O)</small>
   </article>
 
   <!-- Planificación: ventana de M42 en la noche cerrada, calculada en el navegador (astronomia.js) -->
   <article class="tarjeta" aria-labelledby="tituloPlan">
-    <div class="tarjeta-cabeza"><h2 id="tituloPlan" class="h3">Planificación · M42, Nebulosa de Orión</h2></div>
-    <dl class="ficha ficha-ancha">
+    <div class="tarjeta-cabeza"><h2 id="tituloPlan" class="h3">M42, Nebulosa de Orión</h2></div>
+    <div class="plan-m42">
+    <dl class="ficha ficha-compacta plan-datos">
       <div><dt>Ventana esta noche (sobre 30°)</dt><dd id="planVentana">--:--</dd></div>
       <div><dt>Punto más alto</dt><dd id="planAltura">--</dd></div>
       <div><dt>Luna en la ventana</dt><dd id="planLuna">--</dd></div>
       <div><dt>Próxima noche sin Luna</dt><dd id="planProxima">--</dd></div>
     </dl>
+    <!-- Vista interactiva de M42: Aladin Lite (CDS, Observatorio de Estrasburgo), imagen del sondeo DSS2 en color.
+         Se carga solo cuando la tarjeta aparece en pantalla. Condición de uso: mantener el logo de Aladin. -->
+    <div class="astro-vista" id="m42Vista" role="img" aria-label="Imagen interactiva de la Nebulosa de Orión (M42)"><span class="wspr-aviso">Cargando imagen…</span></div>
+    </div>
     <div class="qso-pie">
-      <small>Referencia: información calculada para Curacaví · ventana = noche cerrada con M42 a más de 30° de altura</small>
-      <a class="boton" href="https://stellarium.com/sky/" target="_blank" rel="noopener">PLANIFICAR EN STELLARIUM WEB ↗︎</a>
+      <small>Referencia: información calculada Curacaví · ventana = noche cerrada con M42 sobre 30° · Imagen: <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank" rel="noopener">Aladin Lite</a> (DSS2)</small>
+      <a class="boton boton-chico" href="https://stellarium.com/sky/" target="_blank" rel="noopener">STELLARIUM WEB ↗︎</a>
     </div>
   </article>
 
