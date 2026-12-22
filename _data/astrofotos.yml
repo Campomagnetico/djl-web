@@ -1,0 +1,8 @@
+# Fotos con el telescopio: datos OPCIONALES para las imágenes de assets/astrofotos/.
+# No es obligatorio llenar nada: sin este archivo la foto se muestra con el título y la fecha de su nombre.
+# Para agregar un título, un detalle o un enlace (por ejemplo a AstroBin), copia un bloque y quítale los #.
+#
+# - archivo: 2026-12-28-m42-orion.jpg        # nombre exacto del archivo subido
+#   titulo: "M42 · Nebulosa de Orión"
+#   detalle: "Telescopio 130 mm · 40 × 30 s"
+#   enlace: https://www.astrobin.com/...      # opcional: abre esta dirección en vez de la imagen
